@@ -20,7 +20,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-<div class="breadcrumb"><a href="notes.html">outline</a> &rsaquo; <a href="fields.html">Field Theory</a> &rsaquo; <span>Cyclotomic polynomials</span></div>
+<div class="breadcrumb"><a href="notes.html">course material</a> &rsaquo; <a href="fields.html">Field Theory</a> &rsaquo; <span>Cyclotomic polynomials</span></div>
 <div class="part-nav"><a href="fields-3.html">&larr; Finite fields</a><a href="fields.html">Field Theory contents</a><a href="fields-5.html">Galois theory &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Cyclotomic polynomials</h2>
 
@@ -44,8 +44,35 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <br><strong>Examples.</strong> Over $\mathbb{F}_7$: $\mathrm{ord}_9(7) = 3$, so $\Phi_9$ (degree $6$) splits into $6/3 = 2$ irreducible cubics. Over $\mathbb{F}_{11}$: $\mathrm{ord}_{20}(11) = 2$ (check: $11^2 = 121 = 6 \cdot 20 + 1$), so $\Phi_{20}$ (degree $8$) splits into $4$ irreducible quadratics.
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $n$ in $\Phi_n$?</span>
+  <ol>
+    <li>$n = 1, 2$: $x - 1$ and $x + 1$.</li>
+    <li>$n = p$ prime: $x^{p-1} + \cdots + x + 1$. $n = p^k$: $\Phi_p(x^{p^{k-1}})$, so $\Phi_9 = x^6 + x^3 + 1$ and $\Phi_8 = x^4 + 1$.</li>
+    <li>$n = 2m$ with $m > 1$ odd: $\Phi_{2m}(x) = \Phi_m(-x)$, since $\zeta \mapsto -\zeta$ swaps the primitive $m$th and primitive $2m$th roots of unity. So $\Phi_6 = x^2 - x + 1$ and $\Phi_{10} = x^4 - x^3 + x^2 - x + 1$.</li>
+    <li>$n = 12$: dividing $x^{12} - 1$ by $\Phi_1 \Phi_2 \Phi_3 \Phi_4 \Phi_6$ gives $\Phi_{12} = x^4 - x^2 + 1$.</li>
+    <li>Reduction mod $p$ with $p \nmid n$ (the proposition above): $\Phi_4 = x^2 + 1$ splits over $\mathbb{F}_p$ if $p \equiv 1 \pmod 4$ and is irreducible if $p \equiv 3 \pmod 4$. $\Phi_3$ over $\mathbb{F}_2$ has $\mathrm{ord}_3(2) = 2$, so it is irreducible, and $\mathbb{F}_2[x]/(\Phi_3) = \mathbb{F}_4$. Over $\mathbb{F}_7$, $\mathrm{ord}_3(7) = 1$, so $\Phi_3 = (x - 2)(x - 4)$.</li>
+    <li>$\Phi_8 = x^4 + 1$ over $\mathbb{F}_p$ with $p$ odd: $p^2 \equiv 1 \pmod 8$, so $\mathrm{ord}_8(p) \in \{1, 2\}$, and $x^4 + 1$ factors into linear or quadratic factors over every $\mathbb{F}_p$, although it is irreducible over $\mathbb{Q}$. Over $\mathbb{F}_2$, $x^4 + 1 = (x + 1)^4$.</li>
+    <li>Reduction mod $p$ with $p \mid n$: the proposition does not apply. For example $x^p - 1 = (x - 1)^p$ over $\mathbb{F}_p$, so $\Phi_p \equiv (x - 1)^{p-1} \pmod p$.</li>
+  </ol>
+</div>
+
 <div class="thm-block comp">
   <span class="thm-label">Computation.</span> <strong>Subfields of $\mathbb{Q}(\zeta_8)$.</strong> We have $[\mathbb{Q}(\zeta_8):\mathbb{Q}] = \varphi(8) = 4$ and $\mathrm{Gal}(\mathbb{Q}(\zeta_8)/\mathbb{Q}) \cong (\mathbb{Z}/8\mathbb{Z})^\times = \{1, 3, 5, 7\} \cong \mathbb{Z}/2 \times \mathbb{Z}/2$ (the Klein four group). The three subgroups of order $2$ correspond to three degree-2 subfields. Since $\zeta_8 = e^{2\pi i/8}$, we have $\zeta_8 + \zeta_8^{-1} = 2\cos(\pi/4) = \sqrt{2}$. Also $\zeta_8^2 = e^{\pi i/2} = i$, and $\zeta_8 - \zeta_8^{-1} = i\sqrt 2$. The three quadratic subfields are $\mathbb{Q}(\sqrt{2}), \mathbb{Q}(i), \mathbb{Q}(i\sqrt{2})$. Thus $\mathbb{Q}(\zeta_8) = \mathbb{Q}(i, \sqrt{2})$.
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $n$ in $\mathbb{Q}(\zeta_n)$ and $(\mathbb{Z}/n\mathbb{Z})^\times$?</span>
+  <ol>
+    <li>$n = 1, 2$: $\mathbb{Q}$, with trivial group.</li>
+    <li>$n = 3$: $\zeta_3 = \frac{-1 + \sqrt{-3}}{2}$, so $\mathbb{Q}(\zeta_3) = \mathbb{Q}(\sqrt{-3})$, with group $\mathbb{Z}/2$. For $m$ odd, $-\zeta_m$ is a primitive $2m$th root of unity, so $\mathbb{Q}(\zeta_{2m}) = \mathbb{Q}(\zeta_m)$, and in particular $\mathbb{Q}(\zeta_6) = \mathbb{Q}(\zeta_3)$.</li>
+    <li>$n = 4$: $\mathbb{Q}(i)$, with group $\{1, 3\} \cong \mathbb{Z}/2$, where $3$ acts as complex conjugation.</li>
+    <li>$n = 5$: degree $4$, with $(\mathbb{Z}/5)^\times = \langle 2 \rangle \cong \mathbb{Z}/4$ cyclic. It contains $\mathbb{Q}(\sqrt 5)$, since $\zeta_5 + \zeta_5^{-1} = 2\cos(2\pi/5) = \frac{\sqrt 5 - 1}{2}$.</li>
+    <li>$n = 7$: degree $6$, with $(\mathbb{Z}/7)^\times = \langle 3 \rangle \cong \mathbb{Z}/6$. The real subfield $\mathbb{Q}(\zeta_7 + \zeta_7^{-1})$ has degree $3$, since $\zeta_7$ is a root of $x^2 - (\zeta_7 + \zeta_7^{-1})x + 1$ and $\zeta_7 \notin \mathbb{R}$.</li>
+    <li>$n = 8$: the Klein four group, and $\mathbb{Q}(\zeta_8) = \mathbb{Q}(i, \sqrt 2)$, as computed above.</li>
+    <li>$n = 12$: $(\mathbb{Z}/12)^\times = \{1, 5, 7, 11\} \cong \mathbb{Z}/2 \times \mathbb{Z}/2$, and $\zeta_{12} = \frac{\sqrt 3 + i}{2}$, so $\mathbb{Q}(\zeta_{12}) = \mathbb{Q}(i, \sqrt 3)$.</li>
+    <li>Families: for $p$ prime, $(\mathbb{Z}/p)^\times = \mathbb{F}_p^\times$ is cyclic of order $p - 1$. For $n = 2^k$ with $k \geq 3$ it is not cyclic, since $\pm 1$ and $2^{k-1} \pm 1$ are four elements with square $1$.</li>
+  </ol>
 </div>
 
 <div class="thm-block comp">

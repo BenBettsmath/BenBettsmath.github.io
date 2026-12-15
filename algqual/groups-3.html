@@ -20,7 +20,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-<div class="breadcrumb"><a href="notes.html">outline</a> &rsaquo; <a href="groups.html">Group Theory</a> &rsaquo; <span>Free groups</span></div>
+<div class="breadcrumb"><a href="notes.html">course material</a> &rsaquo; <a href="groups.html">Group Theory</a> &rsaquo; <span>Free groups</span></div>
 <div class="part-nav"><a href="groups-2.html">&larr; Symmetric and alternating groups</a><a href="groups.html">Group Theory contents</a><a href="groups-4.html">Finitely generated abelian groups &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Free groups</h2>
 
@@ -34,6 +34,17 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Non-example.</span> $\mathbb{Z}/2\mathbb{Z}$ isn't free, since free groups are torsion-free (a nonempty reduced word stays reduced and gets longer when we take its powers, as long as we write it cyclically reduced, meaning its first and last letters are not inverses of each other) but $\mathbb{Z}/2$ has torsion. In the same way no nontrivial finite group is free.
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $n$ in $F_n$?</span>
+  <ol>
+    <li>$n = 0$: there are no letters, the only reduced word is the empty word, and $F_0 = 1$.</li>
+    <li>$n = 1$: the reduced words are $x_1^k$ for $k \in \mathbb{Z}$, so $F_1 \cong \mathbb{Z}$.</li>
+    <li>$n = 2$, $F_2 = \langle a, b \rangle$: $ab$ and $ba$ are different reduced words, so $F_2$ is not abelian. Its quotients include every group with two generators.</li>
+    <li>Quotients of $F_n$ by relations, written $\langle x_1, \ldots, x_n \mid w_1 = \cdots = w_m = 1 \rangle$: this is $F_n$ modulo the smallest normal subgroup containing the words $w_1, \ldots, w_m$ (D&amp;F &sect;6.3). For example $\langle x \mid x^n = 1 \rangle \cong \mathbb{Z}/n$, $\langle a, b \mid aba^{-1}b^{-1} = 1 \rangle \cong \mathbb{Z}^2$, $\langle r, s \mid r^n = s^2 = 1,\ rs = sr^{-1} \rangle \cong D_{2n}$ and $\langle i, j \mid i^4 = 1,\ i^2 = j^2,\ j^{-1}ij = i^{-1} \rangle \cong Q_8$.</li>
+    <li>The abelianization $F_n/[F_n,F_n]$: letting the letters commute, a word remembers only the exponent sum of each $x_i$, so $F_n/[F_n,F_n] \cong \mathbb{Z}^n$. Since $\mathbb{Z}^m/2\mathbb{Z}^m$ has $2^m$ elements, $\mathbb{Z}^m \not\cong \mathbb{Z}^n$ for $m \neq n$, and so $F_m \not\cong F_n$.</li>
+  </ol>
+</div>
+
 <div class="thm-block thm">
   <span class="thm-label">Thm (Schreier).</span> <span class="cite">(D&amp;F &sect;6.3, Thm. 19)</span>
   Every subgroup of a free group is free.
@@ -41,6 +52,19 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 
 <div class="thm-block ex">
   <span class="thm-label">Remark.</span> <strong>Schreier index formula.</strong> A subgroup of index $k$ in $F_n$ is free of rank $k(n-1) + 1$. For $n = k = 2$, an index-$2$ subgroup of $F_2$ has rank $2(2-1) + 1 = 3$, so $F_3 \hookrightarrow F_2$. <em>So a finite-index subgroup of a free group can need more generators than the whole group does, which never happens for finitely generated abelian groups.</em> <span class="cite">(D&amp;F &sect;6.3)</span>
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $n$ and $k$ in $k(n-1) + 1$?</span>
+  <ol>
+    <li>$k = 1$: the subgroup is $F_n$ itself, of rank $n$.</li>
+    <li>$n = 1$: the rank is $k \cdot 0 + 1 = 1$. Indeed the subgroup of index $k$ in $F_1 = \mathbb{Z}$ is $k\mathbb{Z} \cong \mathbb{Z}$.</li>
+    <li>$n = 2$, $k = 2$: rank $3$.</li>
+    <li>$n = 2$ and the kernel of $F_2 \to \mathbb{Z}/k$, $a \mapsto 1$, $b \mapsto 0$: index $k$, so rank $k + 1$. Free generators are $a^k$ and $a^iba^{-i}$ for $0 \leq i < k$.</li>
+    <li>$n = 2$ and the kernel of a surjection $F_2 \to S_3$, such as $a \mapsto (1\,2)$, $b \mapsto (1\,2\,3)$: index $6$, so the kernel is free of rank $6 + 1 = 7$.</li>
+    <li>$n = 3$, $k = 2$: rank $5$. As long as $n \geq 2$ the rank grows with $k$, so $F_2$ contains a copy of $F_m$ for every $m \geq 1$.</li>
+    <li>$[F_2,F_2]$, the kernel of $F_2 \to \mathbb{Z}^2$: it has infinite index, so the formula does not apply. In fact $[F_2,F_2]$ is free of infinite rank.</li>
+  </ol>
 </div>
 
 <div class="thm-block ex">

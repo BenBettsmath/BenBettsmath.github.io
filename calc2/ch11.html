@@ -27,7 +27,7 @@ window.MathJax = {
 </div>
 <div class="page-content">
 <h2>Chapter 11 · Sequences and Series</h2>
-<div class="chapter-nav"><a href="ch9.html">← previous</a><a href="outline.html">outline</a><a href="complex.html">next →</a></div>
+<div class="chapter-nav"><a href="ch9.html">← previous</a><a href="outline.html">course material</a><a href="complex.html">next →</a></div>
 <p>This chapter covers infinite lists of numbers, infinite sums, and functions written as "polynomials of infinite degree". It has two halves. The first gives tests that decide whether an infinite sum adds up to a finite number. The second covers power series and Taylor series, which use those tests to write $e^x$, $\sin x$, $\ln(1 + x)$ and many other functions as series. The main picture is the sequence of partial sums: a series converges exactly when its partial sums settle down to a limit.</p>
 <div class="section"><h3>11.1 Sequences</h3>
 
@@ -52,6 +52,15 @@ window.MathJax = {
 <p><b>Examples.</b> $\dfrac{n}{n + 1} = \dfrac{1}{1 + 1/n} \to 1$. $\dfrac{(-1)^n}{n} \to 0$ since $\bigl|\frac{(-1)^n}{n}\bigr| = \frac1n \to 0$. $(-1)^n$ diverges, alternating between $1$ and $-1$. $\bigl(1 + \frac1n\bigr)^n \to e$ (6.4).</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>L'Hôpital's rule does not apply to a sequence directly, since $a_n$ is defined only at integers and has no derivative. Apply it to the function $f(x)$ with $f(n) = a_n$, then use the theorem above. Also, the converse of that theorem fails: $\sin(\pi n) = 0$ for every integer $n$, but $\lim_{x\to\infty}\sin(\pi x)$ does not exist.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Does $a_n = \dfrac{2^n}{n!}$ converge, and to what?</b></p>
+<ol>
+<li>Compute $a_1, \dots, a_5$. <details><summary>Answer</summary><div>$2, 2, \tfrac43, \tfrac23, \tfrac4{15}$.</div></details></li>
+<li>Why can we not apply L'Hôpital's rule here? <details><summary>Answer</summary><div>Here $n!$ is defined only for positive integers, so there is no function $f(x)$ of a real variable to differentiate.</div></details></li>
+<li>Write $a_n = \dfrac21\cdot\dfrac22\cdot\dfrac23\cdots\dfrac2n$. Explain why $0 &lt; a_n \le 2\bigl(\tfrac23\bigr)^{n-2}$ for $n \ge 3$, and conclude. <details><summary>Answer</summary><div>The first two factors multiply to $2$, and each of the remaining $n - 2$ factors is at most $\tfrac23$. Since $\bigl(\tfrac23\bigr)^{n-2} \to 0$, the squeeze theorem gives $a_n \to 0$.</div></details></li>
+<li>Here is a second argument. Use $a_{n+1} = a_n\cdot\dfrac{2}{n + 1}$ to show that the sequence is decreasing for $n \ge 2$ and bounded below. What does this give? <details><summary>Answer</summary><div>For $n \ge 2$ the factor $\tfrac{2}{n + 1}$ is less than $1$, and every term is positive. By the monotonic sequence theorem $a_n$ converges to some $L$.</div></details></li>
+<li>Take the limit of both sides of $a_{n+1} = a_n\cdot\dfrac{2}{n + 1}$ to find $L$. <details><summary>Answer</summary><div>$L = L\cdot 0$, so $L = 0$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.2 Series</h3>
 
@@ -76,6 +85,15 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>$a_n \to 0$ does <em>not</em> imply convergence. The harmonic series is the standard counterexample. The test for divergence can only prove divergence.</p>
 <p>Do not confuse the sequence with the series. $\frac{n}{n+1} \to 1$ as a sequence, so the series $\sum\frac{n}{n + 1}$ diverges.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we find the first term and ratio of a geometric series whose index does not start at $1$?</b></p>
+<ol>
+<li>Find the first term, the ratio, and the sum of $\displaystyle\sum_{n=1}^\infty\Bigl(\frac12\Bigr)^n$. <details><summary>Answer</summary><div>First term $\tfrac12$, ratio $\tfrac12$, sum $\dfrac{1/2}{1 - 1/2} = 1$.</div></details></li>
+<li>Do the same for $\displaystyle\sum_{n=0}^\infty\Bigl(\frac12\Bigr)^n$. Why is the sum different? <details><summary>Answer</summary><div>First term $1$, ratio $\tfrac12$, sum $2$. It has the extra term $\bigl(\tfrac12\bigr)^0 = 1$.</div></details></li>
+<li>Write out the first three terms of $\displaystyle\sum_{n=2}^\infty\frac{3^n}{4^{n+1}}$. What are the first term and the ratio? <details><summary>Answer</summary><div>$\tfrac{9}{64} + \tfrac{27}{256} + \tfrac{81}{1024} + \cdots$. The first term is $\tfrac9{64}$ and the ratio is $\tfrac34$.</div></details></li>
+<li>Find the sum. <details><summary>Answer</summary><div>$\dfrac{9/64}{1 - 3/4} = \dfrac{9}{16}$.</div></details></li>
+<li>Does $\displaystyle\sum_{n=1}^\infty\frac{4^n}{3^{n+1}}$ converge? Confirm with the test for divergence. <details><summary>Answer</summary><div>The ratio is $\tfrac43 \ge 1$, so it diverges. Also the terms $\tfrac13\bigl(\tfrac43\bigr)^n$ tend to $\infty$, not $0$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.3 The Integral Test and Estimates of Sums</h3>
 
@@ -92,6 +110,15 @@ window.MathJax = {
 <p><b>Examples.</b> $\sum\frac{1}{n^2 + 1}$ converges, since $\int_1^\infty\frac{dx}{x^2 + 1} = \lim_{t\to\infty}\tan^{-1}t - \frac\pi4 = \frac\pi4$. $\sum_{n=2}^\infty\frac{1}{n\ln n}$ diverges, since $\int_2^t\frac{dx}{x\ln x} = \ln(\ln t) - \ln(\ln 2) \to \infty$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The integral test tells us <em>whether</em> the series converges, not its sum. $\int_1^\infty\frac{dx}{x^2} = 1$, but $\sum\frac{1}{n^2} = \frac{\pi^2}{6}$. Also check the hypotheses: $f$ must be positive and decreasing (at least for $x$ beyond some point).</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How close is a partial sum of $\sum\frac{1}{n^3}$ to the sum, and how many terms do we need?</b></p>
+<ol>
+<li>Check the hypotheses of the integral test for $f(x) = x^{-3}$ and decide whether $\sum_{n=1}^\infty\frac{1}{n^3}$ converges. <details><summary>Answer</summary><div>$f$ is continuous, positive, and decreasing on $[1, \infty)$, and $\int_1^\infty x^{-3}\,dx = \tfrac12$. The series converges.</div></details></li>
+<li>Compute $\int_n^\infty x^{-3}\,dx$. <details><summary>Answer</summary><div>$\dfrac{1}{2n^2}$.</div></details></li>
+<li>What does $R_{10} \le \tfrac{1}{200}$ say in words? <details><summary>Answer</summary><div>The sum $s$ is larger than $s_{10}$, by at most $0.005$.</div></details></li>
+<li>How many terms guarantee $R_n \le 0.001$? <details><summary>Answer</summary><div>We need $\dfrac{1}{2n^2} \le 0.001$, that is $n^2 \ge 500$. Since $22^2 = 484$ and $23^2 = 529$, $n = 23$.</div></details></li>
+<li>Given $s_{10} \approx 1.197532$, use both bounds of the remainder estimate to trap $s$ in an interval. <details><summary>Answer</summary><div>$s_{10} + \int_{11}^\infty x^{-3}\,dx \le s \le s_{10} + \int_{10}^\infty x^{-3}\,dx$, that is $1.20166 \le s \le 1.20254$. The interval has width less than $0.001$ using only $10$ terms.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.4 The Comparison Tests</h3>
 
@@ -108,6 +135,15 @@ window.MathJax = {
 <p><b>Choosing $b_n$.</b> Keep only the dominant term of the numerator and of the denominator. Example: $\displaystyle\sum\frac{2n + 3}{n^3 + 1}$ behaves like $\frac{2n}{n^3} = \frac{2}{n^2}$. With $b_n = \frac{1}{n^2}$, $\dfrac{a_n}{b_n} = \dfrac{2n^3 + 3n^2}{n^3 + 1} \to 2$, and $\sum\frac{1}{n^2}$ converges, so the series converges.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>A comparison in the wrong direction proves nothing. Showing $\frac{1}{n^2 + 1} \le \frac1n$ is true but does not help, because being smaller than a divergent series gives no information. Before writing an inequality, decide whether you expect convergence (bound above by a convergent series) or divergence (bound below by a divergent one).</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we choose the comparison series, and the direction of the inequality?</b> We ask the same question about four series.</p>
+<ol>
+<li>For $\displaystyle\sum\frac{1}{n^2 + 1}$: which $p$-series does it resemble, and does the inequality go the useful way? <details><summary>Answer</summary><div>It resembles $\sum\frac1{n^2}$, which converges, and $\frac{1}{n^2 + 1} \le \frac{1}{n^2}$. So it converges by the comparison test.</div></details></li>
+<li>For $\displaystyle\sum_{n=2}^\infty\frac{1}{n^2 - 1}$, the inequality with $\frac1{n^2}$ goes the wrong way. What do we use instead? <details><summary>Answer</summary><div>The limit comparison test with $b_n = \frac{1}{n^2}$: $\dfrac{a_n}{b_n} = \dfrac{n^2}{n^2 - 1} \to 1$. The series converges.</div></details></li>
+<li>For $\displaystyle\sum\frac{1}{\sqrt n + 1}$: do we expect convergence or divergence? Find an inequality in the useful direction. <details><summary>Answer</summary><div>It resembles $\sum\frac1{\sqrt n}$, which diverges, so we need a lower bound. For $n \ge 1$, $\sqrt n + 1 \le 2\sqrt n$, so $\frac{1}{\sqrt n + 1} \ge \frac{1}{2\sqrt n}$. The series diverges.</div></details></li>
+<li>For $\displaystyle\sum\frac{n + 1}{\sqrt{n^5 + 2}}$, find $b_n$ by keeping the dominant terms. <details><summary>Answer</summary><div>$\dfrac{n}{\sqrt{n^5}} = \dfrac{1}{n^{3/2}}$.</div></details></li>
+<li>Finish the last series with the limit comparison test. <details><summary>Answer</summary><div>$\dfrac{a_n}{b_n} = \dfrac{(n + 1)n^{3/2}}{\sqrt{n^5 + 2}} \to 1$, and $\sum n^{-3/2}$ converges ($p = \tfrac32 &gt; 1$). So the series converges.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.5 Alternating Series</h3>
 
@@ -124,6 +160,16 @@ window.MathJax = {
 <p><b>Examples.</b> The alternating harmonic series $1 - \frac12 + \frac13 - \cdots$ converges. (Its sum is $\ln 2$.) How many terms of $\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n!}$ guarantee error at most $0.001$? We need $b_{n+1} = \frac{1}{(n + 1)!} \le 0.001$, that is $(n + 1)! \ge 1000$. Since $6! = 720$ and $7! = 5040$, we need $n + 1 = 7$, so $n = 6$ terms.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Check both conditions. If $b_n \not\to 0$, the series diverges by the test for divergence (for example $\sum(-1)^n\frac{n}{n + 1}$). If $b_n$ is not decreasing, the test does not apply, though the series might still converge by another test. The estimate $|R_n| \le b_{n+1}$ holds only for alternating series that pass the test.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How many terms of an alternating series do we need, and is the partial sum too big or too small?</b></p>
+<ol>
+<li>Compute $s_1, s_2, s_3, s_4$ for $1 - \tfrac12 + \tfrac13 - \tfrac14 + \cdots$. <details><summary>Answer</summary><div>$1$, $0.5$, $0.8\overline3$, $0.58\overline3$.</div></details></li>
+<li>The sum is $\ln 2 \approx 0.6931$. Which partial sums lie above it, and which below? <details><summary>Answer</summary><div>The odd ones $s_1, s_3$ are above, the even ones $s_2, s_4$ below.</div></details></li>
+<li>Compare the bound $|s - s_4| \le b_5$ with the actual error. <details><summary>Answer</summary><div>$b_5 = 0.2$, and the actual error is $\ln 2 - s_4 \approx 0.110$.</div></details></li>
+<li>How many terms guarantee error at most $0.01$? <details><summary>Answer</summary><div>We need $\frac{1}{n + 1} \le 0.01$, so $n = 99$ terms.</div></details></li>
+<li>For $\displaystyle\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n^3}$, how many terms guarantee error at most $0.001$? Is that partial sum above or below the sum? <details><summary>Answer</summary><div>We need $\frac{1}{(n + 1)^3} \le 0.001$, so $n + 1 \ge 10$ and $n = 9$. The last term added, $+\frac{1}{9^3}$, is positive, so $s_9$ is above the sum.</div></details></li>
+<li>Why does the second series need far fewer terms than the first? <details><summary>Answer</summary><div>Its terms shrink like $1/n^3$ instead of $1/n$, and the error bound is the next term.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.6 Absolute Convergence and the Ratio and Root Tests</h3>
 
@@ -139,12 +185,29 @@ window.MathJax = {
 <p><em>Why.</em> If $L &lt; 1$, pick $r$ with $L &lt; r &lt; 1$. Eventually each $|a_{n+1}| \le r|a_n|$, so the tail is bounded by a geometric series with ratio $r$. If $L &gt; 1$, the terms eventually grow, so they do not tend to $0$.</p>
 
 <p><b>Root test.</b> Let $L = \displaystyle\lim_{n\to\infty}\sqrt[n]{|a_n|}$. The same three conclusions hold, for the same reason (eventually $|a_n| \le r^n$).</p>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>What does the ratio $\bigl|a_{n+1}/a_n\bigr|$ measure, and when does it decide convergence?</b></p>
+<ol>
+<li>For $\sum\frac{1}{2^n}$, compute $\bigl|a_{n+1}/a_n\bigr|$. <details><summary>Answer</summary><div>It is $\tfrac12$ for every $n$: each term is half the previous one, as in a geometric series.</div></details></li>
+<li>For $\sum\frac{2^n}{n!}$, compute the ratio and its limit $L$. <details><summary>Answer</summary><div>$\dfrac{2^{n+1}}{(n + 1)!}\cdot\dfrac{n!}{2^n} = \dfrac{2}{n + 1} \to 0$. Eventually each term is a small fraction of the previous one, so the series converges absolutely.</div></details></li>
+<li>For $\sum\frac{n!}{n^n}$, compute the ratio and its limit. <details><summary>Answer</summary><div>$\dfrac{(n + 1)!}{(n + 1)^{n+1}}\cdot\dfrac{n^n}{n!} = \dfrac{n^n}{(n + 1)^n} = \dfrac{1}{(1 + 1/n)^n} \to \dfrac1e &lt; 1$. The series converges absolutely.</div></details></li>
+<li>For $\sum\frac1n$ and for $\sum\frac{1}{n^2}$, compute $L$. What does this show about the case $L = 1$? <details><summary>Answer</summary><div>Both give $L = 1$, but the first diverges and the second converges. So $L = 1$ alone cannot decide convergence.</div></details></li>
+</ol></div>
 
 <p><b>Examples.</b> For $\sum\frac{n^3}{3^n}$ we have $\dfrac{a_{n+1}}{a_n} = \dfrac{(n + 1)^3}{3n^3} \to \dfrac13 &lt; 1$, so the series is absolutely convergent by the ratio test. For $\sum\Bigl(\dfrac{2n + 1}{3n + 2}\Bigr)^n$ we have $\sqrt[n]{a_n} = \dfrac{2n + 1}{3n + 2} \to \dfrac23 &lt; 1$, so the series is absolutely convergent by the root test.</p>
 
 <p><b>Rearrangements.</b> The terms of an absolutely convergent series can be reordered without changing the sum. A conditionally convergent series can be rearranged to have any sum at all (Riemann). Order matters when convergence relies on cancellation.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The ratio test gives $L = 1$ for every $p$-series and for every rational function of $n$, whether they converge or not, so it gives no information there. Use it for factorials and for constants raised to the $n$th power. Use the root test when the whole term is an $n$th power.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Is $\displaystyle\sum_{n=1}^\infty\frac{(-1)^nn}{n^2 + 1}$ absolutely convergent, conditionally convergent, or divergent?</b></p>
+<ol>
+<li>Does the test for divergence decide it? <details><summary>Answer</summary><div>No. The terms tend to $0$, so the test gives no conclusion.</div></details></li>
+<li>Test the series of absolute values, $\sum\frac{n}{n^2 + 1}$. <details><summary>Answer</summary><div>Limit comparison with $\frac1n$: $\dfrac{n^2}{n^2 + 1} \to 1$, and $\sum\frac1n$ diverges. So the series is not absolutely convergent.</div></details></li>
+<li>Why is the ratio test of no use here? <details><summary>Answer</summary><div>The terms are a rational function of $n$, so $L = 1$.</div></details></li>
+<li>Check the hypotheses of the alternating series test for $b_n = \frac{n}{n^2 + 1}$. <details><summary>Answer</summary><div>With $f(x) = \frac{x}{x^2 + 1}$, $f'(x) = \frac{1 - x^2}{(x^2 + 1)^2} \le 0$ for $x \ge 1$, so $b_n$ is decreasing, and $b_n \to 0$. The series converges.</div></details></li>
+<li>State the conclusion. <details><summary>Answer</summary><div>The series converges but not absolutely, so it is conditionally convergent.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.7 Strategy for Testing Series</h3>
 
@@ -183,6 +246,16 @@ window.MathJax = {
 <div class="fig-inline-canvas"><canvas data-fig="powerInterval"></canvas><div class="fig-cap"><b>Interval of convergence.</b>Drag the yellow point along the number line. Below it, the partial sums at that $x$ converge (blue) or diverge (red). Endpoints snap into place.</div></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The ratio test always gives $L = 1$ at the endpoints, so it cannot decide them. Substitute each endpoint and use another test (often $p$-series or alternating series). Also, $R$ is a radius, half the length of the interval, not the interval itself.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we find the interval of convergence of $\displaystyle\sum_{n=1}^\infty\frac{(2x - 1)^n}{\sqrt n}$?</b> We start from geometric series, where we know the answer.</p>
+<ol>
+<li>For which $x$ does $\sum x^n$ converge? What are its center and radius, and what happens at the endpoints? <details><summary>Answer</summary><div>For $|x| &lt; 1$. Center $0$, radius $1$, and it diverges at both $x = \pm1$.</div></details></li>
+<li>For which $x$ does $\sum(2x - 1)^n$ converge? What are its center and radius? <details><summary>Answer</summary><div>For $|2x - 1| &lt; 1$, that is $0 &lt; x &lt; 1$. Center $\tfrac12$, radius $\tfrac12$.</div></details></li>
+<li>Apply the ratio test to $\displaystyle\sum\frac{(2x - 1)^n}{\sqrt n}$. <details><summary>Answer</summary><div>$\Bigl|\dfrac{(2x - 1)^{n+1}}{\sqrt{n + 1}}\cdot\dfrac{\sqrt n}{(2x - 1)^n}\Bigr| = \sqrt{\dfrac{n}{n + 1}}\,|2x - 1| \to |2x - 1|$. So the radius is again $\tfrac12$.</div></details></li>
+<li>Test the endpoints $x = 1$ and $x = 0$. <details><summary>Answer</summary><div>At $x = 1$ the series is $\sum\frac{1}{\sqrt n}$, a divergent $p$-series. At $x = 0$ it is $\sum\frac{(-1)^n}{\sqrt n}$, which converges by the alternating series test.</div></details></li>
+<li>State the interval of convergence. <details><summary>Answer</summary><div>$[0, 1)$.</div></details></li>
+<li>The radius matched the geometric series but the endpoints did not. Why? <details><summary>Answer</summary><div>The factor $\frac{1}{\sqrt n}$ has ratio tending to $1$, so it does not change $L$. At the endpoints $L = 1$, and there that factor decides convergence.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.9 Representations of Functions as Power Series</h3>
 
@@ -201,6 +274,16 @@ window.MathJax = {
 <p>Both also hold at $x = 1$ (by Abel's theorem, beyond this course), giving $\ln 2 = 1 - \frac12 + \frac13 - \cdots$ and $\frac\pi4 = 1 - \frac13 + \frac15 - \cdots$. Differentiating $\frac{1}{1 - x}$ gives $\dfrac{1}{(1 - x)^2} = \displaystyle\sum_{n=1}^\infty nx^{n-1}$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The radius stays the same, but the endpoints can change: $\sum x^n$ diverges at $x = -1$, while its integral series $\sum\frac{x^{n+1}}{n + 1}$ converges there. After integrating, find $C$ by evaluating both sides at the center ($\ln(1 + 0) = 0$ gives $C = 0$ above).</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we find a power series for $\ln(1 + 2x)$, and its radius of convergence?</b></p>
+<ol>
+<li>Write the series for $\dfrac{1}{1 - x}$ and its radius. <details><summary>Answer</summary><div>$\sum_{n=0}^\infty x^n$, with $R = 1$.</div></details></li>
+<li>Substitute to get a series for $\dfrac{1}{1 + 2x}$. What is its radius? <details><summary>Answer</summary><div>$\sum_{n=0}^\infty(-2x)^n = \sum_{n=0}^\infty(-1)^n2^nx^n$, valid for $|2x| &lt; 1$, so $R = \tfrac12$.</div></details></li>
+<li>What is the derivative of $\ln(1 + 2x)$? <details><summary>Answer</summary><div>$\dfrac{2}{1 + 2x}$.</div></details></li>
+<li>Multiply the series for $\dfrac{1}{1 + 2x}$ by $2$ and integrate term by term. <details><summary>Answer</summary><div>$\ln(1 + 2x) = C + \displaystyle\sum_{n=0}^\infty\frac{(-1)^n2^{n+1}x^{n+1}}{n + 1}$, with $R = \tfrac12$.</div></details></li>
+<li>Find $C$. <details><summary>Answer</summary><div>At $x = 0$ both sides must agree: $\ln 1 = 0 = C$.</div></details></li>
+<li>Compare with the series for $\ln(1 + x)$ above with $2x$ in place of $x$. <details><summary>Answer</summary><div>That gives $\sum_{n=1}^\infty\frac{(-1)^{n-1}(2x)^n}{n}$, the same series with the index shifted by $1$: $2x - 2x^2 + \frac83x^3 - \cdots$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.10 Taylor and Maclaurin Series</h3>
 
@@ -237,6 +320,15 @@ They can also be used to sum series:</p>
 <div class="formula">$\displaystyle\sum_{n=0}^\infty\frac{(-1)^n\pi^{2n}}{4^n(2n)!} = \sum_{n=0}^\infty\frac{(-1)^n(\pi/2)^{2n}}{(2n)!} = \cos\frac\pi2 = 0.$</div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not drop the $n!$. The coefficient is $f^{(n)}(a)/n!$, not $f^{(n)}(a)$. Also, a Taylor series can converge without equaling $f$: the function equal to $e^{-1/x^2}$ for $x \ne 0$ and $0$ at $x = 0$ has every derivative $0$ at $0$, so its Maclaurin series is $0$. Equality needs $R_n \to 0$.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we find the Taylor series of $f(x) = \dfrac1x$ at $a = 2$, and its radius of convergence?</b></p>
+<ol>
+<li>Compute $f(2)$, $f'(2)$, $f''(2)$, $f'''(2)$. <details><summary>Answer</summary><div>$\tfrac12$, $-\tfrac14$, $\tfrac14$, $-\tfrac38$, since $f' = -x^{-2}$, $f'' = 2x^{-3}$, $f''' = -6x^{-4}$.</div></details></li>
+<li>Find the coefficients $c_0, \dots, c_3$ with $c_n = f^{(n)}(2)/n!$. <details><summary>Answer</summary><div>$\tfrac12$, $-\tfrac14$, $\tfrac18$, $-\tfrac1{16}$.</div></details></li>
+<li>Guess and justify a formula for $c_n$. <details><summary>Answer</summary><div>$f^{(n)}(x) = (-1)^nn!\,x^{-n-1}$, so $c_n = \dfrac{(-1)^n}{2^{n+1}}$.</div></details></li>
+<li>Find the same series without derivatives, by writing $\dfrac1x = \dfrac{1}{2 + (x - 2)} = \dfrac12\cdot\dfrac{1}{1 + (x - 2)/2}$. <details><summary>Answer</summary><div>The geometric series gives $\displaystyle\sum_{n=0}^\infty\frac{(-1)^n(x - 2)^n}{2^{n+1}}$, the same coefficients.</div></details></li>
+<li>What is the radius of convergence? Which point of the graph of $1/x$ is on the boundary? <details><summary>Answer</summary><div>The geometric series needs $|x - 2|/2 &lt; 1$, so $R = 2$. The boundary point $x = 0$, at distance $2$ from the center, is where $1/x$ is undefined.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>11.11 Applications of Taylor Polynomials</h3>
 
@@ -251,6 +343,15 @@ They can also be used to sum series:</p>
 <p><b>Physics.</b> Many formulas in physics are the first terms of a Taylor series. For example the relativistic kinetic energy $mc^2\bigl[(1 - v^2/c^2)^{-1/2} - 1\bigr]$ becomes $\tfrac12mv^2$ when $(1 - v^2/c^2)^{-1/2}$ is replaced by the first two terms $1 + \frac{v^2}{2c^2}$ of its binomial series. Here $m$ is mass, $v$ speed, and $c$ the speed of light.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>$M$ must bound $|f^{(n+1)}|$ on the whole interval from $a$ to $x$, not only at $a$. For $e^x$ on $[0, 0.5]$ take $M = e^{0.5}$ (or the cruder $M = 2$), not $M = e^0 = 1$.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How accurate is $T_2(0.1)$ as an estimate of $e^{0.1}$, and how many terms give a much better estimate?</b></p>
+<ol>
+<li>Use the tangent line $T_1$ of $e^x$ at $0$ to estimate $e^{0.1}$. <details><summary>Answer</summary><div>$T_1(x) = 1 + x$, so $T_1(0.1) = 1.1$.</div></details></li>
+<li>Compute $T_2(0.1)$. <details><summary>Answer</summary><div>$1 + 0.1 + \frac{0.01}{2} = 1.105$.</div></details></li>
+<li>Bound $|R_2(0.1)|$ with Taylor's inequality. Explain your choice of $M$. <details><summary>Answer</summary><div>We need $|f'''(x)| = e^x \le M$ on $[0, 0.1]$. Since $0.1 &lt; \ln 2$, $e^x &lt; 2$ there, so take $M = 2$. Then $|R_2(0.1)| \le \frac{2}{3!}(0.1)^3 \approx 0.00033$.</div></details></li>
+<li>Compare with the actual error, using $e^{0.1} = 1.1051709\ldots$. Is $T_2(0.1)$ too big or too small, and why? <details><summary>Answer</summary><div>The actual error is about $0.00017$, within the bound. $T_2(0.1)$ is too small, because every omitted term $\frac{(0.1)^n}{n!}$ is positive.</div></details></li>
+<li>With the same $M = 2$, what is the smallest $n$ for which Taylor's inequality guarantees $|R_n(0.1)| &lt; 10^{-8}$? <details><summary>Answer</summary><div>For $n = 4$ the bound is $\frac{2(0.1)^5}{5!} \approx 1.7\times10^{-7}$, too big. For $n = 5$ it is $\frac{2(0.1)^6}{6!} \approx 2.8\times10^{-9}$. So $n = 5$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>
 
@@ -268,7 +369,7 @@ They can also be used to sum series:</p>
 </ol>
 
 </div>
-<div class="chapter-nav"><a href="ch9.html">← previous</a><a href="outline.html">outline</a><a href="complex.html">next →</a></div>
+<div class="chapter-nav"><a href="ch9.html">← previous</a><a href="outline.html">course material</a><a href="complex.html">next →</a></div>
 <footer><a href="mailto:fraughn@unm.edu">fraughn@unm.edu</a>  |  UNM Math &amp; Statistics</footer>
 <script type="module">
 import { initFigures } from './calc2_figs.js';

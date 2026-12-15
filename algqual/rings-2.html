@@ -20,7 +20,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-<div class="breadcrumb"><a href="notes.html">outline</a> &rsaquo; <a href="rings.html">Ring Theory</a> &rsaquo; <span>Local rings and power series</span></div>
+<div class="breadcrumb"><a href="notes.html">course material</a> &rsaquo; <a href="rings.html">Ring Theory</a> &rsaquo; <span>Local rings and power series</span></div>
 <div class="part-nav"><a href="rings-1.html">&larr; Prime, maximal, and radical ideals</a><a href="rings.html">Ring Theory contents</a><a href="rings-3.html">Localization &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Local rings and power series</h2>
 
@@ -38,6 +38,19 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Remark.</span> <strong>Non-units form the maximal ideal.</strong> In a local ring with maximal ideal $\mathfrak{m}$, every element that isn't a unit is in $\mathfrak{m}$, so there's only one maximal ideal to keep track of. This makes many arguments easier than in a general ring, where there are several maximal ideals to consider. Localization is how we turn a ring into a local one, by looking at one prime at a time.
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for a local ring $(R, \mathfrak{m})$?</span>
+  <ol>
+    <li>$R$ a field: $\mathfrak{m} = (0)$, and every nonzero element is a unit.</li>
+    <li>$R = \mathbb{Z}/p^n$ for a prime $p$: an element is a unit iff $p$ does not divide it, so the non-units form the ideal $(p)$ and $R$ is local with $\mathfrak{m} = (p)$. By contrast $\mathbb{Z}/6$ has the two maximal ideals $(2)$ and $(3)$, and in general $\mathbb{Z}/n$ is local iff $n$ is a prime power.</li>
+    <li>$R = k[x]/(x^n)$ for a field $k$: a polynomial is a unit iff its constant term is nonzero, so $\mathfrak{m} = (x)$, and $\mathfrak{m}^n = 0$.</li>
+    <li>$R = k[x,y]/(x,y)^2$: $\mathfrak{m} = (x, y)$, and every product of two elements of $\mathfrak{m}$ is $0$.</li>
+    <li>$R = \mathbb{Z}_{(p)}$: $a/b$ with $p \nmid b$ is a unit iff $p \nmid a$, so $\mathfrak{m} = p\mathbb{Z}_{(p)}$.</li>
+    <li>Not local: $k \times k$ has the two maximal ideals $k \times 0$ and $0 \times k$, and $k[x]$ has a maximal ideal $(x - a)$ for each $a \in k$.</li>
+    <li>Quotients: if $R$ is local and $I \neq R$, then $R/I$ is local with maximal ideal $\mathfrak{m}/I$. For example $\mathbb{Z}_{(p)}/p^n\mathbb{Z}_{(p)} \cong \mathbb{Z}/p^n$. Taking $I = \mathfrak{m}$ gives the residue field $R/\mathfrak{m}$, such as $\mathbb{Z}_{(p)}/p\mathbb{Z}_{(p)} \cong \mathbb{F}_p$.</li>
+  </ol>
+</div>
+
 <div class="thm-block prop">
   <span class="thm-label">Prop.</span> <strong>$K[[x]]$ is a local PID.</strong> <span class="cite">(D&amp;F &sect;7.2, Ex. 3)</span>
   Let $K$ be a field. Then $K[[x]]$ is the ring of formal power series $\sum_{n \geq 0} a_n x^n$ with coefficients in $K$. <em>A series is a unit in $K[[x]]$ iff $a_0 \neq 0$.</em> This is because we can solve for the coefficients of the inverse one at a time, starting from the constant term, and the only thing we ever divide by is $a_0$. So the non-units are the series with $a_0 = 0$, which is the ideal $(x)$, and the ring is local. Every nonzero ideal $I$ has an element of smallest order $k$ (the lowest power of $x$ that appears), which is $x^k$ times a unit, so $I = (x^k)$. Hence $K[[x]]$ is a PID, in fact a discrete valuation ring.
@@ -45,6 +58,20 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 
 <div class="thm-block comp">
   <span class="thm-label">Computation.</span> To invert $1 - x$ in $K[[x]]$ we want $\sum a_n x^n$ with $(1-x)\sum a_n x^n = 1$. Comparing coefficients gives $a_0 = 1$ and $a_n = a_{n-1}$ for every $n \geq 1$, so $(1-x)^{-1} = 1 + x + x^2 + x^3 + \cdots$. To invert $2 + x$ in $\mathbb{Q}[[x]]$, pull out $2$ to get $\tfrac{1}{2}(1 + x/2)^{-1} = \tfrac{1}{2}\sum (-x/2)^n$.
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $f$ in $K[[x]]$, and when is $f$ a unit?</span>
+  <ol>
+    <li>$f = a_0$ a constant: a unit iff $a_0 \neq 0$.</li>
+    <li>$f = 1 + x$: $(1+x)^{-1} = 1 - x + x^2 - \cdots$. Over $K = \mathbb{F}_2$ this is $1 + x + x^2 + \cdots$, the same series as $(1-x)^{-1}$, since $1 + x = 1 - x$ there.</li>
+    <li>$f = (1-x)^2$: squaring $(1-x)^{-1}$ gives $(1-x)^{-2} = \sum_{n \geq 0} (n+1)x^n$.</li>
+    <li>$f = 1 - x - x^2$ over $\mathbb{Q}$: comparing coefficients, the inverse $\sum a_n x^n$ has $a_0 = a_1 = 1$ and $a_n = a_{n-1} + a_{n-2}$, so its coefficients are the Fibonacci numbers.</li>
+    <li>$f$ with $a_0 = 0$, such as $f = x$: not a unit. $f = x^2 + x^3 = x^2(1+x)$ is $x^2$ times a unit, so $(x^2 + x^3) = (x^2)$, and also $(x^2 + x^3, x^5) = (x^2)$.</li>
+    <li>The quotient $K[[x]]/(x^n)$: it remembers only $a_0, \ldots, a_{n-1}$, so $K[[x]]/(x^n) \cong K[x]/(x^n)$. The local rings $K[x]/(x^n)$ are quotients of $K[[x]]$.</li>
+    <li>Coefficients in $\mathbb{Z}$ instead of a field: the same argument shows that $f \in \mathbb{Z}[[x]]$ is a unit iff $a_0 = \pm 1$. So $2 + x$ is a unit in $\mathbb{Q}[[x]]$ but not in $\mathbb{Z}[[x]]$, and $\mathbb{Z}[[x]]$ is not local, since $(2, x)$ and $(3, x)$ are different maximal ideals.</li>
+    <li>Fractions: every nonzero $f$ is $x^k u$ with $u$ a unit, so allowing negative powers of $x$ gives the fraction field $K((x))$ of Laurent series $\sum_{n \geq -k} a_n x^n$.</li>
+  </ol>
 </div>
 
 <div class="part-nav"><a href="rings-1.html">&larr; Prime, maximal, and radical ideals</a><a href="rings.html">Ring Theory contents</a><a href="rings-3.html">Localization &rarr;</a></div>

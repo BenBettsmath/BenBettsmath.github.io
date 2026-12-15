@@ -27,7 +27,7 @@ window.MathJax = {
 </div>
 <div class="page-content">
 <h2>Appendix H · Complex Numbers</h2>
-<div class="chapter-nav"><a href="ch11.html">← previous</a><a href="outline.html">outline</a><span class="disabled">next →</span></div>
+<div class="chapter-nav"><a href="ch11.html">← previous</a><a href="outline.html">course material</a><span class="disabled">next →</span></div>
 <p>Complex numbers are numbers of the form $a + bi$ with $i^2 = -1$, drawn as points in a plane. Addition is vector addition. Multiplication is less obvious in coordinates but becomes simple in polar form: multiply the lengths and add the angles. This fact gives De Moivre's theorem, the $n$th roots of a complex number, and, together with the Maclaurin series of 11.10, Euler's formula $e^{i\theta} = \cos\theta + i\sin\theta$.</p>
 <div class="section"><h3>Arithmetic</h3>
 
@@ -47,6 +47,15 @@ window.MathJax = {
 <p><b>Square roots of negatives and quadratics.</b> For $r &gt; 0$, the principal square root of $-r$ is $\sqrt{-r} = \sqrt r\,i$. So every quadratic $ax^2 + bx + c$ with real coefficients has roots $\dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$, and when $b^2 - 4ac &lt; 0$ these are a conjugate pair. Example: $x^2 + 2x + 5 = 0$ has roots $-1 \pm 2i$. More generally every polynomial of degree $n \ge 1$ with complex coefficients has $n$ complex roots counted with multiplicity (the Fundamental Theorem of Algebra).</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The rule $\sqrt a\sqrt b = \sqrt{ab}$ fails when $a$ and $b$ are both negative. $\sqrt{-4}\,\sqrt{-9} = (2i)(3i) = -6$, while $\sqrt{(-4)(-9)} = \sqrt{36} = 6$. Convert each root to the form $\sqrt r\,i$ before multiplying.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we divide by a complex number, and why does the conjugate work?</b></p>
+<ol>
+<li>Write $\dfrac{1}{1 + \sqrt2}$ without a root in the denominator. <details><summary>Answer</summary><div>Multiply top and bottom by $1 - \sqrt2$: $\dfrac{1 - \sqrt2}{1 - 2} = \sqrt2 - 1$.</div></details></li>
+<li>Compute $(3 + 4i)(3 - 4i)$. <details><summary>Answer</summary><div>$9 - 16i^2 = 25$, a real number.</div></details></li>
+<li>Write $\dfrac{1}{3 + 4i}$ in the form $a + bi$. <details><summary>Answer</summary><div>$\dfrac{3 - 4i}{25} = \dfrac{3}{25} - \dfrac{4}{25}i$.</div></details></li>
+<li>Write $\dfrac{5 + 5i}{3 + 4i}$ in the form $a + bi$. <details><summary>Answer</summary><div>$\dfrac{(5 + 5i)(3 - 4i)}{25} = \dfrac{35 - 5i}{25} = \dfrac75 - \dfrac15i$.</div></details></li>
+<li>Check the last answer by multiplying it by $3 + 4i$. <details><summary>Answer</summary><div>$\bigl(\tfrac75 - \tfrac15i\bigr)(3 + 4i) = \tfrac{21}{5} + \tfrac45 + \bigl(\tfrac{28}{5} - \tfrac35\bigr)i = 5 + 5i$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>Polar Form</h3>
 
@@ -63,6 +72,15 @@ window.MathJax = {
 <p>So <b>multiplying by $w$ rotates by $\arg w$ and scales by $|w|$</b>. In particular $|zw| = |z|\,|w|$, and multiplying by $i$ (modulus $1$, argument $\pi/2$) is a quarter turn counterclockwise.</p>
 
 <div class="fig-inline-canvas"><canvas data-fig="complexMult"></canvas><div class="fig-cap"><b>Moduli multiply, arguments add.</b>Drag $z$ and $w$. The green arrow $zw$ has length $|z||w|$ and angle $\arg z + \arg w$.</div></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we find the polar form of $-1 - \sqrt3\,i$, and what does it tell us about products?</b></p>
+<ol>
+<li>Find the modulus and an argument of $1 + \sqrt3\,i$. <details><summary>Answer</summary><div>$r = \sqrt{1 + 3} = 2$ and $\theta = \pi/3$.</div></details></li>
+<li>Plot $-1 - \sqrt3\,i$. In which quadrant is it? What does $\tan^{-1}(b/a)$ give, and what is a correct argument? <details><summary>Answer</summary><div>It is in the third quadrant. $\tan^{-1}\frac{-\sqrt3}{-1} = \tan^{-1}\sqrt3 = \frac\pi3$, which points the opposite way. A correct argument is $\frac\pi3 + \pi = \frac{4\pi}{3}$, and the modulus is $2$.</div></details></li>
+<li>Multiply $(1 + \sqrt3\,i)(-1 - \sqrt3\,i)$ in the form $a + bi$. <details><summary>Answer</summary><div>$-1 - 2\sqrt3\,i - 3i^2 = 2 - 2\sqrt3\,i$.</div></details></li>
+<li>Multiply the same two numbers in polar form, and check against the previous step. <details><summary>Answer</summary><div>Modulus $2\cdot 2 = 4$, argument $\frac\pi3 + \frac{4\pi}3 = \frac{5\pi}3$. So $4\bigl(\cos\frac{5\pi}3 + i\sin\frac{5\pi}3\bigr) = 4\bigl(\frac12 - \frac{\sqrt3}{2}i\bigr) = 2 - 2\sqrt3\,i$.</div></details></li>
+<li>Multiply $2 - 2\sqrt3\,i$ by $i$. Describe the result geometrically. <details><summary>Answer</summary><div>$i(2 - 2\sqrt3\,i) = 2\sqrt3 + 2i$. It is the same point turned a quarter turn counterclockwise, with the same modulus $4$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>Powers and Roots</h3>
 
@@ -80,6 +98,16 @@ window.MathJax = {
 <div class="fig-inline-canvas"><canvas data-fig="complexPowers"></canvas><div class="fig-cap"><b>Powers spiral, roots form a polygon.</b>Drag $z$. In "powers" mode the dots are $1, z, \dots, z^n$. In "roots" mode they are the $n$ values whose $n$th power is $z$.</div></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Forgetting the $2k\pi$ gives only one root. There are always $n$ of them, and the real one (when it exists) is only one vertex of the polygon.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we find all solutions of $z^6 = -64$?</b> We start with equations we can solve by factoring.</p>
+<ol>
+<li>Solve $z^2 = -1$ and $z^4 = 1$ by factoring. <details><summary>Answer</summary><div>$z = \pm i$. And $z^4 - 1 = (z^2 - 1)(z^2 + 1)$ gives $z = \pm1, \pm i$.</div></details></li>
+<li>Plot the four solutions of $z^4 = 1$. What are their moduli and arguments? <details><summary>Answer</summary><div>All have modulus $1$, with arguments $0, \frac\pi2, \pi, \frac{3\pi}2$, spaced $\frac{2\pi}{4}$ apart: a square.</div></details></li>
+<li>Solve $z^2 = i$ with the root formula, and check one root by squaring. <details><summary>Answer</summary><div>$i = \cos\frac\pi2 + i\sin\frac\pi2$, so the roots have modulus $1$ and arguments $\frac\pi4$ and $\frac{5\pi}4$: $z = \pm\frac{\sqrt2}{2}(1 + i)$. Indeed $\frac12(1 + i)^2 = \frac12(2i) = i$.</div></details></li>
+<li>Write $-64$ in polar form and find the modulus and arguments of the six solutions of $z^6 = -64$. <details><summary>Answer</summary><div>$-64 = 64(\cos\pi + i\sin\pi)$. The roots have modulus $64^{1/6} = 2$ and arguments $\frac{\pi + 2k\pi}{6}$: $\frac\pi6, \frac\pi2, \frac{5\pi}6, \frac{7\pi}6, \frac{3\pi}2, \frac{11\pi}6$.</div></details></li>
+<li>Are any of the six roots real? Why should we expect this? <details><summary>Answer</summary><div>None of the arguments is $0$ or $\pi$, so none is real. This matches the fact that $x^6 \ge 0$ for every real $x$.</div></details></li>
+<li>Write the roots with arguments $\frac\pi2$ and $\frac\pi6$ in the form $a + bi$, and check one. <details><summary>Answer</summary><div>$2i$ and $\sqrt3 + i$. Check: $(2i)^6 = 64i^6 = 64\cdot(-1) = -64$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>Euler's Formula</h3>
 
@@ -96,6 +124,16 @@ window.MathJax = {
 <p><b>Example.</b> $e^{1 + i\pi/2} = e\bigl(\cos\frac\pi2 + i\sin\frac\pi2\bigr) = ei$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>In $e^{x + iy} = e^x(\cos y + i\sin y)$ the real part $x$ sets the modulus $e^x$ and the imaginary part $y$ sets the angle. Mixing them up, as in $e^{x + iy} = e^y(\cos x + i\sin x)$, is wrong. Also $\theta$ is in radians.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>What does $e^{x + iy}$ look like as $x$ and $y$ vary?</b></p>
+<ol>
+<li>Compute $e^{i\pi/2}$, $e^{i\pi}$, and $e^{2\pi i}$. <details><summary>Answer</summary><div>$i$, $-1$, and $1$.</div></details></li>
+<li>As $y$ goes from $0$ to $2\pi$, where does the point $e^{iy}$ move? <details><summary>Answer</summary><div>Once around the unit circle counterclockwise, starting and ending at $1$.</div></details></li>
+<li>What are the modulus and an argument of $e^{x + iy}$? <details><summary>Answer</summary><div>Modulus $e^x$ and argument $y$.</div></details></li>
+<li>Write $e^{\ln 2 + i\pi/3}$ in the form $a + bi$. <details><summary>Answer</summary><div>$2\bigl(\cos\frac\pi3 + i\sin\frac\pi3\bigr) = 1 + \sqrt3\,i$.</div></details></li>
+<li>Show that $e^{z + 2\pi i} = e^z$ for every complex $z$. How does this differ from the real function $e^x$? <details><summary>Answer</summary><div>$e^{z + 2\pi i} = e^z e^{2\pi i} = e^z\cdot 1$. So $e^z$ is periodic and not one-to-one, while the real $e^x$ is one-to-one.</div></details></li>
+<li>Expand both sides of $e^{i(\alpha + \beta)} = e^{i\alpha}e^{i\beta}$ and compare real parts. Here $\alpha$ and $\beta$ are real. <details><summary>Answer</summary><div>The left side has real part $\cos(\alpha + \beta)$. The right side is $(\cos\alpha + i\sin\alpha)(\cos\beta + i\sin\beta)$, with real part $\cos\alpha\cos\beta - \sin\alpha\sin\beta$. This is the addition formula for cosine.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>
 
@@ -111,7 +149,7 @@ window.MathJax = {
 </ol>
 
 </div>
-<div class="chapter-nav"><a href="ch11.html">← previous</a><a href="outline.html">outline</a><span class="disabled">next →</span></div>
+<div class="chapter-nav"><a href="ch11.html">← previous</a><a href="outline.html">course material</a><span class="disabled">next →</span></div>
 <footer><a href="mailto:fraughn@unm.edu">fraughn@unm.edu</a>  |  UNM Math &amp; Statistics</footer>
 <script type="module">
 import { initFigures } from './calc2_figs.js';

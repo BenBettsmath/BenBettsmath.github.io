@@ -20,7 +20,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-<div class="breadcrumb"><a href="notes.html">outline</a> &rsaquo; <a href="modules.html">Module Theory</a> &rsaquo; <span>Projective, injective, and flat modules</span></div>
+<div class="breadcrumb"><a href="notes.html">course material</a> &rsaquo; <a href="modules.html">Module Theory</a> &rsaquo; <span>Projective, injective, and flat modules</span></div>
 <div class="part-nav"><a href="modules-3.html">&larr; Finitely generated modules over a PID</a><a href="modules.html">Module Theory contents</a><a href="modules-5.html">Tensor products &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Projective, injective, and flat modules</h2>
 
@@ -39,6 +39,18 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Non-examples.</span> $\mathbb{Z}/2$ is not projective over $\mathbb{Z}$, since the surjection $\mathbb{Z} \twoheadrightarrow \mathbb{Z}/2$ does not split. $\mathbb{Z}$ is not injective as a $\mathbb{Z}$-module, since extending the identity map $\mathbb{Z} \to \mathbb{Z}$ along the injection $\mathbb{Z} \xrightarrow{\times 2} \mathbb{Z}$ would need a map $f$ with $f(2) = 1$, and there isn't one.
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $P$ in &ldquo;$P$ is projective&rdquo;?</span>
+  <ol>
+    <li>$P = 0$, $P = R$, and $P = R^n$: every free module is projective, as a direct summand of itself.</li>
+    <li>$R$ a field: every module is free, so every module is projective.</li>
+    <li>$R = \mathbb{Z}$, or any PID: projective is the same as free. So $\mathbb{Z}/n$ for $n \geq 2$ is not projective, and neither is $\mathbb{Q}$.</li>
+    <li>$P = R/I$: lifting the identity of $R/I$ along $R \twoheadrightarrow R/I$ splits $0 \to I \to R \to R/I \to 0$, and conversely a splitting makes $R/I$ a summand of $R$. So $R/I$ is projective iff that sequence splits. Over a domain with $0 \neq I \neq R$ it never splits (previous section), so $R/I$ is never projective there.</li>
+    <li>$R = R_1 \times R_2$ with both factors nonzero: $P = R_1 \times 0$ is projective, since $R = (R_1 \times 0) \oplus (0 \times R_2)$. It is not free, since $(0, 1)$ kills it and a nonzero free module has zero annihilator. With $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$, the group $\mathbb{Z}/2$ is a projective $\mathbb{Z}/6$-module that is not free.</li>
+    <li>$R = \mathbb{Z}/4$ and $P = (\mathbb{Z}/4)/(\bar 2) \cong \mathbb{Z}/2$: by the previous instance, $P$ is projective iff $0 \to \mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2 \to 0$ splits, and it does not. So $\mathbb{Z}/2$ is projective over $\mathbb{Z}/6$ but not over $\mathbb{Z}/4$.</li>
+  </ol>
+</div>
+
 <div class="thm-block thm">
   <span class="thm-label">Thm (Baer's Criterion).</span> <span class="cite">(D&amp;F &sect;10.5 Prop. 36)</span>
   An $R$-module $Q$ is injective iff for every left ideal $I \subseteq R$ and every $R$-linear map $\varphi: I \to Q$, $\varphi$ extends to $R \to Q$.
@@ -49,9 +61,33 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   Let $R$ be a PID and $Q$ an $R$-module. Every ideal of $R$ is principal, so a map $(r) \to Q$ is determined by where $r$ goes, say to $q$, and extending it to $R$ means finding $q' \in Q$ with $rq' = q$. Hence, by Baer's criterion applied to the ideals $(r)$, $Q$ is injective iff $rQ = Q$ for every nonzero $r \in R$ (i.e. $Q$ is divisible).
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for an injective module?</span>
+  <ol>
+    <li>$0$, and every vector space over a field: given an injection $N \hookrightarrow M$, choose a complement of the image of $N$ in $M$ and extend a map $N \to I$ by $0$ on it.</li>
+    <li>Over $\mathbb{Z}$, injective means divisible: $\mathbb{Q}$, $\mathbb{R}$, and $\mathbb{Q}/\mathbb{Z}$ are injective. $\mathbb{Z}$ is not, and $\mathbb{Z}/n$ for $n \geq 2$ is not, since $n(\mathbb{Z}/n) = 0 \neq \mathbb{Z}/n$.</li>
+    <li>Quotients of divisible groups are divisible, so $\mathbb{Q}/\mathbb{Z}$ and $\mathbb{Z}[1/p]/\mathbb{Z}$ (fractions with $p$-power denominators, modulo $\mathbb{Z}$) are injective $\mathbb{Z}$-modules. They are torsion, so injective modules can be torsion.</li>
+    <li>$\mathbb{Z}/4$ over itself, by Baer: the ideals are $0$, $(\bar 2)$, and $\mathbb{Z}/4$. A map $\varphi\colon (\bar 2) \to \mathbb{Z}/4$ has $2\varphi(\bar 2) = \varphi(\bar 0) = 0$, so $\varphi(\bar 2) \in \{\bar 0, \bar 2\}$, which means $\varphi(\bar 2) = 2q$ for some $q$, and $r \mapsto rq$ extends $\varphi$. So $\mathbb{Z}/4$ is injective over $\mathbb{Z}/4$ but not over $\mathbb{Z}$.</li>
+    <li>$\mathbb{Z}/2$ over $\mathbb{Z}/4$: not injective. The isomorphism $(\bar 2) \to \mathbb{Z}/2$ does not extend to $f\colon \mathbb{Z}/4 \to \mathbb{Z}/2$, since $f(\bar 2) = 2f(\bar 1) = 0$.</li>
+    <li>Over $k[x]$, a PID: the fraction field $k(x)$ is divisible, so injective. $k[x]$ itself is not, since $1 \notin x \cdot k[x]$.</li>
+  </ol>
+</div>
+
 <div class="thm-block thm">
   <span class="thm-label">Thm.</span> <strong>Finitely generated flat $=$ projective over a Noetherian ring.</strong> <span class="cite">(D&amp;F &sect;10.5 Cor. 42)</span>
   If $R$ is Noetherian and $M$ is finitely generated, then $M$ is flat iff $M$ is projective. (More generally, finitely presented flat $=$ projective over any ring.)
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for a flat module?</span>
+  <ol>
+    <li>Free and projective modules are flat, and over a field every module is flat.</li>
+    <li>Localizations: $S^{-1}R$ is a flat $R$-module. So $\mathbb{Q}$, $\mathbb{Z}_{(p)}$, and $\mathbb{Z}[1/p]$ are flat over $\mathbb{Z}$. None of them is projective, since in each, any two elements satisfy a nontrivial $\mathbb{Z}$-relation and no single element generates. They are not finitely generated, so the theorem does not apply.</li>
+    <li>$R/I$ with $R$ a domain and $0 \neq I \neq R$: not flat. For a nonzero $a \in I$, multiplication by $a$ is injective on $R$, and tensoring it with $R/I$ gives multiplication by $a$ on $R/I \otimes_R R \cong R/I$, which is $0$. So $\mathbb{Z}/n$ for $n \geq 2$ and $k[x]/(x)$ are not flat.</li>
+    <li>$\mathbb{Q}/\mathbb{Z}$ over $\mathbb{Z}$: not flat, since tensoring $\mathbb{Z} \xrightarrow{\times 2} \mathbb{Z}$ with it gives multiplication by $2$ on $\mathbb{Q}/\mathbb{Z}$, which kills $\overline{1/2}$. So an injective module need not be flat.</li>
+    <li>Finitely generated abelian groups: $\mathbb{Z}$ is Noetherian, so flat means projective, which means free. So $\mathbb{Z}^r \oplus \mathbb{Z}/a_1 \oplus \cdots \oplus \mathbb{Z}/a_m$ is flat iff $m = 0$.</li>
+    <li>$\mathbb{Z}/2$ over $\mathbb{Z}/4$: finitely generated over a Noetherian ring and not projective, so not flat. Over $\mathbb{Z}/6$ the same group is projective, hence flat.</li>
+  </ol>
 </div>
 
 <div class="thm-block prop">

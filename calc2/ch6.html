@@ -27,7 +27,7 @@ window.MathJax = {
 </div>
 <div class="page-content">
 <h2>Chapter 6 · Inverse Functions</h2>
-<div class="chapter-nav"><span class="disabled">← previous</span><a href="outline.html">outline</a><a href="ch7.html">next →</a></div>
+<div class="chapter-nav"><span class="disabled">← previous</span><a href="outline.html">course material</a><a href="ch7.html">next →</a></div>
 <p>This chapter covers inverse functions and the new functions they produce: logarithms as inverses of exponentials, inverse trig functions, and the hyperbolic functions. It ends with L'Hôpital's rule for indeterminate limits. One picture is used throughout. The graph of $f^{-1}$ is the graph of $f$ reflected across the line $y = x$, so a tangent line of slope $m$ becomes a tangent line of slope $1/m$.</p>
 <div class="section"><h3>6.1 Inverse Functions</h3>
 
@@ -54,6 +54,17 @@ window.MathJax = {
 <p><b>Example.</b> Let $f(x) = x^5 + 2x + 1$. Since $f'(x) = 5x^4 + 2 &gt; 0$ for every $x$, $f$ is one-to-one. To find $(f^{-1})'(4)$, first find $f^{-1}(4)$: we need $x$ with $x^5 + 2x + 1 = 4$, and $x = 1$ works. So $(f^{-1})'(4) = 1/f'(1) = 1/7$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Evaluate $f'$ at $f^{-1}(a)$, not at $a$. In the example, $1/f'(4)$ is wrong. The input $4$ is a <em>height</em> on the graph of $f$, and we need the slope of $f$ at the point with that height.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we find $(f^{-1})'(a)$ when we cannot solve for $f^{-1}$?</b> We first check the slope rule on functions whose inverses we can write down.</p>
+<ol>
+<li>Let $f(x) = 3x - 2$, so $f^{-1}(x) = (x + 2)/3$. What are the slopes of $f$ and of $f^{-1}$? <details><summary>Answer</summary><div>The slope of $f$ is $3$ and the slope of $f^{-1}$ is $1/3$.</div></details></li>
+<li>Let $f(x) = x^2$ for $x \ge 0$, so $f^{-1}(x) = \sqrt x$. The point $(3, 9)$ is on the graph of $f$. Which point on the graph of $f^{-1}$ corresponds to it? <details><summary>Answer</summary><div>The point $(9, 3)$, with the coordinates swapped.</div></details></li>
+<li>For the same $f$, compute $f'(3)$ and $(f^{-1})'(9)$ from the formulas. How are they related? <details><summary>Answer</summary><div>$f'(3) = 6$ and $(f^{-1})'(x) = \dfrac{1}{2\sqrt x}$, so $(f^{-1})'(9) = \dfrac16$. They are reciprocals.</div></details></li>
+<li>In the previous step, which of the two inputs, $9$ or $3$, is a height on the graph of $f$? Write $3$ in terms of $f^{-1}$ and $9$. <details><summary>Answer</summary><div>The input $9$ is a height of $f$, and $3 = f^{-1}(9)$. So $(f^{-1})'(9) = 1/f'(f^{-1}(9))$.</div></details></li>
+<li>Now let $f(x) = x^3 + x$. We cannot easily solve $y = x^3 + x$ for $x$. Why is $f$ still one-to-one? <details><summary>Answer</summary><div>$f'(x) = 3x^2 + 1 &gt; 0$ for every $x$, so $f$ is increasing.</div></details></li>
+<li>Find the number $b$ with $f(b) = 2$ by trying small integers. <details><summary>Answer</summary><div>$b = 1$, since $1 + 1 = 2$.</div></details></li>
+<li>Find $(f^{-1})'(2)$. <details><summary>Answer</summary><div>$(f^{-1})'(2) = \dfrac{1}{f'(1)} = \dfrac14$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>6.2–6.4 Exponential and Logarithmic Functions</h3>
 
@@ -77,6 +88,14 @@ window.MathJax = {
 <p>With change of base and the chain rule,</p>
 <div class="formula">$\dfrac{d}{dx}\,b^x = b^x \ln b, \qquad \dfrac{d}{dx}\log_b x = \dfrac{1}{x\ln b}, \qquad \displaystyle\int b^x\,dx = \frac{b^x}{\ln b} + C, \qquad \frac{d}{dx}\ln g(x) = \frac{g'(x)}{g(x)}.$</div>
 <p>The last rule gives $\int \tan x\,dx = -\ln|\cos x| + C = \ln|\sec x| + C$, with $u = \cos x$.</p>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Why does $\int \frac{dx}{x}$ equal $\ln|x| + C$, with an absolute value?</b></p>
+<ol>
+<li>What is the domain of $\ln x$? What is the domain of $1/x$? <details><summary>Answer</summary><div>$\ln x$ is defined for $x &gt; 0$, and $1/x$ for $x \ne 0$. So $\ln x$ is an antiderivative of $1/x$ on only half of its domain.</div></details></li>
+<li>For $x &lt; 0$, let $g(x) = \ln(-x)$. Find $g'(x)$ with the chain rule. <details><summary>Answer</summary><div>$g'(x) = \dfrac{1}{-x}\cdot(-1) = \dfrac1x$.</div></details></li>
+<li>Which single formula equals $\ln x$ for $x &gt; 0$ and $\ln(-x)$ for $x &lt; 0$? <details><summary>Answer</summary><div>$\ln|x|$. So $\frac{d}{dx}\ln|x| = \frac1x$ for every $x \ne 0$.</div></details></li>
+<li>Evaluate $\displaystyle\int_{-e}^{-1}\frac{dx}{x}$. Does the sign of the answer agree with the graph of $1/x$ on $[-e, -1]$? <details><summary>Answer</summary><div>$\ln|-1| - \ln|-e| = 0 - 1 = -1$. It is negative, as it must be, since $1/x &lt; 0$ on that interval.</div></details></li>
+</ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="expBase"></canvas><div class="fig-cap"><b>The slope of $b^x$ at $0$ is $\ln b$.</b>Slide $b$. The tangent at $(0, 1)$ has slope exactly $1$ only when $b = e$. The orange curve is the reflection of the blue one across $y = x$.</div></div>
 
@@ -87,6 +106,16 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>There are three different rules, and the choice depends on where the variable is. For a variable base and a constant exponent, $\frac{d}{dx}x^n = n x^{n-1}$. For a constant base and a variable exponent, $\frac{d}{dx}b^x = b^x\ln b$. When the variable is in both, use logarithmic differentiation. Applying the power rule to $2^x$ or to $x^x$ is wrong.</p>
 <p>Also $\ln(a + b) \ne \ln a + \ln b$. The logarithm of a sum does not simplify.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we differentiate $x^x$?</b> The variable is in both the base and the exponent, so neither rule we know applies directly.</p>
+<ol>
+<li>Differentiate $x^3$ and $3^x$. Where is the variable in each? <details><summary>Answer</summary><div>$\frac{d}{dx}x^3 = 3x^2$ (variable in the base) and $\frac{d}{dx}3^x = 3^x\ln 3$ (variable in the exponent).</div></details></li>
+<li>Write $3^x$ as a power of $e$ and differentiate it with the chain rule. <details><summary>Answer</summary><div>$3^x = e^{x\ln 3}$, so its derivative is $e^{x\ln 3}\ln 3 = 3^x\ln 3$, as before.</div></details></li>
+<li>For $x &gt; 0$, write $x^x$ as a power of $e$ in the same way. <details><summary>Answer</summary><div>$x^x = e^{x\ln x}$.</div></details></li>
+<li>Differentiate $e^{x\ln x}$ with the chain rule. <details><summary>Answer</summary><div>$e^{x\ln x}\,(\ln x + 1) = x^x(\ln x + 1)$.</div></details></li>
+<li>Now take $\ln$ of $y = x^x$ and differentiate implicitly. Do we get the same answer? <details><summary>Answer</summary><div>$\ln y = x\ln x$, so $y'/y = \ln x + 1$ and $y' = x^x(\ln x + 1)$. Yes.</div></details></li>
+<li>The power rule would give $x\cdot x^{x-1} = x^x$ and the exponential rule would give $x^x\ln x$. How do these compare with the correct answer? <details><summary>Answer</summary><div>The correct answer $x^x + x^x\ln x$ is their sum. Each wrong rule treats one of the two appearances of $x$ as a constant, and the derivative collects the change from both.</div></details></li>
+</ol></div>
 
 <p><b>$e$ as a limit.</b></p>
 <div class="formula">$\displaystyle e = \lim_{x \to 0}(1 + x)^{1/x} = \lim_{n\to\infty}\Bigl(1 + \frac1n\Bigr)^n.$</div>
@@ -110,6 +139,15 @@ window.MathJax = {
 <p><b>Continuous compounding.</b> An amount $A_0$ invested at annual rate $r$, compounded $n$ times a year, gives $A_0(1 + r/n)^{nt}$ after $t$ years. As $n \to \infty$ this tends to $A_0e^{rt}$, by the limit for $e$ in 6.4 applied with $x = r/n$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Find $k$ from data with logarithms and keep it exact ($k = \tfrac{1}{t}\ln\tfrac{y(t)}{y(0)}$) until the last step. Rounding $k$ early compounds error through the exponential. For decay, $k$ comes out negative, so do not insert another minus sign.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Given two measurements of a decaying quantity, how do we find its half-life?</b></p>
+<ol>
+<li>A quantity starts at $100$ and doubles every $5$ hours. How much is there after $5$, $10$, and $15$ hours? <details><summary>Answer</summary><div>$200$, $400$, and $800$.</div></details></li>
+<li>Write the amount after $t$ hours as $100\cdot 2^{t/5}$ and check it at $t = 10$. Then write $2^{t/5}$ as $e^{kt}$. What is $k$? <details><summary>Answer</summary><div>$100\cdot 2^{2} = 400$. Since $2^{t/5} = e^{(t/5)\ln 2}$, we get $k = \dfrac{\ln 2}{5} \approx 0.139$ per hour.</div></details></li>
+<li>A sample decays from $80$ mg to $60$ mg in $3$ days. Write $y(t) = 80e^{kt}$ with $t$ in days, and use $y(3) = 60$ to find $k$ exactly. <details><summary>Answer</summary><div>$e^{3k} = \tfrac34$, so $k = \tfrac13\ln\tfrac34$.</div></details></li>
+<li>Why must $k$ be negative here? Check that the formula agrees. <details><summary>Answer</summary><div>The amount decreases. Since $\tfrac34 &lt; 1$, $\ln\tfrac34 &lt; 0$.</div></details></li>
+<li>Find the half-life $T$ from $e^{kT} = \tfrac12$. <details><summary>Answer</summary><div>$T = \dfrac{\ln(1/2)}{k} = \dfrac{3\ln 2}{\ln(4/3)} \approx 7.23$ days. Both $\ln\tfrac12$ and $k$ are negative, so $T &gt; 0$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>6.6 Inverse Trigonometric Functions</h3>
 
@@ -135,6 +173,15 @@ window.MathJax = {
 <p><b>Example.</b> Simplify $\cos(\tan^{-1}x)$. Let $\theta = \tan^{-1}x$, so $\tan\theta = x$ with $-\pi/2 &lt; \theta &lt; \pi/2$. Draw a right triangle with opposite side $x$, adjacent side $1$, and hypotenuse $\sqrt{1 + x^2}$. Then $\cos\theta = 1/\sqrt{1 + x^2}$, which is positive, as it must be on that interval.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>$\sin^{-1}(\sin\tfrac{3\pi}{4})$ is $\tfrac{\pi}{4}$, not $\tfrac{3\pi}{4}$. The output of $\sin^{-1}$ must lie in $[-\pi/2, \pi/2]$, so we look for the angle in that range with the same sine, $\tfrac{\sqrt2}{2}$.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we simplify $\tan(\cos^{-1}x)$, with the correct sign?</b> We work a number first, then the same steps with $x$.</p>
+<ol>
+<li>Let $\theta = \cos^{-1}\tfrac35$. In which interval does $\theta$ lie, and what is $\cos\theta$? <details><summary>Answer</summary><div>$\theta$ is in $[0, \pi]$, in fact in $(0, \pi/2)$ since $\cos\theta = \tfrac35 &gt; 0$.</div></details></li>
+<li>Draw a right triangle with angle $\theta$, adjacent side $3$, and hypotenuse $5$. Find the opposite side and $\tan\theta$. <details><summary>Answer</summary><div>The opposite side is $4$, so $\tan\theta = \tfrac43$.</div></details></li>
+<li>Now let $\theta = \cos^{-1}(-\tfrac35)$. In which quadrant is $\theta$, and what is $\tan\theta$? <details><summary>Answer</summary><div>$\theta$ is in $(\pi/2, \pi)$, the second quadrant, where $\tan\theta &lt; 0$. So $\tan\theta = -\tfrac43$.</div></details></li>
+<li>For $0 &lt; x \le 1$, let $\theta = \cos^{-1}x$ and repeat the triangle step with adjacent side $x$ and hypotenuse $1$. <details><summary>Answer</summary><div>The opposite side is $\sqrt{1 - x^2}$, so $\tan\theta = \dfrac{\sqrt{1 - x^2}}{x}$.</div></details></li>
+<li>Does the formula $\dfrac{\sqrt{1 - x^2}}{x}$ also give the right sign for $-1 \le x &lt; 0$? Test it at $x = -\tfrac35$. <details><summary>Answer</summary><div>Yes. The numerator is $\ge 0$ and the denominator is negative, and at $x = -\tfrac35$ it gives $\dfrac{4/5}{-3/5} = -\tfrac43$. So $\tan(\cos^{-1}x) = \dfrac{\sqrt{1 - x^2}}{x}$ for $-1 \le x \le 1$, $x \ne 0$.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>6.7 Hyperbolic Functions</h3>
 
@@ -162,6 +209,15 @@ window.MathJax = {
 <div class="formula">$\sinh^{-1}x = \ln\bigl(x + \sqrt{x^2 + 1}\bigr), \qquad \cosh^{-1}x = \ln\bigl(x + \sqrt{x^2 - 1}\bigr)\ (x \ge 1), \qquad \tanh^{-1}x = \tfrac12\ln\dfrac{1 + x}{1 - x}\ (|x| &lt; 1).$</div>
 <p><em>Why, for $\sinh^{-1}$.</em> $y = \sinh^{-1}x$ means $x = (e^y - e^{-y})/2$. Multiply by $2e^y$: $(e^y)^2 - 2x\,e^y - 1 = 0$, a quadratic in $e^y$. Its positive root is $e^y = x + \sqrt{x^2 + 1}$.</p>
 <div class="formula">$\dfrac{d}{dx}\sinh^{-1}x = \dfrac{1}{\sqrt{1 + x^2}}, \qquad \dfrac{d}{dx}\cosh^{-1}x = \dfrac{1}{\sqrt{x^2 - 1}}, \qquad \dfrac{d}{dx}\tanh^{-1}x = \dfrac{1}{1 - x^2}.$</div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we find a formula for $\cosh^{-1}x$?</b> We solve $\cosh y = x$ for $y$, as was done above for $\sinh^{-1}$.</p>
+<ol>
+<li>Solve $e^{2y} - 5e^y + 6 = 0$ for $y$ by writing it as a quadratic in $u = e^y$. <details><summary>Answer</summary><div>$u^2 - 5u + 6 = (u - 2)(u - 3) = 0$, so $e^y = 2$ or $3$, and $y = \ln 2$ or $\ln 3$.</div></details></li>
+<li>Let $x \ge 1$ and $y \ge 0$ with $\cosh y = x$. Multiply $x = (e^y + e^{-y})/2$ by $2e^y$ and write the result as a quadratic in $u = e^y$. <details><summary>Answer</summary><div>$u^2 - 2xu + 1 = 0$.</div></details></li>
+<li>Solve for $u$. <details><summary>Answer</summary><div>$u = x \pm \sqrt{x^2 - 1}$.</div></details></li>
+<li>The two roots multiply to $1$. Which one satisfies $u \ge 1$, as $y \ge 0$ requires? <details><summary>Answer</summary><div>$u = x + \sqrt{x^2 - 1} \ge 1$. So $\cosh^{-1}x = \ln\bigl(x + \sqrt{x^2 - 1}\bigr)$.</div></details></li>
+<li>What is $\ln\bigl(x - \sqrt{x^2 - 1}\bigr)$, and why did it appear? <details><summary>Answer</summary><div>It equals $-\cosh^{-1}x$, since the roots multiply to $1$. Because $\cosh$ is even, $\cosh y = x$ has the two solutions $\pm\cosh^{-1}x$, and restricting to $y \ge 0$ picks one.</div></details></li>
+</ol></div>
 
 <p><b>Example.</b> $\sinh(\ln x) = \dfrac{e^{\ln x} - e^{-\ln x}}{2} = \dfrac{x - 1/x}{2} = \dfrac{x^2 - 1}{2x}$ for $x &gt; 0$. And $\frac{d}{dx}\tanh(3x) = 3\operatorname{sech}^2(3x)$ by the chain rule.</p>
 
@@ -191,6 +247,15 @@ window.MathJax = {
 </ul>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>L'Hôpital's rule can lead back to the original limit. For $\displaystyle\lim_{x\to\infty}\frac{\sqrt{x^2 + 1}}{x}$ it produces $\frac{x}{\sqrt{x^2 + 1}}$, then the original quotient again. Algebra settles it: divide top and bottom by $x$ to get $\sqrt{1 + 1/x^2} \to 1$.</p></div>
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>How do we evaluate a limit of type $1^\infty$, such as $\displaystyle\lim_{x\to 0^+}(1 + 2x)^{1/x}$?</b></p>
+<ol>
+<li>Evaluate $(1 + 2x)^{1/x}$ at $x = 0.1$ and $x = 0.01$ with a calculator. <details><summary>Answer</summary><div>$1.2^{10} \approx 6.19$ and $1.02^{100} \approx 7.24$.</div></details></li>
+<li>The base tends to $1$. Why is the limit not simply $1$? <details><summary>Answer</summary><div>The exponent $1/x$ tends to $\infty$ at the same time. A base slightly above $1$ raised to a huge power can be large, and the numbers in the first step are not near $1$.</div></details></li>
+<li>Let $y = (1 + 2x)^{1/x}$. Write $\ln y$ as a quotient. Of which type is it? <details><summary>Answer</summary><div>$\ln y = \dfrac{\ln(1 + 2x)}{x}$, of type $\tfrac00$.</div></details></li>
+<li>Apply L'Hôpital's rule to that quotient. <details><summary>Answer</summary><div>$\displaystyle\lim_{x\to0^+}\frac{2/(1 + 2x)}{1} = 2$.</div></details></li>
+<li>The limit $2$ is the limit of which quantity? Find $\lim y$ and compare with the first step. <details><summary>Answer</summary><div>It is $\lim\ln y$, so $\lim y = e^2 \approx 7.39$, which the numbers $6.19$, $7.24$ approach.</div></details></li>
+</ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>
 
@@ -221,7 +286,7 @@ window.MathJax = {
 <p><b>Indeterminate limits.</b> Identify the form. For $\tfrac00$ or $\tfrac\infty\infty$, use L'Hôpital's rule. For $0\cdot\infty$, rewrite as a quotient. For $\infty - \infty$, combine into one fraction. For $0^0$, $\infty^0$, $1^\infty$, take $\ln$ and exponentiate at the end.</p>
 
 </div>
-<div class="chapter-nav"><span class="disabled">← previous</span><a href="outline.html">outline</a><a href="ch7.html">next →</a></div>
+<div class="chapter-nav"><span class="disabled">← previous</span><a href="outline.html">course material</a><a href="ch7.html">next →</a></div>
 <footer><a href="mailto:fraughn@unm.edu">fraughn@unm.edu</a>  |  UNM Math &amp; Statistics</footer>
 <script type="module">
 import { initFigures } from './calc2_figs.js';

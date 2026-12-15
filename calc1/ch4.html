@@ -30,7 +30,7 @@ window.MathJax = {
 </div>
 <div class="page-content">
 <h2>Chapter 4 · Integrals</h2>
-<div class="chapter-nav"><a href="ch3.html">← previous</a><a href="outline.html">outline</a><a href="ch5.html">next →</a></div>
+<div class="chapter-nav"><a href="ch3.html">← previous</a><a href="outline.html">course material</a><a href="ch5.html">next →</a></div>
 <p>This chapter begins the second half of calculus. The area under a curve and the distance traveled at a given velocity are both limits of sums of areas of thin rectangles. That limit is the definite integral. The Fundamental Theorem of Calculus then says that integration and differentiation are inverse processes, so the antiderivatives of Chapter 3 compute areas exactly.</p>
 <div class="section"><h3>4.1 Areas and Distances</h3>
 
@@ -47,6 +47,17 @@ window.MathJax = {
 
 <p><b>Distance.</b> If an object moves with velocity $v(t) \ge 0$, on the $i$th of $n$ time intervals of length $\Delta t = \tfrac{b - a}{n}$ it travels about $v(t_i^*)\,\Delta t$, with $t_i^*$ a sample time in that interval (speed times time, treating the speed as constant). So the distance traveled from $t = a$ to $t = b$ is $\displaystyle\lim_{n \to \infty}\sum_{i = 1}^n v(t_i^*)\,\Delta t$, the area under the velocity graph.</p>
 
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Estimate the area under $y = 4 - x^2$ from $x = 0$ to $x = 2$ with $n = 4$ rectangles. Which estimates are too big?</b></p>
+<ol>
+<li>Use one rectangle on $[0, 2]$, first with height $f(0)$, then with height $f(2)$. <details><summary>Answer</summary><div>$2 \cdot 4 = 8$ and $2 \cdot 0 = 0$. The area is between them.</div></details></li>
+<li>For $n = 4$, find $\Delta x$ and the endpoints $x_0, \ldots, x_4$. <details><summary>Answer</summary><div>$\Delta x = \frac{2 - 0}{4} = 0.5$, and the endpoints are $0, 0.5, 1, 1.5, 2$.</div></details></li>
+<li>Compute $L_4$ and $R_4$. <details><summary>Answer</summary><div>The values of $f$ at the endpoints are $4, 3.75, 3, 1.75, 0$. $L_4 = 0.5(4 + 3.75 + 3 + 1.75) = 6.25$ and $R_4 = 0.5(3.75 + 3 + 1.75 + 0) = 4.25$.</div></details></li>
+<li>Which of $L_4$ and $R_4$ is too big? Why? <details><summary>Answer</summary><div>$f$ is decreasing on $[0, 2]$, so on each subinterval the left endpoint gives the tallest height. $L_4$ is too big and $R_4$ is too small.</div></details></li>
+<li>Compute $M_4$. <details><summary>Answer</summary><div>The midpoints are $0.25, 0.75, 1.25, 1.75$, with $f$-values $3.9375, 3.4375, 2.4375, 0.9375$. $M_4 = 0.5 \cdot 10.75 = 5.375$. (The exact area is $\frac{16}{3} \approx 5.33$.)</div></details></li>
+<li>An object moves with velocity $v(t) = 4 - t^2$ m/s for $0 \le t \le 2$ s. What do these numbers say about it? <details><summary>Answer</summary><div>They are the same sums. The distance traveled is between $R_4 = 4.25$ m and $L_4 = 6.25$ m, and $M_4$ estimates it as about $5.4$ m.</div></details></li>
+</ol></div>
+
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>With $n$ rectangles there are $n + 1$ endpoints $x_0, \ldots, x_n$. The left sum uses $x_0, \ldots, x_{n - 1}$ and the right sum uses $x_1, \ldots, x_n$. Neither sum uses all $n + 1$. Always multiply by $\Delta x$.</p></div>
 </div>
 
@@ -61,7 +72,28 @@ window.MathJax = {
 
 <p><b>Evaluating with sums.</b> The formulas $\displaystyle\sum_{i = 1}^n i = \frac{n(n + 1)}{2}$ and $\displaystyle\sum_{i = 1}^n i^2 = \frac{n(n + 1)(2n + 1)}{6}$ evaluate simple cases. Example: $\displaystyle\int_0^3 x^2\,dx = \lim_{n \to \infty}\sum_{i = 1}^n\left(\frac{3i}{n}\right)^2\frac3n = \lim_{n \to \infty}\frac{27}{n^3}\cdot\frac{n(n + 1)(2n + 1)}{6} = \frac{27\cdot 2}{6} = 9.$</p>
 
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Evaluate $\int_1^3 x^2\,dx$ as a limit of Riemann sums.</b></p>
+<ol>
+<li>Evaluate $\int_1^3 x\,dx$ using geometry. <details><summary>Answer</summary><div>The region is a trapezoid with parallel sides $1$ and $3$ and width $2$, so the integral is $\frac{1 + 3}{2} \cdot 2 = 4$.</div></details></li>
+<li>With $n$ subintervals of $[1, 3]$, find $\Delta x$ and the right endpoints $x_i$. <details><summary>Answer</summary><div>$\Delta x = \frac2n$ and $x_i = 1 + \frac{2i}{n}$. The $x_i$ start at $1$, not at $0$.</div></details></li>
+<li>Write $R_n$ for $\int_1^3 x\,dx$, evaluate it with $\sum i = \frac{n(n + 1)}{2}$, and let $n \to \infty$. <details><summary>Answer</summary><div>$R_n = \sum_{i = 1}^n\left(1 + \frac{2i}{n}\right)\frac2n = 2 + \frac{4}{n^2}\cdot\frac{n(n + 1)}{2} = 2 + \frac{2(n + 1)}{n} \to 4$, matching step 1.</div></details></li>
+<li>For $\int_1^3 x^2\,dx$, expand $\left(1 + \frac{2i}{n}\right)^2$ and write $R_n$ as three sums. <details><summary>Answer</summary><div>$\left(1 + \frac{2i}{n}\right)^2 = 1 + \frac{4i}{n} + \frac{4i^2}{n^2}$, so $R_n = \frac2n\sum_{i = 1}^n 1 + \frac{8}{n^2}\sum_{i = 1}^n i + \frac{8}{n^3}\sum_{i = 1}^n i^2$.</div></details></li>
+<li>Check the formula from step 4 against $R_2$ computed directly. <details><summary>Answer</summary><div>Directly, $\Delta x = 1$ and the right endpoints are $2$ and $3$, so $R_2 = 4 + 9 = 13$. The formula gives $2 + \frac84 \cdot 3 + \frac88\cdot\frac{2 \cdot 3 \cdot 5}{6} = 2 + 6 + 5 = 13$.</div></details></li>
+<li>Evaluate the sums and let $n \to \infty$. <details><summary>Answer</summary><div>$R_n = 2 + \frac{4(n + 1)}{n} + \frac{4(n + 1)(2n + 1)}{3n^2} \to 2 + 4 + \frac83 = \frac{26}{3}$.</div></details></li>
+</ol></div>
+
 <p><b>Evaluating with geometry.</b> If the region is made of rectangles, triangles, and circles, use their area formulas. $\displaystyle\int_{-2}^{2}\sqrt{4 - x^2}\,dx = 2\pi$ is the area of the upper half of the circle $x^2 + y^2 = 4$. And $\displaystyle\int_0^2\left(1 + \sqrt{4 - x^2}\right)dx = 2 + \pi$ is the area of a $2$ by $1$ rectangle plus a quarter circle of radius $2$.</p>
+
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Evaluate $\int_0^4 (x - 1)\,dx$, and find the area of the region between $y = x - 1$ and the $x$-axis for $0 \le x \le 4$.</b></p>
+<ol>
+<li>Evaluate $\int_1^4 (x - 1)\,dx$ using geometry. <details><summary>Answer</summary><div>The region is a triangle with base $3$ and height $3$, so the integral is $\frac92$.</div></details></li>
+<li>What sign do the terms $f(x_i^*)\Delta x$ of a Riemann sum for $\int_0^1 (x - 1)\,dx$ have? Evaluate this integral. <details><summary>Answer</summary><div>$x - 1 &lt; 0$ on $[0, 1)$, so the terms are negative (or $0$). The triangle below the axis has area $\frac12$, so the integral is $-\frac12$.</div></details></li>
+<li>Find $\int_0^4 (x - 1)\,dx$. <details><summary>Answer</summary><div>The net area is $-\frac12 + \frac92 = 4$.</div></details></li>
+<li>Find the area of the region. <details><summary>Answer</summary><div>$\frac12 + \frac92 = 5$.</div></details></li>
+<li>Find a number $b &gt; 1$ with $\int_0^b (x - 1)\,dx = 0$. <details><summary>Answer</summary><div>The triangle above the axis must have area $\frac12$: $\frac{(b - 1)^2}{2} = \frac12$, so $b = 2$.</div></details></li>
+</ol></div>
 
 <p><b>Properties.</b> Let $f$ and $g$ be integrable and let $c$ be a constant. Then</p>
 <ul class="tight">
@@ -90,10 +122,32 @@ window.MathJax = {
 <p>For a variable lower limit, reverse the limits: $\int_{v(x)}^a f\,dt = -\int_a^{v(x)} f\,dt$. With both limits variable, split at a constant: $\dfrac{d}{dx}\displaystyle\int_{v(x)}^{u(x)} f(t)\,dt = f(u(x))\,u'(x) - f(v(x))\,v'(x)$.</p>
 <p><b>Examples.</b> $\dfrac{d}{dx}\displaystyle\int_1^x\sqrt{1 + t^3}\,dt = \sqrt{1 + x^3}$. $\ \dfrac{d}{dx}\displaystyle\int_1^{x^3}\frac{dt}{1 + t^2} = \frac{3x^2}{1 + x^6}$. $\ \dfrac{d}{dx}\displaystyle\int_x^{3}\sin(t^3)\,dt = -\sin(x^3)$.</p>
 
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Find $\dfrac{d}{dx}\displaystyle\int_x^{x^2}\cos t\,dt$.</b></p>
+<ol>
+<li>Let $g(x) = \int_0^x 3\,dt$ for $x &gt; 0$. Find $g(x)$ from geometry, and then $g'(x)$. <details><summary>Answer</summary><div>The region is a rectangle of width $x$ and height $3$, so $g(x) = 3x$ and $g'(x) = 3$, the height of the integrand.</div></details></li>
+<li>Let $g(x) = \int_0^x 2t\,dt$ for $x &gt; 0$. Find $g(x)$ and $g'(x)$. <details><summary>Answer</summary><div>The region is a triangle with base $x$ and height $2x$, so $g(x) = x^2$ and $g'(x) = 2x$, the integrand at $t = x$.</div></details></li>
+<li>Find $\dfrac{d}{dx}\displaystyle\int_1^x\cos t\,dt$. <details><summary>Answer</summary><div>$\cos x$, by FTC Part 1.</div></details></li>
+<li>Find $\dfrac{d}{dx}\displaystyle\int_1^{x^2}\cos t\,dt$. <details><summary>Answer</summary><div>This is $G(x^2)$ with $G(u) = \int_1^u\cos t\,dt$ and $G'(u) = \cos u$. By the chain rule the derivative is $\cos(x^2) \cdot 2x$.</div></details></li>
+<li>Find $\dfrac{d}{dx}\displaystyle\int_x^1\cos t\,dt$. <details><summary>Answer</summary><div>$\int_x^1\cos t\,dt = -\int_1^x\cos t\,dt$, so the derivative is $-\cos x$.</div></details></li>
+<li>Split the target integral at $1$ and finish. <details><summary>Answer</summary><div>$\int_x^{x^2}\cos t\,dt = \int_x^1\cos t\,dt + \int_1^{x^2}\cos t\,dt$, so the derivative is $2x\cos(x^2) - \cos x$.</div></details></li>
+</ol></div>
+
 <div class="thm"><div class="thm-name">FTC, Part 2</div>If $f$ is continuous on $[a, b]$ and $F$ is any antiderivative of $f$ ($F' = f$), then
 $$\int_a^b f(x)\,dx = F(b) - F(a).$$</div>
 <p><em>Why.</em> By Part 1, $g(x) = \int_a^x f(t)\,dt$ is an antiderivative of $f$, so $g = F + C$ for some constant $C$, since the theorem of 3.7 says every antiderivative of $f$ on an interval is $F$ plus a constant. Then $\int_a^b f\,dx = g(b) - g(a) = (F(b) + C) - (F(a) + C) = F(b) - F(a)$. <em>Slope picture.</em> $F(b) - F(a)$ is the total change in $F$, and that is the sum of the small changes $F'(x)\,\Delta x = f(x)\,\Delta x$, which is a Riemann sum for $\int_a^b f\,dx$.</p>
 <p>We write $F(b) - F(a) = \big[F(x)\big]_a^b$. <b>Examples.</b> $\displaystyle\int_1^4\left(2x + \frac{1}{\sqrt x}\right)dx = \Big[x^2 + 2\sqrt x\Big]_1^4 = (16 + 4) - (1 + 2) = 17$. $\ \displaystyle\int_0^\pi\sin x\,dx = \Big[-\cos x\Big]_0^\pi = 1 - (-1) = 2$.</p>
+
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Evaluate $\displaystyle\int_1^4\frac{x - 1}{\sqrt x}\,dx$.</b></p>
+<ol>
+<li>Evaluate $\int_0^2 x\,dx$ with FTC Part 2, and compare with the area of a triangle. <details><summary>Answer</summary><div>$\left[\frac{x^2}{2}\right]_0^2 = 2$. The triangle with base $2$ and height $2$ has area $2$.</div></details></li>
+<li>Redo step 1 with the antiderivative $\frac{x^2}{2} + 7$. Does the answer change? <details><summary>Answer</summary><div>$(2 + 7) - (0 + 7) = 2$. The constant cancels, so any antiderivative gives the same answer.</div></details></li>
+<li>Write the integrand $\frac{x - 1}{\sqrt x}$ as a sum of powers of $x$. <details><summary>Answer</summary><div>$x^{1/2} - x^{-1/2}$.</div></details></li>
+<li>Find an antiderivative. <details><summary>Answer</summary><div>$F(x) = \frac23 x^{3/2} - 2x^{1/2}$. (Check: $F'(x) = x^{1/2} - x^{-1/2}$.)</div></details></li>
+<li>Evaluate the integral. <details><summary>Answer</summary><div>$F(4) = \frac{16}{3} - 4 = \frac43$ and $F(1) = \frac23 - 2 = -\frac43$, so the integral is $\frac83$.</div></details></li>
+<li>Check the size of the answer with the comparison property. The integrand $\sqrt x - \frac{1}{\sqrt x}$ is increasing on $[1, 4]$. <details><summary>Answer</summary><div>Its values run from $0$ at $x = 1$ to $\frac32$ at $x = 4$, so the integral is between $0$ and $3 \cdot \frac32 = \frac92$. The answer $\frac83 \approx 2.67$ is in that range.</div></details></li>
+</ol></div>
 
 <div class="note"><div class="note-name">The two parts of the FTC</div><p>Part 1: the area function $g$ changes at the rate $f(x)$, the height at its moving edge. Part 2: adding up the small changes $F'(x)\,\Delta x$ of $F$ across $[a, b]$ gives its total change $F(b) - F(a)$.</p></div>
 
@@ -117,6 +171,16 @@ $$\int_a^b f(x)\,dx = F(b) - F(a).$$</div>
 <p><b>Example.</b> For $v(t) = (t - 1)(t - 4) = t^2 - 5t + 4$ on $[0, 5]$, split at the zeros $t = 1, 4$: $\int_0^1 v\,dt = \tfrac{11}{6}$, $\int_1^4 v\,dt = -\tfrac92$, $\int_4^5 v\,dt = \tfrac{11}{6}$. The displacement is $\tfrac{11}{6} - \tfrac92 + \tfrac{11}{6} = -\tfrac56$ m. The distance is $\tfrac{11}{6} + \tfrac92 + \tfrac{11}{6} = \tfrac{49}{6}$ m.</p>
 <p><b>Example (absolute value).</b> $\displaystyle\int_0^5|x - 2|\,dx = \int_0^2(2 - x)\,dx + \int_2^5(x - 2)\,dx = 2 + \tfrac92 = \tfrac{13}{2}.$ (These are the areas of two triangles.)</p>
 
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>A particle moves on a line with velocity $v(t) = t^2 - 2t - 3$ m/s for $0 \le t \le 4$. Find its displacement and the distance it travels.</b></p>
+<ol>
+<li>First take $v(t) = -2$ m/s for $0 \le t \le 3$. Find the displacement and the distance. <details><summary>Answer</summary><div>Displacement $-6$ m, distance $6$ m.</div></details></li>
+<li>Where does $v$ change sign on $[0, 4]$? <details><summary>Answer</summary><div>$v(t) = (t - 3)(t + 1)$, so $v &lt; 0$ on $[0, 3)$ and $v &gt; 0$ on $(3, 4]$.</div></details></li>
+<li>Compute $\int_0^3 v(t)\,dt$ and $\int_3^4 v(t)\,dt$. <details><summary>Answer</summary><div>An antiderivative is $\frac{t^3}{3} - t^2 - 3t$, with values $0$, $-9$, $-\frac{20}{3}$ at $t = 0, 3, 4$. So $\int_0^3 v\,dt = -9$ and $\int_3^4 v\,dt = -\frac{20}{3} + 9 = \frac73$.</div></details></li>
+<li>Find the displacement and the distance. <details><summary>Answer</summary><div>Displacement $-9 + \frac73 = -\frac{20}{3}$ m. Distance $9 + \frac73 = \frac{34}{3}$ m.</div></details></li>
+<li>If the particle starts at position $s(0) = 2$, where is it at $t = 4$? How far left does it get? <details><summary>Answer</summary><div>$s(4) = 2 - \frac{20}{3} = -\frac{14}{3}$. It moves left until $t = 3$, reaching $s(3) = 2 - 9 = -7$, its leftmost position.</div></details></li>
+</ol></div>
+
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>For distance, find where $v$ changes sign and split the integral there. Computing $\left|\int_a^b v\,dt\right|$ instead of $\int_a^b|v|\,dt$ gives $\tfrac56$ in the example above, not $\tfrac{49}{6}$.</p></div>
 </div>
 
@@ -135,9 +199,31 @@ $$\int f(g(x))\,g'(x)\,dx = \int f(u)\,du.$$</div>
   <li>$\displaystyle\int\frac{x + 1}{(x^2 + 2x + 5)^3}\,dx$. Let $u = x^2 + 2x + 5$, $du = 2(x + 1)\,dx$: $\displaystyle\int\tfrac12 u^{-3}\,du = -\frac{1}{4u^2} + C = -\frac{1}{4(x^2 + 2x + 5)^2} + C$.</li>
 </ul>
 
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Evaluate $\int x\sqrt{x + 2}\,dx$.</b></p>
+<ol>
+<li>Differentiate $(x^2 + 1)^4$. Use the result to evaluate $\int x(x^2 + 1)^3\,dx$. <details><summary>Answer</summary><div>$\frac{d}{dx}(x^2 + 1)^4 = 8x(x^2 + 1)^3$, so $\int x(x^2 + 1)^3\,dx = \frac{(x^2 + 1)^4}{8} + C$.</div></details></li>
+<li>Do the same integral with $u = x^2 + 1$. <details><summary>Answer</summary><div>$du = 2x\,dx$, so $x\,dx = \frac12 du$ and $\int\frac12 u^3\,du = \frac{u^4}{8} + C$.</div></details></li>
+<li>What would $u = x$ accomplish? What made $u = x^2 + 1$ a good choice? <details><summary>Answer</summary><div>$u = x$ changes nothing. The derivative of $x^2 + 1$, namely $2x$, appears in the integrand up to a constant factor.</div></details></li>
+<li>Evaluate $\int\sqrt{x + 2}\,dx$. <details><summary>Answer</summary><div>With $u = x + 2$, $du = dx$, and $\int u^{1/2}\,du = \frac23(x + 2)^{3/2} + C$.</div></details></li>
+<li>In the target, $u = x + 2$ gives $du = dx$, but a factor $x$ is left over. Write it in terms of $u$. <details><summary>Answer</summary><div>$x = u - 2$, so the integral becomes $\int(u - 2)u^{1/2}\,du = \int\left(u^{3/2} - 2u^{1/2}\right)du$.</div></details></li>
+<li>Finish, and check by differentiating. <details><summary>Answer</summary><div>$\frac25 u^{5/2} - \frac43 u^{3/2} + C = \frac25(x + 2)^{5/2} - \frac43(x + 2)^{3/2} + C$. Its derivative is $(x + 2)^{3/2} - 2(x + 2)^{1/2} = (x + 2)^{1/2}(x + 2 - 2) = x\sqrt{x + 2}$.</div></details></li>
+</ol></div>
+
 <p><b>Definite integrals.</b> Change the limits with the substitution: $\displaystyle\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)}f(u)\,du$. Example: $\displaystyle\int_0^4\frac{x}{\sqrt{x^2 + 9}}\,dx$ with $u = x^2 + 9$ runs from $u = 9$ to $u = 25$, giving $\displaystyle\int_9^{25}\tfrac12 u^{-1/2}\,du = \Big[\sqrt u\Big]_9^{25} = 5 - 3 = 2$.</p>
 
 <div class="fig-inline-canvas"><canvas data-fig="substitution"></canvas><div class="fig-cap"><b>Substitution preserves net area.</b> With $u = x^2$, each colored strip of width $dx$ under $y = 2x\cos(x^2)$ (top) matches a strip of width $du = 2x\,dx$ under $y = \cos u$ (bottom) with the same net area. Both integrals equal $\sin(a^2)$.</div></div>
+
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Evaluate $\int_0^2 x\sqrt{4 - x^2}\,dx$.</b></p>
+<ol>
+<li>With $u = 4 - x^2$, find $u$ at $x = 0$ and at $x = 2$. <details><summary>Answer</summary><div>$u = 4$ and $u = 0$.</div></details></li>
+<li>Find $du$, and write $x\,dx$ in terms of $du$. <details><summary>Answer</summary><div>$du = -2x\,dx$, so $x\,dx = -\frac12 du$.</div></details></li>
+<li>Write the integral in terms of $u$ with the new limits, then reverse the limits. <details><summary>Answer</summary><div>$\int_4^0 -\frac12\sqrt u\,du = \frac12\int_0^4\sqrt u\,du$.</div></details></li>
+<li>Evaluate. <details><summary>Answer</summary><div>$\frac12\left[\frac23 u^{3/2}\right]_0^4 = \frac12\cdot\frac23\cdot 8 = \frac83$.</div></details></li>
+<li>Check by finding an antiderivative in $x$ and using the original limits. <details><summary>Answer</summary><div>An antiderivative is $-\frac13(4 - x^2)^{3/2}$. Its values are $0$ at $x = 2$ and $-\frac83$ at $x = 0$, so the integral is $\frac83$.</div></details></li>
+<li>A student writes $\frac12\int_0^2\sqrt u\,du$. What does that give, and what went wrong? <details><summary>Answer</summary><div>$\frac13 \cdot 2^{3/2} \approx 0.94$. The limits $0$ and $2$ are values of $x$, but the integral is in $u$, which runs from $4$ to $0$.</div></details></li>
+</ol></div>
 
 <p><b>Symmetry.</b> Let $f$ be continuous on $[-a, a]$. If $f$ is even, $\int_{-a}^a f\,dx = 2\int_0^a f\,dx$. If $f$ is odd, $\int_{-a}^a f\,dx = 0$ (the two halves cancel), e.g. $\int_{-2}^2 x^3\cos x\,dx = 0$.</p>
 
@@ -181,7 +267,7 @@ The cart moves $9$ m forward, stops at $t = 3$, then backs up $4$ m.</p>
 
 <p><b>Substitution.</b> Choose $u$, compute $du$, convert everything (including the limits), integrate, and (for indefinite integrals) substitute back.</p>
 </div>
-<div class="chapter-nav"><a href="ch3.html">← previous</a><a href="outline.html">outline</a><a href="ch5.html">next →</a></div>
+<div class="chapter-nav"><a href="ch3.html">← previous</a><a href="outline.html">course material</a><a href="ch5.html">next →</a></div>
 </div>
 <footer><a href="mailto:fraughn@unm.edu">fraughn@unm.edu</a> &nbsp;|&nbsp; UNM Math &amp; Statistics</footer>
 <script type="module">

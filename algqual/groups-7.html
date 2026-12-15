@@ -20,7 +20,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-<div class="breadcrumb"><a href="notes.html">outline</a> &rsaquo; <a href="groups.html">Group Theory</a> &rsaquo; <span>Solvable and nilpotent groups</span></div>
+<div class="breadcrumb"><a href="notes.html">course material</a> &rsaquo; <a href="groups.html">Group Theory</a> &rsaquo; <span>Solvable and nilpotent groups</span></div>
 <div class="part-nav"><a href="groups-6.html">&larr; Sylow theorems</a><a href="groups.html">Group Theory contents</a><a href="groups-8.html">Qual problems &middot; Group Theory &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Solvable and nilpotent groups</h2>
 
@@ -29,9 +29,38 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   Let $G$ be a group. Set $G^{(0)} = G$ and $G^{(i+1)} = [G^{(i)}, G^{(i)}]$ for every $i \geq 0$ (the derived series). Then $G$ is <strong>solvable</strong> if $G^{(i)} = 1$ for some $i$. <em>Each commutator subgroup measures how far the previous step is from abelian, so solvable means $G$ is built out of finitely many abelian pieces.</em> Equivalently, $G$ has a series $G = G_0 \supseteq G_1 \supseteq \cdots \supseteq G_k = 1$ in which each $G_{i+1}$ is normal in $G_i$ (a subnormal series) and each quotient $G_i/G_{i+1}$ is abelian.
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $G$ in the derived series $G^{(i)}$?</span>
+  <ol>
+    <li>$G = 1$: the series is $1$ from the start.</li>
+    <li>$G$ abelian: $G^{(1)} = [G,G] = 1$.</li>
+    <li>$G = S_3$: $S_3 \supset A_3 \supset 1$, since $[S_3,S_3] = A_3$ (Section 1) and $A_3$ is abelian.</li>
+    <li>$G = D_{2n}$, with $r$ the rotation by $2\pi/n$: $D_{2n} \supseteq \langle r^2 \rangle \supseteq 1$, since $[D_{2n},D_{2n}] = \langle r^2 \rangle$ is cyclic.</li>
+    <li>$G = Q_8$: $Q_8 \supset \{\pm 1\} \supset 1$.</li>
+    <li>$G = S_4$: $S_4 \supset A_4 \supset V_4 \supset 1$, three steps, since $[A_4,A_4] = V_4$ (Section 1).</li>
+    <li>$G = A_5$: $A_5 = A_5 = \cdots$, never reaching $1$. For $G = S_5$ we get $S_5 \supset A_5 = A_5 = \cdots$.</li>
+    <li>$G$ the Heisenberg group, the upper triangular $3 \times 3$ matrices over $\mathbb{F}_p$ with $1$s on the diagonal: a commutator of two such matrices has only its top right entry off the diagonal, so $G^{(1)} \leq Z(G)$ is abelian and $G^{(2)} = 1$.</li>
+    <li>$G = A \times B$: $(A \times B)^{(i)} = A^{(i)} \times B^{(i)}$. So $S_3 \times Q_8$ is solvable, and $S_3 \times A_5$ is not.</li>
+    <li>$G/N$ in place of $G$: $(G/N)^{(i)}$ is the image of $G^{(i)}$. For example $S_4/V_4 \cong S_3$ has derived series $S_3 \supset A_3 \supset 1$, the image of $S_4 \supset A_4 \supset V_4$.</li>
+  </ol>
+</div>
+
 <div class="thm-block defn">
   <span class="thm-label">Def.</span> <strong>Nilpotent.</strong> <span class="cite">(D&amp;F &sect;6.1)</span>
   Let $G$ be a group. The lower central series is $G_0 = G$, $G_{i+1} = [G, G_i]$ for every $i \geq 0$ (commutators with the whole group). The upper central series is $Z_0 = 1$, $Z_{i+1}/Z_i = Z(G/Z_i)$ (the centers of successive quotients). <em>The lower central series takes commutators with all of $G$ at each step, while the derived series only takes commutators of each term with itself.</em> $G$ is <strong>nilpotent</strong> if the lower central series reaches $1$, or equivalently the upper central series reaches $G$. Nilpotent implies solvable, since $G^{(i)} \subseteq G_i$ for every $i$.
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $G$ in the lower central series $G_i$ and the upper central series $Z_i$?</span>
+  <ol>
+    <li>$G$ abelian: $G_1 = [G,G] = 1$ and $Z_1 = Z(G) = G$.</li>
+    <li>$G = D_8$, with $r$ the rotation by $\pi/2$: $G_1 = \langle r^2 \rangle$, and $G_2 = [D_8, \langle r^2 \rangle] = 1$ since $r^2$ is central. From the other end, $Z_1 = \langle r^2 \rangle$ and $D_8/Z_1 \cong (\mathbb{Z}/2)^2$ is abelian, so $Z_2 = D_8$.</li>
+    <li>$G = Q_8$: $G_1 = Z_1 = \{\pm 1\}$, $G_2 = 1$ and $Z_2 = Q_8$.</li>
+    <li>$G = S_3$: $G_1 = A_3$, and $G_2 = [S_3, A_3] = A_3$ since $[(1\,2), (1\,2\,3)] = (1\,2\,3)$. So the lower central series stops at $A_3$. From the other end, $Z_1 = Z(S_3) = 1$, so the upper central series stops at $1$.</li>
+    <li>$G = D_{2n}$, with $r$ the rotation by $2\pi/n$ and $s$ a reflection: $[s, r^k] = r^{-2k}$, and from this $G_i = \langle r^{2^i} \rangle$. This reaches $1$ iff $n$ is a power of $2$. For example $D_{16} \supset \langle r^2 \rangle \supset \langle r^4 \rangle \supset 1$, while for $D_{12}$ the series stops at $\langle r^2 \rangle$, of order $3$.</li>
+    <li>$G$ the Heisenberg group over $\mathbb{F}_p$: $G_1 \leq Z(G)$, so $G_2 = 1$.</li>
+    <li>$G$ a $p$-group: whenever $Z_i \neq G$, the $p$-group $G/Z_i$ has nontrivial center (Section 5), so $Z_{i+1} \neq Z_i$. The $Z_i$ keep growing until they reach $G$.</li>
+  </ol>
 </div>
 
 <div class="thm-block ex">
@@ -91,6 +120,21 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 <div class="thm-block ex">
   <span class="thm-label">Example.</span> For the cyclic group $\mathbb{Z}/n$, automorphisms correspond to units of $\mathbb{Z}/n$, i.e. $\mathrm{Aut}(\mathbb{Z}/n) \cong (\mathbb{Z}/n)^\times$. So $\mathrm{Aut}(\mathbb{Z}/6) \cong \mathbb{Z}/2$ (generators $\pm 1$), and $\mathrm{Aut}(\mathbb{Z}/2) = \{1\}$. <em>This is because an automorphism of $\mathbb{Z}/n$ is determined by where it sends $1$, and $1$ has to go to another generator.</em><br>
   <span class="thm-label">Non-example.</span> $\mathrm{Aut}(\mathbb{Z}) \cong \mathbb{Z}/2$ (inversion and identity), nontrivial even though $\mathbb{Z}$ is cyclic. This fits the proposition above, since inversion is a nontrivial automorphism of $\mathbb{Z}$.
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $G$ in $\mathrm{Aut}(G)$, $\mathrm{Inn}(G)$ and $\mathrm{Out}(G)$?</span>
+  <ol>
+    <li>$G = 1$ or $\mathbb{Z}/2$: all three are trivial.</li>
+    <li>$G$ abelian: $\mathrm{Inn}(G) \cong G/Z(G) = 1$, so $\mathrm{Out}(G) = \mathrm{Aut}(G)$.</li>
+    <li>$G = \mathbb{Z}/n$: $\mathrm{Aut}(\mathbb{Z}/n) \cong (\mathbb{Z}/n)^\times$. So $\mathrm{Aut}(\mathbb{Z}/8) \cong (\mathbb{Z}/2)^2$ and $\mathrm{Aut}(\mathbb{Z}/9) \cong \mathbb{Z}/6$ (Section 4), and for a prime $p$, $\mathrm{Aut}(\mathbb{Z}/p) \cong \mathbb{F}_p^\times$ has order $p - 1$.</li>
+    <li>$G = (\mathbb{Z}/p)^n$: an automorphism is the same as an invertible $\mathbb{F}_p$-linear map, so $\mathrm{Aut}(G) \cong GL_n(\mathbb{F}_p)$. For $p = n = 2$ this is $GL_2(\mathbb{F}_2) \cong S_3$.</li>
+    <li>$G = S_3$: $Z(S_3) = 1$, so $\mathrm{Inn}(S_3) \cong S_3$. An automorphism permutes the three transpositions, which generate $S_3$, so there are at most $6$ automorphisms. Hence $\mathrm{Aut}(S_3) = \mathrm{Inn}(S_3) \cong S_3$ and $\mathrm{Out}(S_3) = 1$.</li>
+    <li>$G = D_8$, with $r$ the rotation by $\pi/2$ and $s$ a reflection: $\mathrm{Inn}(D_8) \cong D_8/\langle r^2 \rangle \cong (\mathbb{Z}/2)^2$. An automorphism sends $r$ to $r^{\pm 1}$, the elements of order $4$, and $s$ to one of the four reflections, and all $8$ choices work, so $|\mathrm{Out}(D_8)| = 2$.</li>
+    <li>$G = Q_8$: $\mathrm{Inn}(Q_8) \cong Q_8/\{\pm 1\} \cong (\mathbb{Z}/2)^2$. An automorphism sends $i$ to one of the $6$ elements of order $4$ and $j$ to one of the $4$ elements of order $4$ other than $\pm$ the image of $i$, and all $24$ choices work. So $|\mathrm{Aut}(Q_8)| = 24$ (in fact $\mathrm{Aut}(Q_8) \cong S_4$) and $|\mathrm{Out}(Q_8)| = 6$.</li>
+    <li>$G = S_n$ with $n \geq 3$ and $n \neq 6$: $Z(S_n) = 1$, and every automorphism is inner, so $\mathrm{Aut}(S_n) \cong S_n$ and $\mathrm{Out}(S_n) = 1$. (We do not prove this. For $n = 6$ there is an outer automorphism.)</li>
+    <li>$G = P$, a Sylow $p$-subgroup of order $p$ in a bigger group: $N_G(P)/C_G(P) \hookrightarrow \mathrm{Aut}(\mathbb{Z}/p)$, which has order $p - 1$. This is the automorphism constraint from Section 6.</li>
+  </ol>
 </div>
 
 

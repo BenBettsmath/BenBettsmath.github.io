@@ -66,3 +66,15 @@ ul.tight { margin: 0.3em 0; } ul.tight li { margin-bottom: 0.15em; }
 .fig-fold > summary::before { content: '▸ '; }
 .fig-fold[open] > summary::before { content: '▾ '; }
 .fig-fold > .fig-inline-canvas { margin: 0.8em auto; }
+
+/* Question ladders: a hard question broken into steps a student can do */
+.ladder { border-left: 4px solid #2d8a8a; background: #f1f8f8; padding: 0.5em 0.9em; margin: 0.9em 0; border-radius: 0 4px 4px 0; }
+.ladder-name { font-weight: bold; text-transform: uppercase; font-size: 0.78em; letter-spacing: 0.06em; color: #1f6b6b; }
+.ladder > p { margin: 0.35em 0; }
+.ladder ol { margin: 0.4em 0 0.2em 1.3em; padding: 0; }
+.ladder ol > li { margin: 0.45em 0; }
+.ladder details { margin: 0.15em 0 0.1em; }
+.ladder summary { cursor: pointer; color: #1f6b6b; font-size: 0.9em; }
+.ladder details > div { margin: 0.25em 0 0.3em; padding-left: 0.6em; color: #333; }
+.q-seq { margin: 0.5em 0 0 1.3em; padding: 0; color: #444; font-size: 0.95em; line-height: 1.45; }
+.q-seq li { margin: 0.2em 0; }

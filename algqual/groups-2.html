@@ -20,7 +20,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-<div class="breadcrumb"><a href="notes.html">outline</a> &rsaquo; <a href="groups.html">Group Theory</a> &rsaquo; <span>Symmetric and alternating groups</span></div>
+<div class="breadcrumb"><a href="notes.html">course material</a> &rsaquo; <a href="groups.html">Group Theory</a> &rsaquo; <span>Symmetric and alternating groups</span></div>
 <div class="part-nav"><a href="groups-1.html">&larr; Normal subgroups and the isomorphism theorems</a><a href="groups.html">Group Theory contents</a><a href="groups-3.html">Free groups &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Symmetric and alternating groups</h2>
 
@@ -29,14 +29,56 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   $S_n$ is the group of permutations of $\{1, \ldots, n\}$, with $|S_n| = n!$. Every permutation factors into disjoint cycles, uniquely up to ordering and starting point within each cycle. <em>This is why we can read off most things about a permutation, like its order and its sign, directly from its cycles.</em> The sign $\mathrm{sgn}\colon S_n \to \{\pm 1\}$ is the unique surjective homomorphism to a group of order $2$, and $A_n := \ker(\mathrm{sgn})$ has index $2$, so $A_n \trianglelefteq S_n$.
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $n$ in $S_n$ and $A_n$?</span>
+  <ol>
+    <li>$n = 1$: $S_1 = A_1 = 1$.</li>
+    <li>$n = 2$: $S_2 = \{1, (1\,2)\} \cong \mathbb{Z}/2$ and $A_2 = 1$.</li>
+    <li>$n = 3$: $S_3$ has order $6$ and is the smallest nonabelian group. Acting on the vertices of a triangle, it is the dihedral group $D_6$. And $A_3 = \langle (1\,2\,3) \rangle \cong \mathbb{Z}/3$.</li>
+    <li>$n = 4$: $|S_4| = 24$ and $|A_4| = 12$. $A_4$ has the normal subgroup $V_4 = \{1, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}$ but no subgroup of order $6$. Such a subgroup would have index $2$, so it would contain the square of every element, and each $3$-cycle $\sigma$ is the square of $\sigma^2$. That gives eight $3$-cycles in a subgroup of order $6$. So the converse of Lagrange's theorem fails.</li>
+    <li>$n = 5$: $|S_5| = 120$ and $|A_5| = 60$. Here simplicity starts: $A_n$ is simple for every $n \geq 5$.</li>
+    <li>$D_{2n}$ inside $S_n$, with $r$ the rotation by $2\pi/n$: numbering the vertices of the $n$-gon, $r$ becomes the $n$-cycle $(1\,2\,\cdots\,n)$ and each reflection becomes a product of disjoint transpositions. For $n = 4$ this puts $D_8$ inside $S_4$ as a subgroup of index $3$.</li>
+    <li>Any group $G$: left multiplication by each $g \in G$ permutes the elements of $G$, and this embeds $G$ in $S_{|G|}$ (Cayley's theorem). For example $Q_8 \leq S_8$.</li>
+    <li>The permutations $S_X$ of a finite set $X$ with $n$ elements, in place of $\{1, \ldots, n\}$: numbering $X$ gives $S_X \cong S_n$. For example $GL_2(\mathbb{F}_2)$ permutes the three nonzero vectors of $\mathbb{F}_2^2$, only the identity fixes all three, and both groups have order $6$, so $GL_2(\mathbb{F}_2) \cong S_3$.</li>
+    <li>Quotients from Section 1: $S_n/A_n \cong \mathbb{Z}/2$, $[S_n,S_n] = A_n$ for $n \geq 3$, and $S_4/V_4 \cong S_3$.</li>
+  </ol>
+</div>
+
 <div class="thm-block ex">
   <span class="thm-label">Example.</span> In $S_5$, the permutation $(1\,2\,3)(4\,5)$ has order $\mathrm{lcm}(3, 2) = 6$ and sign $(-1)^{(3-1) + (2-1)} = (-1)^3 = -1$, so it lies in $S_5 \setminus A_5$. <em>This is because a $k$-cycle is a product of $k-1$ transpositions, so each cycle of length $k$ contributes $(-1)^{k-1}$ to the sign.</em><br>
   <span class="thm-label">Non-example.</span> $(1\,2\,3)$ and $(1\,3\,2)$ aren't equal, but they generate the same cyclic subgroup of order $3$, since each one is the inverse of the other.
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $\sigma$ in $\mathrm{sgn}(\sigma)$?</span>
+  <ol>
+    <li>$\sigma = 1$: $\mathrm{sgn}(1) = 1$.</li>
+    <li>$\sigma$ a transposition: $\mathrm{sgn}(\sigma) = -1$.</li>
+    <li>$\sigma$ a $k$-cycle: $\mathrm{sgn}(\sigma) = (-1)^{k-1}$. So $3$-cycles and $5$-cycles are even, and $2$-cycles and $4$-cycles are odd.</li>
+    <li>$\sigma$ of odd order: each cycle of $\sigma$ has odd length, so $\sigma$ is even. Every element of odd order lies in $A_n$.</li>
+    <li>$\sigma$ a double transposition, of cycle type $(2,2)$: even, so $V_4 = \{1, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\} \leq A_4$.</li>
+    <li>$\sigma$ a symmetry of a square acting on its vertices $1, 2, 3, 4$: the rotation $r = (1\,2\,3\,4)$ is odd and $r^2 = (1\,3)(2\,4)$ is even. The reflections through diagonals, $(2\,4)$ and $(1\,3)$, are odd, and the ones through midpoints of edges, $(1\,2)(3\,4)$ and $(1\,4)(2\,3)$, are even. So $D_8 \cap A_4 = V_4$.</li>
+    <li>$\mathrm{sgn}$ restricted to a subgroup $H \leq S_n$: either $H \leq A_n$, or $\mathrm{sgn}$ maps $H$ onto $\{\pm 1\}$ and $H \cap A_n$ has index $2$ in $H$. The square above is the second case.</li>
+    <li>$\sigma$ the permutation of a group $G$ given by left multiplication by $g$, with $|G| = 2m$, $m$ odd, and $g$ of order $2$ (Cauchy's theorem gives one): $g$ moves every element and $g^2 = 1$, so $\sigma$ is a product of $m$ disjoint transpositions, and it is odd. Viewing $G \leq S_{2m}$ by Cayley's theorem, $\mathrm{sgn}$ maps $G$ onto $\{\pm 1\}$, so $G \cap A_{2m}$ is a normal subgroup of index $2$ in $G$. Every group of order $2m$ with $m$ odd has one.</li>
+  </ol>
+</div>
+
 <div class="thm-block prop">
   <span class="thm-label">Prop.</span> <strong>Cycle type equals conjugacy class.</strong> <span class="cite">(D&amp;F &sect;4.3)</span>
   Two elements of $S_n$ are conjugate in $S_n$ iff they have the same cycle type (the same multiset of cycle lengths). <em>Conjugation is a relabeling.</em> If we conjugate $\sigma$ by $\tau$, then $\tau\sigma\tau^{-1}$ has the same cycles as $\sigma$, but with each entry $i$ replaced by $\tau(i)$. So conjugation can't change the cycle type, and two permutations with the same cycle type are conjugate by the relabeling that lines up their cycles.
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $\sigma$ in the conjugacy class of $\sigma$ in $S_n$?</span>
+  <ol>
+    <li>$\sigma = 1$: the class is $\{1\}$.</li>
+    <li>$\sigma$ a transposition: the class is all $\binom{n}{2}$ transpositions.</li>
+    <li>$\sigma$ an $n$-cycle: there are $n!/n = (n-1)!$ of them, since each $n$-cycle can be written starting from any of its $n$ entries.</li>
+    <li>$n = 3$: the classes are $\{1\}$, the $3$ transpositions and the $2$ three-cycles, and $1 + 3 + 2 = 6$.</li>
+    <li>$n = 4$: the classes have sizes $1$ (identity), $6$ (transpositions), $3$ (double transpositions), $8$ ($3$-cycles) and $6$ ($4$-cycles), and $1 + 6 + 3 + 8 + 6 = 24$.</li>
+    <li>Conjugacy in $A_4$ instead of $S_4$: a $3$-cycle commutes only with its own powers in $S_4$, which are even, so its class in $A_4$ has $12/3 = 4$ elements and the eight $3$-cycles split into two classes. The double transpositions stay one class, and $12 = 1 + 3 + 4 + 4$.</li>
+    <li>Conjugacy in $D_{2n} \leq S_n$, with $r$ the rotation by $2\pi/n$: conjugating by $D_{2n}$ is still a relabeling, but only by symmetries of the $n$-gon, so classes can shrink. For example $r = (1\,2\,3\,4)$ has $6$ conjugates in $S_4$ but only $r$ and $r^{-1}$ in $D_8$.</li>
+  </ol>
 </div>
 
 <div class="thm-block ex">

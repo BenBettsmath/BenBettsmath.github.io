@@ -20,7 +20,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-<div class="breadcrumb"><a href="notes.html">outline</a> &rsaquo; <a href="rings.html">Ring Theory</a> &rsaquo; <span>Localization</span></div>
+<div class="breadcrumb"><a href="notes.html">course material</a> &rsaquo; <a href="rings.html">Ring Theory</a> &rsaquo; <span>Localization</span></div>
 <div class="part-nav"><a href="rings-2.html">&larr; Local rings and power series</a><a href="rings.html">Ring Theory contents</a><a href="rings-4.html">Euclidean domains, PIDs, and UFDs &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Localization</h2>
 
@@ -34,6 +34,20 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Non-example / caution.</span> If $0 \in S$ then $S^{-1}R = 0$, since taking $t = 0$ makes every $r/s$ equal to $0/1$. The "for some $t \in S$" in the equivalence relation is needed when $R$ has zero divisors. Without it, the relation isn't transitive.
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $S$ in $S^{-1}R$?</span>
+  <ol>
+    <li>$S = \{1\}$: nothing new is inverted, and $S^{-1}R = R$. The same holds whenever every element of $S$ is already a unit, for example $S = R^\times$.</li>
+    <li>$0 \in S$: $S^{-1}R = 0$.</li>
+    <li>$S = \{1, f, f^2, \ldots\}$ with $f$ nilpotent: some $f^n = 0$ lies in $S$, so $S^{-1}R = 0$. For example inverting $x$ in $k[x]/(x^2)$ gives $0$.</li>
+    <li>$R$ a domain and $S = R \setminus \{0\}$: the fraction field. $\mathbb{Z}$ gives $\mathbb{Q}$, $k[x]$ gives the rational functions $k(x)$, and $\mathbb{Z}[i]$ gives $\mathbb{Q}(i)$.</li>
+    <li>$S = \{1, f, f^2, \ldots\}$ with $f$ not nilpotent, written $R[1/f]$: for example $\mathbb{Z}[1/2]$, and $k[x][1/x] = k[x, x^{-1}]$, the Laurent polynomials.</li>
+    <li>$S = R \setminus \mathfrak{p}$ for a prime $\mathfrak{p}$, written $R_\mathfrak{p}$: for example $\mathbb{Z}_{(p)}$, and $k[x]_{(x)}$, the rational functions whose denominator does not vanish at $0$.</li>
+    <li>$R$ with zero divisors: in $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$ take $S = \{1, 3\}$. Since $3 \cdot 2 = 0$, the element $2$ becomes $0$, and $(\mathbb{Z}/6)[1/3] \cong \mathbb{Z}/2$. In $k[x,y]/(xy)$, inverting $x$ kills $y$, and the result is $k[x, x^{-1}]$.</li>
+    <li>A localization of a quotient: $S^{-1}(R/I) \cong S^{-1}R/S^{-1}I$. So $\mathbb{Z}[1/2]/(3) \cong (\mathbb{Z}/3)[1/2] = \mathbb{Z}/3$, because $2$ is already a unit mod $3$, while $(\mathbb{Z}/4)[1/2] = 0$, because $2$ is nilpotent mod $4$.</li>
+  </ol>
+</div>
+
 <div class="thm-block ex">
   <span class="thm-label">Remark.</span> <strong>What localization does to elements.</strong> If $s \in S$ then $s$ becomes a unit in $S^{-1}R$, with inverse $1/s$. The cost is that every element of $R$ killed by an element of $S$ becomes $0$ in $S^{-1}R$, since $sr = 0$ with $s \in S$ means $r/1 = 0/1$. So localizing at a set containing zero divisors sends some nonzero elements to $0$.
 </div>
@@ -45,6 +59,20 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
     <li>The primes of $S^{-1}R$ are exactly $S^{-1}\mathfrak{p}$ for primes $\mathfrak{p}$ of $R$ with $\mathfrak{p} \cap S = \emptyset$. The primes that meet $S$ disappear, since after localizing they contain a unit.</li>
     <li>Localizing at the complement of a prime $\mathfrak{p}$ produces a local ring $R_\mathfrak{p}$ with maximal ideal $\mathfrak{p} R_\mathfrak{p}$.</li>
   </ul>
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $\mathfrak{p}$ in $R_\mathfrak{p}$?</span>
+  <ol>
+    <li>$R$ a domain and $\mathfrak{p} = (0)$: we invert every nonzero element, so $R_{(0)}$ is the fraction field. For example $\mathbb{Z}_{(0)} = \mathbb{Q}$.</li>
+    <li>$R$ already local and $\mathfrak{p} = \mathfrak{m}$: everything outside $\mathfrak{m}$ is already a unit, so $R_\mathfrak{m} = R$. For example $K[[x]]_{(x)} = K[[x]]$.</li>
+    <li>$R = \mathbb{Z}$ and $\mathfrak{p} = (p)$: $\mathbb{Z}_{(p)}$, with maximal ideal $p\mathbb{Z}_{(p)}$.</li>
+    <li>$R = k[x]$ and $\mathfrak{p} = (x - a)$: the rational functions $f/g$ with $g(a) \neq 0$, which are the ones we can evaluate at $a$. The maximal ideal consists of those that vanish at $a$.</li>
+    <li>$R = k[x,y]$: $\mathfrak{p} = (x,y)$ gives the rational functions defined at the origin. $\mathfrak{p} = (x)$ allows every denominator not divisible by $x$, such as $y$, and in $k[x,y]_{(x)}$ every nonzero element is $x^n$ times a unit, just as in $K[[x]]$.</li>
+    <li>Quotients: the primes of $\mathbb{Z}/n$ are $(p)/(n)$ for primes $p \mid n$, and localizing at $(p)/(n)$ gives $\mathbb{Z}/p^a$, where $p^a$ is the largest power of $p$ dividing $n$. For example, writing $\mathbb{Z}/12 \cong \mathbb{Z}/4 \times \mathbb{Z}/3$, localizing at $(2)/(12)$ inverts every odd residue. One of them is $3$, which corresponds to $(3, 0)$ and kills $(0,1)$, so what is left is $\mathbb{Z}/4$.</li>
+    <li>Products: in $R = k \times k$ the prime $\mathfrak{p} = 0 \times k$ contains $(0,1)$ but not $(1,0)$. Inverting $(1,0)$ kills $(0,1)$, so $R_\mathfrak{p} \cong k$, the first factor.</li>
+    <li>The residue field $R_\mathfrak{p}/\mathfrak{p}R_\mathfrak{p}$: it is the fraction field of $R/\mathfrak{p}$. So $\mathbb{Z}_{(p)}/p\mathbb{Z}_{(p)} \cong \mathbb{F}_p$, and for $R = k[x,y]$ and $\mathfrak{p} = (x)$ it is $k(y)$.</li>
+  </ol>
 </div>
 
 <div class="thm-block prop">

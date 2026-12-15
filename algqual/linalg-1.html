@@ -20,7 +20,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-<div class="breadcrumb"><a href="notes.html">outline</a> &rsaquo; <a href="linalg.html">Linear Algebra</a> &rsaquo; <span>Minimal and characteristic polynomials</span></div>
+<div class="breadcrumb"><a href="notes.html">course material</a> &rsaquo; <a href="linalg.html">Linear Algebra</a> &rsaquo; <span>Minimal and characteristic polynomials</span></div>
 <div class="part-nav"><a href="modules.html">&larr; Previous part: Module Theory</a><a href="linalg.html">Linear Algebra contents</a><a href="linalg-2.html">Rational canonical form &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Minimal and characteristic polynomials</h2>
 
@@ -36,6 +36,23 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <em>So $m_T$ is the smallest polynomial that kills $T$, and $\chi_T$ also kills $T$ by Cayley-Hamilton, which is why one divides the other.</em>
 </div>
 
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $T$ in $\chi_T$ and $m_T$?</span>
+  <ol>
+    <li>$n = 1$ and $T = (a)$: $\chi_T = m_T = x - a$.</li>
+    <li>$T = \lambda I$ on $k^n$: $\chi_T = (x - \lambda)^n$ and $m_T = x - \lambda$. This includes $T = 0$, with $\chi_T = x^n$ and $m_T = x$.</li>
+    <li>$2 \times 2$: $T = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ has $\chi_T = x^2 - (a + d)x + (ad - bc)$. Here $m_T = \chi_T$ unless $T$ is a scalar matrix, since $x - \lambda$ kills $T$ only if $T = \lambda I$.</li>
+    <li>The rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$: $\chi = m = x^2 + 1$. Over $\mathbb{R}$ this has no roots, so there are no real eigenvalues. Over $\mathbb{F}_5$ it is $(x - 2)(x + 2)$, with eigenvalues $2$ and $3$.</li>
+    <li>$T = \mathrm{diag}(\lambda_1, \ldots, \lambda_n)$: $\chi_T = \prod_i (x - \lambda_i)$, and $m_T$ is the product of $x - \lambda$ over the distinct $\lambda$ among the $\lambda_i$.</li>
+    <li>A projection $P$ ($P^2 = P$) of rank $r$ with $0 < r < n$: $V$ is the direct sum of the image of $P$, where $P$ acts as $1$, and the kernel, where it acts as $0$. So $m_P = x(x - 1)$ and $\chi_P = x^{n-r}(x - 1)^r$.</li>
+    <li>The shift $Te_i = e_{i+1}$, $Te_n = 0$ on $k^n$: $\chi_T = m_T = x^n$, since $V \cong k[x]/(x^n)$ as a $k[x]$-module.</li>
+    <li>Multiplication by $x$ on $k[x]/(f)$, for $f$ monic of degree $d$: $g(T)$ sends $\bar 1$ to $\bar g$, so $g(T) = 0$ iff $f \mid g$, and $m_T = f$. Then $\chi_T = f$ too, since $m_T \mid \chi_T$ and both are monic of degree $d$.</li>
+    <li>A block sum $T \oplus T^\prime$: $\chi_{T \oplus T^\prime} = \chi_T \chi_{T^\prime}$ and $m_{T \oplus T^\prime} = \mathrm{lcm}(m_T, m_{T^\prime})$. So $\mathrm{diag}(2, 2, 3)$ is the block sum of $2I_2$ and $(3)$.</li>
+    <li>Restriction of scalars: multiplication by $i$ on $\mathbb{C}$, as an $\mathbb{R}$-linear map of $\mathbb{C} \cong \mathbb{R}^2$ with basis $1, i$, is the rotation above, so $\chi = m = x^2 + 1$.</li>
+    <li>The swap $\sigma(v \otimes w) = w \otimes v$ on $V \otimes V$ with $\dim V = n \geq 2$: if $\mathrm{char}(k) \neq 2$, $\sigma$ is diagonalizable with eigenspaces $S^2 V$ and $\Lambda^2 V$, so $\chi_\sigma = (x - 1)^{\binom{n+1}{2}}(x + 1)^{\binom{n}{2}}$ and $m_\sigma = (x - 1)(x + 1)$. If $\mathrm{char}(k) = 2$, then $\sigma^2 = 1$ and $\sigma \neq 1$, so $m_\sigma = x^2 - 1 = (x - 1)^2$ and $\chi_\sigma = (x - 1)^{n^2}$.</li>
+  </ol>
+</div>
+
 <div class="thm-block ex">
   <span class="thm-label">Example.</span> For the companion matrix of $f = x^3 + 2x + 1$, both $\chi$ and $m$ equal $f$. The companion matrix is built so that $f$ is the smallest polynomial that kills it. For $T = \mathrm{diag}(2, 2, 3)$, $\chi = (x-2)^2 (x - 3)$ but $m = (x - 2)(x - 3)$, because $T$ is diagonal, so $(T - 2)(T - 3) = 0$ already, even though the eigenvalue $2$ appears twice.
 </div>
@@ -47,6 +64,18 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 <div class="thm-block prop">
   <span class="thm-label">Prop.</span> <strong>Trace and determinant from eigenvalues.</strong> <span class="cite">(D&amp;F &sect;12.3)</span>
   Let $A$ be an $n \times n$ matrix over a field $k$ with eigenvalues $\lambda_1, \ldots, \lambda_n$ in an algebraic closure of $k$, listed with multiplicity. Then $\mathrm{tr}(A) = \sum \lambda_i$ and $\det(A) = \prod \lambda_i$. Trace is cyclic, meaning $\mathrm{tr}(AB) = \mathrm{tr}(BA)$ for all $n \times n$ matrices $A$ and $B$ over $k$. Thus $\mathrm{tr}(AB - BA) = 0$.
+</div>
+
+<div class="thm-block slip">
+  <span class="thm-label">What can we put in for $A$ in $\mathrm{tr}(A)$ and $\det(A)$?</span>
+  <ol>
+    <li>$A = I_n$: $\mathrm{tr} = n$ and $\det = 1$. If $\mathrm{char}(k) = p$ and $p \mid n$, then $\mathrm{tr}(I_n) = 0$.</li>
+    <li>$A$ nilpotent ($A^j = 0$ for some $j$): every eigenvalue is $0$, so $\mathrm{tr}(A) = \det(A) = 0$.</li>
+    <li>Rotation by $\theta$ over $\mathbb{R}$: eigenvalues $e^{\pm i\theta}$, so $\mathrm{tr} = 2\cos\theta$ and $\det = 1$.</li>
+    <li>A projection of rank $r$: $\mathrm{tr} = r \cdot 1 \in k$, and $\det = 0$ unless $A = I$.</li>
+    <li>Multiplication by $x$ on $k[x]/(f)$ with $f = x^d + b_{d-1}x^{d-1} + \cdots + b_0$: the eigenvalues are the roots of $f$, so $\mathrm{tr} = -b_{d-1}$ and $\det = (-1)^d b_0$.</li>
+    <li>$B^{-1}AB$ in place of $A$: the same $\chi$, so the same trace and determinant. So $\mathrm{tr}$ and $\det$ are invariants of the operator, not of the chosen basis.</li>
+  </ol>
 </div>
 
 <div class="thm-block ex">

@@ -42,6 +42,14 @@ p, li { line-height: 1.65; }
 .subsection-toc a { display: grid; grid-template-columns: 2em 1fr; column-gap: 0.4em; padding: 0.75em 0.6em; text-decoration: none; color: inherit; border-radius: 4px; }
 .subsection-toc .sec-num { color: #9aa59c; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .subsection-toc .sec-title { color: #2d5d3d; font-weight: 600; }
-.subsection-toc .sec-desc { color: #6b726c; font-size: 0.9em; line-height: 1.45; margin-top: 0.15em; }
+.subsection-toc .sec-desc { grid-column: 2; display: block; color: #6b726c; font-size: 0.9em; line-height: 1.45; margin-top: 0.15em; }
 .subsection-toc li.toc-qual { margin-top: 0.8em; border-top: 2px solid #d5ddd5; }
 .start-button { display: inline-block; margin: 1em 0 2em 0; padding: 0.7em 1.4em; background: #2d5d3d; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 600; letter-spacing: 0.02em; }
+
+.q-seq { margin: 0.5em 0 0 1.3em; padding: 0; color: #5b625c; font-size: 0.95em; line-height: 1.45; }
+.q-seq li { margin: 0.2em 0; }
+
+/* What can we slip into the symbol: instances from the easiest case up */
+.thm-block.slip { border-color: #2d8a8a; background: #f1f8f8; font-size: 0.95em; }
+.thm-block.slip ol, .thm-block.slip ul { margin: 0.3em 0 0.3em 1.3em; padding: 0; }
+.thm-block.slip li { margin: 0.25em 0; }
