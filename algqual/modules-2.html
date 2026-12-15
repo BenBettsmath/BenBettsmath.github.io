@@ -29,21 +29,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   A sequence $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$ of $R$-modules and $R$-module homomorphisms is exact if $f$ is injective, $g$ is surjective, and $\mathrm{im}\, f = \ker g$. <em>So exactness says $f$ makes $A$ a submodule of $B$, and $C$ is the quotient, $C \cong B/f(A)$.</em> The sequence <strong>splits</strong> if $B \cong A \oplus C$ (by an isomorphism compatible with the maps of the sequence), equivalently if there is a section $C \to B$ of $g$ (a homomorphism $s$ with $g \circ s = \mathrm{id}_C$) or a retraction $B \to A$ of $f$ (a homomorphism $r$ with $r \circ f = \mathrm{id}_A$).
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $0 \to A \xrightarrow{f} B \xrightarrow{g} C \to 0$?</span>
-  <ol>
-    <li>$A = 0$: exactness says $\ker g = 0$, so $g$ is an isomorphism $B \cong C$. Likewise $C = 0$ makes $f$ an isomorphism.</li>
-    <li>$B = A \oplus C$ with $f(a) = (a, 0)$ and $g(a, c) = c$: the split sequence, and the model that every split sequence is isomorphic to.</li>
-    <li>Any homomorphism $\varphi\colon M \to N$: $0 \to \ker \varphi \to M \to \mathrm{im}\, \varphi \to 0$. Exactness here is the first isomorphism theorem $M/\ker\varphi \cong \mathrm{im}\,\varphi$.</li>
-    <li>Vector spaces over a field: every short exact sequence splits, since a basis of $f(A)$ extends to a basis of $B$ and the added vectors span a complement. So $\dim B = \dim A + \dim C$.</li>
-    <li>An ideal $I$ of $R$: $0 \to I \to R \to R/I \to 0$. For $R = \mathbb{Z}$ and $I = (n)$ with $n \geq 2$ this is $0 \to \mathbb{Z} \xrightarrow{\times n} \mathbb{Z} \to \mathbb{Z}/n \to 0$, which does not split, since $\mathbb{Z}$ has no torsion.</li>
-    <li>Cyclic groups: $0 \to \mathbb{Z}/m \xrightarrow{\times n} \mathbb{Z}/mn \to \mathbb{Z}/n \to 0$. It splits iff $\mathbb{Z}/mn \cong \mathbb{Z}/m \oplus \mathbb{Z}/n$, iff $\gcd(m, n) = 1$. So $0 \to \mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2 \to 0$ does not split, and $0 \to \mathbb{Z}/2 \to \mathbb{Z}/6 \to \mathbb{Z}/3 \to 0$ does.</li>
-    <li>Operators: let $T$ be an operator on a $k$-vector space $V$, and $W \subseteq V$ a subspace with $T(W) \subseteq W$. As $k[x]$-modules (with $x$ acting by $T$) we get $0 \to W \to V \to V/W \to 0$. It always splits as a sequence of vector spaces, and it splits over $k[x]$ iff $W$ has a complement $W^\prime$ with $T(W^\prime) \subseteq W^\prime$. For $T = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ on $k^2$ and $W = ke_1$ it does not split, since $ke_1$ is the only line that $T$ maps into itself.</li>
-    <li>Quotients of quotients: for ideals $I \subseteq J$ of $R$, the sequence $0 \to J/I \to R/I \to R/J \to 0$ is exact, which is the third isomorphism theorem $(R/I)/(J/I) \cong R/J$. With $R = \mathbb{Z}$, $I = (4)$, $J = (2)$ it is $0 \to \mathbb{Z}/2 \to \mathbb{Z}/4 \to \mathbb{Z}/2 \to 0$ again.</li>
-    <li>A localization: $0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0$, where $\mathbb{Q} = S^{-1}\mathbb{Z}$ for $S = \mathbb{Z} \setminus \{0\}$. It does not split, since a section would put a copy of the torsion group $\mathbb{Q}/\mathbb{Z}$ inside $\mathbb{Q}$, which has no nonzero torsion elements.</li>
-  </ol>
-</div>
-
 <div class="thm-block ex">
   <span class="thm-label">Example (split).</span> $0 \to \mathbb{Z}/2 \to \mathbb{Z}/2 \oplus \mathbb{Z}/3 \to \mathbb{Z}/3 \to 0$ splits, since the middle is already the direct sum.<br>
   <span class="thm-label">Non-example (non-split).</span> $0 \to \mathbb{Z} \xrightarrow{\times 2} \mathbb{Z} \to \mathbb{Z}/2 \to 0$. A splitting would give $\mathbb{Z} \cong \mathbb{Z} \oplus \mathbb{Z}/2$, but the right side has torsion and $\mathbb{Z}$ does not.

@@ -29,20 +29,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   Let $F$ be a field and $f \in F[x]$. The <strong>splitting field</strong> of $f$ over $F$ is the smallest extension of $F$ in which $f$ splits completely into linear factors. <em>Splitting fields exist and are unique up to isomorphism, so it makes sense to talk about the splitting field of $f$.</em> To build one, we adjoin the roots one at a time, using $F[x]/(g)$ to get a root of an irreducible factor $g$. Uniqueness comes from extending an isomorphism one root at a time, by induction on the degree.
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $f$ and $F$ in the splitting field of $f$ over $F$?</span>
-  <ol>
-    <li>$f$ already a product of linear factors in $F[x]$, for example $f = (x - 1)(x - 2)$: the splitting field is $F$.</li>
-    <li>A quadratic: $x^2 - d$ over $\mathbb{Q}$, for $d$ not a square, gives $\mathbb{Q}(\sqrt d)$ of degree $2$. Every quadratic gives degree at most $2$, since one root determines the other.</li>
-    <li>$x^2 + 1$: over $\mathbb{R}$ it gives $\mathbb{C}$. Over $\mathbb{F}_5$ it gives $\mathbb{F}_5$, since $2^2 = -1$. Over $\mathbb{F}_3$ it has no root, so it gives $\mathbb{F}_3[x]/(x^2 + 1)$, a field with $9$ elements.</li>
-    <li>Products: $(x^2 - 2)(x^2 - 3)$ over $\mathbb{Q}$ gives $\mathbb{Q}(\sqrt 2, \sqrt 3)$ of degree $4$, while $(x^2 - 2)(x^2 - 8)$ gives only $\mathbb{Q}(\sqrt 2)$, since $\sqrt 8 = 2\sqrt 2$.</li>
-    <li>$x^3 - 2$: over $\mathbb{Q}$ degree $6$, as in the example. Over $\mathbb{R}$ it gives $\mathbb{R}(\omega) = \mathbb{C}$, with $\omega = e^{2\pi i/3}$. Over $\mathbb{Q}(\omega)$ it gives $\mathbb{Q}(\omega, \sqrt[3]{2})$, of degree $3$ over $\mathbb{Q}(\omega)$.</li>
-    <li>$x^4 - 2$ over $\mathbb{Q}$: the roots are $\pm\sqrt[4]{2}, \pm i\sqrt[4]{2}$, so the splitting field is $\mathbb{Q}(\sqrt[4]{2}, i)$, of degree $4 \cdot 2 = 8$, since $i \notin \mathbb{Q}(\sqrt[4]{2}) \subseteq \mathbb{R}$.</li>
-    <li>$x^p - x$ over $\mathbb{F}_p$: the splitting field is $\mathbb{F}_p$, since every $a \in \mathbb{F}_p$ satisfies $a^p = a$ (Fermat), giving $p$ roots.</li>
-    <li>$x^n - 1$ over $\mathbb{Q}$: with $\zeta_n = e^{2\pi i/n}$ the roots are the powers of $\zeta_n$, so the splitting field is $\mathbb{Q}(\zeta_n)$.</li>
-  </ol>
-</div>
-
 <div class="thm-block ex">
   <span class="thm-label">Example.</span> The splitting field of $x^2 - 2$ over $\mathbb{Q}$ is $\mathbb{Q}(\sqrt 2)$, of degree $2$. The splitting field of $x^3 - 2$ over $\mathbb{Q}$ is $\mathbb{Q}(\sqrt[3]{2}, \zeta_3)$, of degree $6$ (we need both a cube root of $2$ and a primitive third root of unity, and the degree is $3 \cdot 2$ since $\zeta_3$ isn't real).<br>
   <span class="thm-label">Non-example.</span> $\mathbb{Q}(\sqrt[3]{2})$ is <em>not</em> the splitting field of $x^3 - 2$. The other two roots $\omega \sqrt[3]{2}, \omega^2 \sqrt[3]{2}$ where $\omega = e^{2\pi i/3}$ lie outside $\mathbb{R}$, so they are not in $\mathbb{Q}(\sqrt[3]{2}) \subset \mathbb{R}$. This makes $\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}$ not normal, meaning that the irreducible polynomial $x^3 - 2$ has one root in $\mathbb{Q}(\sqrt[3]{2})$ but not all of its roots.
@@ -57,18 +43,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   A field extension $E/F$ is <strong>normal</strong> if $E$ is the splitting field of some family of polynomials over $F$. <em>Equivalently, every $f \in F[x]$ that is irreducible over $F$ and has one root in $E$ has all its roots in $E$.</em> This condition ensures that an automorphism of $E$ fixing $F$ always has somewhere to send each root, since all the conjugates of the root (the other roots of its minimal polynomial over $F$) are already in $E$.
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $E/F$ in &ldquo;$E/F$ is normal&rdquo;?</span>
-  <ol>
-    <li>$E = F$: normal.</li>
-    <li>Any extension of degree $2$: if $\alpha \in E \setminus F$ has minimal polynomial $x^2 + bx + c$, the other root $-b - \alpha$ is also in $E$. So $\mathbb{Q}(\sqrt d)/\mathbb{Q}$ and $\mathbb{C}/\mathbb{R}$ are normal.</li>
-    <li>$\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}$: not normal, as above.</li>
-    <li>$\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}(\sqrt 2)$ and $\mathbb{Q}(\sqrt 2)/\mathbb{Q}$ have degree $2$, so both are normal. But $\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}$ is not, since $x^4 - 2$ has the non-real roots $\pm i\sqrt[4]{2}$. So normality is not transitive.</li>
-    <li>$\mathbb{Q}(\zeta_n)/\mathbb{Q}$: normal, as the splitting field of $x^n - 1$.</li>
-    <li>A splitting field over $F$ is also normal over every intermediate field. So $\mathbb{Q}(\sqrt[3]{2}, \omega)$ is normal over $\mathbb{Q}(\sqrt[3]{2})$, as the splitting field of $x^3 - 2$ over $\mathbb{Q}(\sqrt[3]{2})$.</li>
-  </ol>
-</div>
-
 <div class="thm-block defn">
   <span class="thm-label">Def.</span> <strong>Separability.</strong> <span class="cite">(D&amp;F &sect;13.5)</span>
   A polynomial $f \in F[x]$ is <strong>separable</strong> if it has no repeated roots in an algebraic closure of $F$. <em>To check this we can use $\gcd(f, f') = 1$, since a repeated root of $f$ is also a root of $f'$.</em> An element $\alpha$ algebraic over $F$ is separable over $F$ if its minimal polynomial over $F$ is separable. An algebraic extension $E/F$ is separable if every element of $E$ is separable over $F$. A field $F$ is <strong>perfect</strong> if every irreducible in $F[x]$ is separable. Every field of characteristic $0$ is perfect, and so is every finite field (since the Frobenius map $a \mapsto a^p$ is surjective on a finite field of characteristic $p$).
@@ -79,33 +53,9 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Non-example (inseparable).</span> Over $F = \mathbb{F}_p(t)$, the polynomial $x^p - t$ is irreducible over $F$ by Eisenstein's criterion at the prime $t$ of $\mathbb{F}_p[t]$. But $(x^p - t)' = 0$ in characteristic $p$, so $x^p - t = (x - \sqrt[p]{t})^p$ has a single root of multiplicity $p$. Hence the extension $\mathbb{F}_p(t, \sqrt[p]{t})/\mathbb{F}_p(t)$ is not separable, and $\mathbb{F}_p(t)$ is not perfect.
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $f$ in &ldquo;$f$ is separable&rdquo;?</span>
-  <ol>
-    <li>$f$ irreducible over a field of characteristic $0$ or over a finite field: always separable, as above.</li>
-    <li>$x^2 + 1$ over $\mathbb{F}_2$: it equals $(x + 1)^2$, so it is not separable, but its root $1$ is separable over $\mathbb{F}_2$, with minimal polynomial $x + 1$. A reducible polynomial can fail to be separable even when all its roots are separable.</li>
-    <li>$x^n - 1$ over a field of characteristic $p$: $f^\prime = nx^{n-1}$, so $\gcd(f, f^\prime) = 1$ iff $p \nmid n$. Over $\mathbb{F}_2$, $x^2 - 1 = (x - 1)^2$.</li>
-    <li>$x^p - x$ over $\mathbb{F}_p$: $f^\prime = -1$, so $f$ is separable, and its $p$ distinct roots are the elements of $\mathbb{F}_p$.</li>
-    <li>$x^p - t$ over $\mathbb{F}_p(t)$: irreducible and not separable. Its splitting field $\mathbb{F}_p(t, \sqrt[p]{t})$ has degree $p$ and contains the single root $\sqrt[p]{t}$, so this extension is normal but not separable.</li>
-    <li>$f = g^2$ for any nonconstant $g$: never separable, since every root of $g$ is a repeated root of $f$.</li>
-  </ol>
-</div>
-
 <div class="thm-block prop">
   <span class="thm-label">Prop (Frobenius).</span> <span class="cite">(D&amp;F &sect;13.5, Prop. 35)</span>
   On a commutative ring of prime characteristic $p$, the map $\varphi(a) = a^p$ is a ring homomorphism (the Frobenius endomorphism). Since $\ker \varphi = \{a : a^p = 0\}$, in an integral domain $\ker \varphi = 0$, so Frobenius is injective. On a finite field $\mathbb{F}_{p^n}$, Frobenius is also surjective, since an injective map from a finite set to itself is onto. So it's an automorphism. This makes every finite field perfect.
-</div>
-
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for the ring in $\varphi(a) = a^p$?</span>
-  <ol>
-    <li>$\mathbb{F}_p$: $\varphi$ is the identity, by Fermat.</li>
-    <li>$\mathbb{F}_4 = \mathbb{F}_2[x]/(x^2 + x + 1) = \{0, 1, \alpha, \alpha + 1\}$ with $\alpha = \bar x$: since $\alpha^2 = \alpha + 1$, $\varphi$ swaps $\alpha$ and $\alpha + 1$. So $\varphi$ is an automorphism of order $2$.</li>
-    <li>$\mathbb{F}_p[x]$: $\varphi(f) = f(x)^p = f(x^p)$, since the coefficients lie in $\mathbb{F}_p$. It is injective but not surjective, since $x$ is not a $p$th power.</li>
-    <li>$\mathbb{F}_p(t)$: the image is $\mathbb{F}_p(t^p)$, so $\varphi$ is not surjective, which is again why $\mathbb{F}_p(t)$ is not perfect.</li>
-    <li>$\mathbb{F}_p[x]/(x^2)$: $\varphi(a + b\bar x) = a^p$, so $\varphi(\bar x) = 0$ and $\varphi$ is not injective. This ring is not a domain.</li>
-    <li>$\mathbb{Z}/4$: its characteristic is $4$, not a prime, and squaring is not additive, since $(1 + 1)^2 = 0$ while $1^2 + 1^2 = 2$.</li>
-  </ol>
 </div>
 
 <div class="thm-block ex">

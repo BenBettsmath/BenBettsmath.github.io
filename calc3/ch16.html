@@ -56,11 +56,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Is $\vec F = \langle y, x\rangle$ a gradient field, and what do its arrows look like?</b></p>
 <ol>
-<li>Evaluate $\vec F$ at $(1, 0)$, $(0, 1)$, $(-1, 0)$, $(0, -1)$, $(1, 1)$, $(1, -1)$, and draw the arrows. <details><summary>Answer</summary><div>$\langle 0, 1\rangle$, $\langle 1, 0\rangle$, $\langle 0, -1\rangle$, $\langle -1, 0\rangle$, $\langle 1, 1\rangle$, $\langle -1, 1\rangle$.</div></details></li>
-<li>Along the line $y = x$, do the arrows point toward the origin or away from it? Along $y = -x$? <details><summary>Answer</summary><div>Away along $y = x$, since $\vec F(t, t) = \langle t, t\rangle$. Toward the origin along $y = -x$, since $\vec F(t, -t) = \langle -t, t\rangle$.</div></details></li>
-<li>Find $f$ with $\nabla f = \vec F$ by integrating $f_x = y$ with respect to $x$ and matching $f_y = x$. <details><summary>Answer</summary><div>$f = xy + g(y)$, and $f_y = x + g'(y) = x$ gives $g'(y) = 0$. So $f = xy$ works.</div></details></li>
-<li>Sketch the level curves of $f = xy$ over the arrows. <details><summary>Answer</summary><div>They are the hyperbolas $xy = k$, together with the two axes for $k = 0$. The arrows cross them at right angles and point toward larger values of $xy$, which matches the saddle shape seen in step 2.</div></details></li>
-<li>Try the same with $\vec G = \langle y, -x\rangle$. <details><summary>Answer</summary><div>$f_x = y$ gives $f = xy + g(y)$, and then $f_y = x + g'(y) = -x$ would need $g'(y) = -2x$, which is not a function of $y$ alone. So $\vec G$ is not a gradient field. Its arrows circle the origin clockwise.</div></details></li>
+<li>Evaluate $\vec F$ at $(1, 0)$, $(0, 1)$, $(-1, 0)$, $(0, -1)$, $(1, 1)$, $(1, -1)$, and draw the arrows.</li>
+<li>Along the line $y = x$, do the arrows point toward the origin or away from it? Along $y = -x$?</li>
+<li>Find $f$ with $\nabla f = \vec F$ by integrating $f_x = y$ with respect to $x$ and matching $f_y = x$.</li>
+<li>Sketch the level curves of $f = xy$ over the arrows.</li>
+<li>Try to find $f$ with $\nabla f = \vec G$ for $\vec G = \langle y, -x\rangle$. What goes wrong? Draw a few arrows of $\vec G$.</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="potentialContours"></canvas></div>
@@ -79,12 +79,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is $\int_C y\,ds$ over the upper half $C$ of the unit circle, and what does it measure?</b></p>
 <ol>
-<li>Find $\int_C ds$ for the segment from $(0, 0)$ to $(3, 4)$, first with $\vec r(t) = \langle 3t, 4t\rangle$, $0 \le t \le 1$, and then with $\vec r(t) = \langle 6t, 8t\rangle$, $0 \le t \le \frac12$. <details><summary>Answer</summary><div>Both give $5$. The second parametrization has speed $10$ for half as long. The factor $|\vec r\,'(t)|$ makes $ds$ a length, so the answer does not depend on the parametrization.</div></details></li>
-<li>Parametrize $C$ and find $ds$. <details><summary>Answer</summary><div>$\vec r(t) = \langle \cos t, \sin t\rangle$, $0 \le t \le \pi$, with $|\vec r\,'(t)| = 1$, so $ds = dt$.</div></details></li>
-<li>Compute $\int_C y\,ds$. <details><summary>Answer</summary><div>$\int_0^\pi \sin t\,dt = 2$.</div></details></li>
-<li>Give two meanings of the answer. <details><summary>Answer</summary><div>It is the area of a fence of height $y$ standing on $C$, and the mass of a wire along $C$ with linear density $y$.</div></details></li>
-<li>Find the average height $\frac1L\int_C y\,ds$ of $C$, with $L$ the length of $C$. Compare it with the half disk $x^2 + y^2 \le 1$, $y \ge 0$, whose center of mass has $\bar y = \frac{4}{3\pi}$. <details><summary>Answer</summary><div>$\dfrac{2}{\pi} \approx 0.64$. The wire has all of its mass on the arc, away from the base, so it balances higher than the half disk, where $\bar y \approx 0.42$.</div></details></li>
-<li>Traverse $C$ clockwise instead. Does the answer change? <details><summary>Answer</summary><div>No. $ds$ is a length and stays positive, so $\int_C y\,ds = 2$ in either direction.</div></details></li>
+<li>Find $\int_C ds$ for the segment from $(0, 0)$ to $(3, 4)$, first with $\vec r(t) = \langle 3t, 4t\rangle$, $0 \le t \le 1$, and then with $\vec r(t) = \langle 6t, 8t\rangle$, $0 \le t \le \frac12$.</li>
+<li>Parametrize $C$ and find $ds$.</li>
+<li>Compute $\int_C y\,ds$.</li>
+<li>Give two meanings of the answer.</li>
+<li>Find the average height $\frac1L\int_C y\,ds$ of $C$, with $L$ the length of $C$. Compare it with the half disk $x^2 + y^2 \le 1$, $y \ge 0$, whose center of mass has $\bar y = \frac{4}{3\pi}$.</li>
+<li>Traverse $C$ clockwise instead. Does the answer change?</li>
 </ol></div>
 
 <p><b>(2) Vector line integral (work).</b></p>
@@ -94,22 +94,22 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How much work does the shear field $\vec F = \langle y, 0\rangle$ do from $(0, 0)$ to $(1, 1)$, and does the answer depend on the path?</b></p>
 <ol>
-<li>A constant force $\langle 2, 0\rangle$ moves an object along the displacement $\langle 3, 4\rangle$. How much work does it do? <details><summary>Answer</summary><div>$\langle 2, 0\rangle\cdot\langle 3, 4\rangle = 6$. Only the horizontal part of the motion counts.</div></details></li>
-<li>Find the work along the segment $\vec r(t) = \langle t, t\rangle$, $0 \le t \le 1$. <details><summary>Answer</summary><div>$\vec F(\vec r(t)) = \langle t, 0\rangle$ and $\vec r\,'(t) = \langle 1, 1\rangle$, so $W = \int_0^1 t\,dt = \frac12$.</div></details></li>
-<li>Find the work along the parabola $\vec r(t) = \langle t, t^2\rangle$, $0 \le t \le 1$. <details><summary>Answer</summary><div>$\vec F(\vec r(t)) = \langle t^2, 0\rangle$ and $\vec r\,'(t) = \langle 1, 2t\rangle$, so $W = \int_0^1 t^2\,dt = \frac13$.</div></details></li>
-<li>Find the work along the $x$-axis to $(1, 0)$ and then straight up to $(1, 1)$, without integrating. <details><summary>Answer</summary><div>$0$. On the first leg $y = 0$, so $\vec F = \vec 0$. On the second leg $\vec F$ is horizontal and the motion is vertical.</div></details></li>
-<li>What do these three answers say about $\vec F$? What is the work along the segment from $(1, 1)$ back to $(0, 0)$? <details><summary>Answer</summary><div>The work depends on the path, so $\vec F$ is not a gradient field. Reversing the segment gives $-\frac12$.</div></details></li>
+<li>A constant force $\langle 2, 0\rangle$ moves an object along the displacement $\langle 3, 4\rangle$. How much work does it do?</li>
+<li>Find the work along the segment $\vec r(t) = \langle t, t\rangle$, $0 \le t \le 1$.</li>
+<li>Find the work along the parabola $\vec r(t) = \langle t, t^2\rangle$, $0 \le t \le 1$.</li>
+<li>Find the work along the $x$-axis to $(1, 0)$ and then straight up to $(1, 1)$, without integrating.</li>
+<li>What do these three answers say about $\vec F$? What is the work along the segment from $(1, 1)$ back to $(0, 0)$?</li>
 </ol></div>
 
 <p><b>(3) 2D flux.</b> The integral $\displaystyle\int_C \vec F \cdot \vec n\,ds$, with $\vec n$ the unit normal to $C$ (for a closed curve, pointing outward), integrates the normal component of $\vec F$ and measures how much of the field crosses $C$.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How much of the radial field $\langle x, y\rangle$ flows out across the unit circle, and how much of the swirl $\langle -y, x\rangle$?</b></p>
 <ol>
-<li>At the point $(\cos t, \sin t)$ of the unit circle, find the unit tangent for counterclockwise travel and the outward unit normal. <details><summary>Answer</summary><div>$\vec T = \langle -\sin t, \cos t\rangle$ and $\vec n = \langle \cos t, \sin t\rangle$, the position vector itself.</div></details></li>
-<li>Compute the outward flux of the radial field. <details><summary>Answer</summary><div>$\vec F\cdot\vec n = \cos^2 t + \sin^2 t = 1$, so the flux is $\int_C 1\,ds = 2\pi$.</div></details></li>
-<li>Compute the outward flux of the swirl. <details><summary>Answer</summary><div>$\vec F\cdot\vec n = -\sin t\cos t + \cos t\sin t = 0$, so the flux is $0$. The swirl runs along the circle and nothing crosses it.</div></details></li>
-<li>Compare with the two loop integrals above. <details><summary>Answer</summary><div>The roles are swapped. The swirl does work $2\pi$ around the circle and has flux $0$, while the radial field does work $0$ and has flux $2\pi$.</div></details></li>
-<li>For a counterclockwise closed curve $\vec r(t) = \langle x(t), y(t)\rangle$, the outward normal satisfies $\vec n\,ds = \langle y'(t), -x'(t)\rangle\,dt$. Use this to find the outward flux of $\vec F = \langle x, 0\rangle$ across the unit circle. <details><summary>Answer</summary><div>$\vec F\cdot\vec n\,ds = x\,y'(t)\,dt = \cos t\cdot\cos t\,dt$, so the flux is $\int_0^{2\pi} \cos^2 t\,dt = \pi$.</div></details></li>
+<li>At the point $(\cos t, \sin t)$ of the unit circle, find the unit tangent for counterclockwise travel and the outward unit normal.</li>
+<li>Compute the outward flux of the radial field.</li>
+<li>Compute the outward flux of the swirl.</li>
+<li>Compare with the work each field does around the unit circle, from the two loop integrals above.</li>
+<li>For a counterclockwise closed curve $\vec r(t) = \langle x(t), y(t)\rangle$, the outward normal satisfies $\vec n\,ds = \langle y'(t), -x'(t)\rangle\,dt$. Use this to find the outward flux of $\vec F = \langle x, 0\rangle$ across the unit circle.</li>
 </ol></div>
 
 <p><b>Orientation.</b> Reversing $C$ flips the sign of $\int \vec F \cdot d\vec r$ and the flux. The scalar integral $\int f\,ds$ does not change.</p>
@@ -147,12 +147,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How much work does $\vec F = \langle e^y + 2x,\ xe^y\rangle$ do from $(0, 0)$ to $(1, \ln 2)$ along any path?</b></p>
 <ol>
-<li>One variable first. Compute $\int_1^3 2x\,dx$ with an antiderivative. <details><summary>Answer</summary><div>$x^2\big|_1^3 = 8$. Only the values at the endpoints matter.</div></details></li>
-<li>Check that $\vec F$ is conservative. <details><summary>Answer</summary><div>With $P = e^y + 2x$ and $Q = xe^y$, $P_y = e^y = Q_x$, and the domain $\mathbb R^2$ is simply connected.</div></details></li>
-<li>Find a potential $f$. <details><summary>Answer</summary><div>Integrating $f_x = e^y + 2x$ with respect to $x$ gives $f = xe^y + x^2 + g(y)$. Then $f_y = xe^y + g'(y) = xe^y$, so $g'(y) = 0$ and $f = xe^y + x^2$.</div></details></li>
-<li>Find the work with the Fundamental Theorem for Line Integrals. <details><summary>Answer</summary><div>$f(1, \ln 2) - f(0, 0) = 2 + 1 - 0 = 3$.</div></details></li>
-<li>Check along the path from $(0, 0)$ to $(1, 0)$ and then up to $(1, \ln 2)$. <details><summary>Answer</summary><div>On the first leg $y = 0$ and $dy = 0$, so the work is $\int_0^1 (1 + 2x)\,dx = 2$. On the second leg $x = 1$ and $dx = 0$, so the work is $\int_0^{\ln 2} e^y\,dy = 1$. The total is $3$.</div></details></li>
-<li>What is the work of $\vec F$ around any closed curve? <details><summary>Answer</summary><div>$0$, since the curve starts and ends at the same point.</div></details></li>
+<li>One variable first. Compute $\int_1^3 2x\,dx$ with an antiderivative.</li>
+<li>Check that $\vec F$ is conservative.</li>
+<li>Find a potential $f$.</li>
+<li>Find the work with the Fundamental Theorem for Line Integrals.</li>
+<li>Check along the path from $(0, 0)$ to $(1, 0)$ and then up to $(1, \ln 2)$.</li>
+<li>What is the work of $\vec F$ around any closed curve?</li>
 </ol></div>
 
 </div>
@@ -166,20 +166,20 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is $\oint_C x^4\,dx + xy\,dy$ around the triangle $C$ with vertices $(0, 0)$, $(1, 0)$, $(0, 1)$, traversed counterclockwise?</b></p>
 <ol>
-<li>Check Green's Theorem on the swirl $\langle -y, x\rangle$ and the unit circle. <details><summary>Answer</summary><div>$Q_x - P_y = 1 - (-1) = 2$, and $\iint_D 2\,dA = 2\pi$, which is the loop integral found in 16.2.</div></details></li>
-<li>Find $Q_x - P_y$ for $P = x^4$ and $Q = xy$. <details><summary>Answer</summary><div>$y - 0 = y$.</div></details></li>
-<li>Compute the double integral over the triangle. <details><summary>Answer</summary><div>$\int_0^1\!\int_0^{1 - x} y\,dy\,dx = \int_0^1 \frac{(1 - x)^2}{2}\,dx = \frac16$.</div></details></li>
-<li>Check by computing the line integral directly, one edge at a time. <details><summary>Answer</summary><div>From $(0, 0)$ to $(1, 0)$, $y = 0$ and $dy = 0$, giving $\int_0^1 x^4\,dx = \frac15$. From $(1, 0)$ to $(0, 1)$, with $x = 1 - t$ and $y = t$, we get $\int_0^1 \bigl(-(1 - t)^4 + (1 - t)t\bigr)\,dt = -\frac15 + \frac16$. From $(0, 1)$ to $(0, 0)$, $x = 0$ and $dx = 0$, giving $0$. The total is $\frac16$.</div></details></li>
-<li>What if $C$ is traversed clockwise? <details><summary>Answer</summary><div>The answer becomes $-\frac16$.</div></details></li>
+<li>Check Green's Theorem on the swirl $\langle -y, x\rangle$ and the unit circle.</li>
+<li>Find $Q_x - P_y$ for $P = x^4$ and $Q = xy$.</li>
+<li>Compute the double integral over the triangle.</li>
+<li>Check by computing the line integral directly, one edge at a time.</li>
+<li>What if $C$ is traversed clockwise?</li>
 </ol></div>
 <p><b>Area formula.</b> The area of $D$ is $A = \tfrac12 \oint_C (x\,dy - y\,dx)$.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How can a line integral around the ellipse $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ give its area?</b></p>
 <ol>
-<li>Find three choices of $P$ and $Q$ with $Q_x - P_y = 1$. What does Green's Theorem say for them? <details><summary>Answer</summary><div>For example $\langle P, Q\rangle = \langle 0, x\rangle$, $\langle -y, 0\rangle$, or $\langle -\frac y2, \frac x2\rangle$. For each, $\oint_C P\,dx + Q\,dy = \iint_D 1\,dA$, the area of the region $D$ inside $C$.</div></details></li>
-<li>Use $\oint_C x\,dy$ to find the area of the unit disk. <details><summary>Answer</summary><div>With $x = \cos t$, $y = \sin t$, we get $\int_0^{2\pi} \cos t\cdot\cos t\,dt = \pi$.</div></details></li>
-<li>Parametrize the ellipse and use $A = \frac12\oint_C (x\,dy - y\,dx)$. <details><summary>Answer</summary><div>With $x = a\cos t$, $y = b\sin t$, $0 \le t \le 2\pi$, we get $x\,dy - y\,dx = (ab\cos^2 t + ab\sin^2 t)\,dt = ab\,dt$, so $A = \frac12\cdot 2\pi ab = \pi ab$.</div></details></li>
-<li>Check the case $a = b$. <details><summary>Answer</summary><div>$\pi a^2$, the area of a disk of radius $a$.</div></details></li>
+<li>Find three choices of $P$ and $Q$ with $Q_x - P_y = 1$. What does Green's Theorem say for them?</li>
+<li>Use $\oint_C x\,dy$ to find the area of the unit disk.</li>
+<li>Parametrize the ellipse and use $A = \frac12\oint_C (x\,dy - y\,dx)$.</li>
+<li>Check the case $a = b$.</li>
 </ol></div>
 
 <p><b>Green with a hole.</b> For $D$ with outer boundary $C_{\text{out}}$ and inner boundary $C_{\text{in}}$, both counterclockwise (CCW),</p>
@@ -206,11 +206,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Which of the radial field, the swirl, and the shear rotate, and which spread out?</b></p>
 <ol>
-<li>Compute the divergence and curl of the radial field $\vec F = \langle x, y, 0\rangle$. <details><summary>Answer</summary><div>$\nabla\cdot\vec F = 2$ and $\nabla\times\vec F = \vec 0$. It spreads out and does not rotate.</div></details></li>
-<li>Compute the divergence and curl of the swirl $\vec F = \langle -y, x, 0\rangle$. Compare the curl with the loop integral $2\pi$ around the unit circle. <details><summary>Answer</summary><div>$\nabla\cdot\vec F = 0$ and $\nabla\times\vec F = \langle 0, 0, 2\rangle$. The $z$-component $2$ times the area $\pi$ of the disk is $2\pi$, as Green's Theorem says.</div></details></li>
-<li>The shear $\vec F = \langle y, 0, 0\rangle$ has straight flow lines. Does a paddle wheel placed in it spin? <details><summary>Answer</summary><div>$\nabla\cdot\vec F = 0$ and $\nabla\times\vec F = \langle 0, 0, -1\rangle$. Yes. The flow above the wheel's center is faster than the flow below it, so the wheel turns clockwise as seen from above.</div></details></li>
-<li>Compute the divergence and curl of the dome's gradient field $\nabla f = \langle -2x, -2y, 0\rangle$, where $f = 1 - x^2 - y^2$. <details><summary>Answer</summary><div>$\nabla\cdot\nabla f = -4$, a sink at every point, and $\nabla\times\nabla f = \vec 0$, as for every gradient field.</div></details></li>
-<li>Is $\vec F = \langle 2xy,\ x^2 + z,\ y\rangle$ conservative? <details><summary>Answer</summary><div>$\nabla\times\vec F = \langle 1 - 1,\ 0 - 0,\ 2x - 2x\rangle = \vec 0$ on all of $\mathbb R^3$, which is simply connected, so yes. A potential is $f = x^2 y + yz$.</div></details></li>
+<li>Compute the divergence and curl of the radial field $\vec F = \langle x, y, 0\rangle$.</li>
+<li>Compute the divergence and curl of the swirl $\vec F = \langle -y, x, 0\rangle$. Compare the curl with the loop integral $2\pi$ around the unit circle.</li>
+<li>The shear $\vec F = \langle y, 0, 0\rangle$ has straight flow lines. Compute its divergence and curl. Does a paddle wheel placed in it spin, and which way?</li>
+<li>Compute the divergence and curl of the dome's gradient field $\nabla f = \langle -2x, -2y, 0\rangle$, where $f = 1 - x^2 - y^2$.</li>
+<li>Is $\vec F = \langle 2xy,\ x^2 + z,\ y\rangle$ conservative?</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="curlFlow"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="divPlusFlow"></canvas></div>

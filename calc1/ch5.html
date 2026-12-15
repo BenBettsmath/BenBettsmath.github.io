@@ -48,11 +48,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Find the area of the region enclosed by $y = x$ and $y = x^3$.</b></p>
 <ol>
-<li>Find the area of the region between $y = x$ and the $x$-axis for $0 \le x \le 1$. <details><summary>Answer</summary><div>$\int_0^1 x\,dx = \frac12$, a triangle.</div></details></li>
-<li>On $[0, 1]$, which of $y = x$ and $y = x^3$ is on top? Test $x = \frac12$. Find the area between them on $[0, 1]$. <details><summary>Answer</summary><div>$\frac12 &gt; \frac18$, so the line is on top. $\int_0^1(x - x^3)\,dx = \frac12 - \frac14 = \frac14$.</div></details></li>
-<li>Where do the curves meet? <details><summary>Answer</summary><div>$x^3 = x$ means $x(x - 1)(x + 1) = 0$, so $x = -1, 0, 1$.</div></details></li>
-<li>On $[-1, 0]$, which curve is on top? Find the area between them there. <details><summary>Answer</summary><div>At $x = -\frac12$, $x^3 = -\frac18 &gt; -\frac12$, so the cubic is on top. $\int_{-1}^0(x^3 - x)\,dx = 0 - \left(\frac14 - \frac12\right) = \frac14$.</div></details></li>
-<li>Find the enclosed area. Why does $\int_{-1}^1(x - x^3)\,dx$ give the wrong answer? <details><summary>Answer</summary><div>The area is $\frac14 + \frac14 = \frac12$. The integral $\int_{-1}^1(x - x^3)\,dx$ is $0$, since $x - x^3$ is odd, so its positive and negative parts cancel.</div></details></li>
+<li>Find the area of the region between $y = x$ and the $x$-axis for $0 \le x \le 1$.</li>
+<li>On $[0, 1]$, which of $y = x$ and $y = x^3$ is on top? Test $x = \frac12$. Find the area between them on $[0, 1]$.</li>
+<li>Where do the curves meet?</li>
+<li>On $[-1, 0]$, which curve is on top? Find the area between them there.</li>
+<li>Find the enclosed area. Why does $\int_{-1}^1(x - x^3)\,dx$ give the wrong answer?</li>
 </ol></div>
 
 <p><b>Horizontal strips.</b> If the region is bounded by curves $x = f(y)$ (right) and $x = g(y)$ (left) for $c \le y \le d$, then</p>
@@ -62,11 +62,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Find the area of the region bounded by $y = \sqrt x$, $y = x - 2$, and the $x$-axis.</b></p>
 <ol>
-<li>Find the corners of the region: where each curve meets the $x$-axis and where the curves meet each other. <details><summary>Answer</summary><div>$y = \sqrt x$ meets the axis at $(0, 0)$ and $y = x - 2$ at $(2, 0)$. $\sqrt x = x - 2$ gives $x = x^2 - 4x + 4$, so $x = 1$ or $x = 4$. Only $x = 4$ works ($\sqrt1 \neq -1$), giving $(4, 2)$.</div></details></li>
-<li>With vertical strips, what are the top and the bottom? Why do we need two integrals? <details><summary>Answer</summary><div>The top is $y = \sqrt x$ for $0 \le x \le 4$. The bottom is $y = 0$ for $0 \le x \le 2$ and $y = x - 2$ for $2 \le x \le 4$, so it changes formula at $x = 2$.</div></details></li>
-<li>Evaluate the area with vertical strips. <details><summary>Answer</summary><div>$\int_0^2\sqrt x\,dx + \int_2^4\left(\sqrt x - x + 2\right)dx = \int_0^4\sqrt x\,dx - \int_2^4(x - 2)\,dx = \frac{16}{3} - 2 = \frac{10}{3}$.</div></details></li>
-<li>Solve each curve for $x$ in terms of $y$. Which is on the right, and what are the limits in $y$? <details><summary>Answer</summary><div>$x = y^2$ and $x = y + 2$. For $0 \le y \le 2$ the line $x = y + 2$ is on the right.</div></details></li>
-<li>Evaluate the area with horizontal strips. <details><summary>Answer</summary><div>$\int_0^2\left(y + 2 - y^2\right)dy = 2 + 4 - \frac83 = \frac{10}{3}$. One integral suffices.</div></details></li>
+<li>Find the corners of the region: where each curve meets the $x$-axis and where the curves meet each other.</li>
+<li>With vertical strips, what are the top and the bottom? Why do we need two integrals?</li>
+<li>Evaluate the area with vertical strips.</li>
+<li>Solve each curve for $x$ in terms of $y$. Which is on the right, and what are the limits in $y$?</li>
+<li>Evaluate the area with horizontal strips.</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Sketch first. The limits come from the intersection points, and the order (top minus bottom, or right minus left) from the picture. A negative answer means the order was wrong. Choose $dy$ when the left and right boundaries are each a single curve but the top or bottom changes formula.</p></div>
@@ -81,11 +81,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>A solid has as its base the disk $x^2 + y^2 \le 4$, and each cross-section perpendicular to the $x$-axis is a square. Find its volume.</b></p>
 <ol>
-<li>First a solid whose cross-sections perpendicular to the $x$-axis, for $-2 \le x \le 2$, are all squares of side $2$. Find its volume with an integral. <details><summary>Answer</summary><div>$A(x) = 4$, so $V = \int_{-2}^2 4\,dx = 16$, a box $4$ by $2$ by $2$.</div></details></li>
-<li>For the disk, the slice of the base at position $x$ is a segment. Find its endpoints and its length. <details><summary>Answer</summary><div>Its endpoints are at $y = \pm\sqrt{4 - x^2}$, so its length is $2\sqrt{4 - x^2}$.</div></details></li>
-<li>Find $A(x)$. <details><summary>Answer</summary><div>$A(x) = \left(2\sqrt{4 - x^2}\right)^2 = 4(4 - x^2)$.</div></details></li>
-<li>Find $V$. <details><summary>Answer</summary><div>$V = \int_{-2}^2 4(4 - x^2)\,dx = 4\left(16 - \frac{16}{3}\right) = \frac{128}{3}$.</div></details></li>
-<li>If instead each cross-section is a semicircle with its diameter on the base, find $V$. Which familiar solid is this? <details><summary>Answer</summary><div>The radius is $\sqrt{4 - x^2}$, so $A(x) = \frac12\pi(4 - x^2)$ and $V = \frac\pi2\cdot\frac{32}{3} = \frac{16\pi}{3}$. This is half of a ball of radius $2$: $\frac12\cdot\frac43\pi\cdot 8 = \frac{16\pi}{3}$.</div></details></li>
+<li>First a solid whose cross-sections perpendicular to the $x$-axis, for $-2 \le x \le 2$, are all squares of side $2$. Find its volume with an integral.</li>
+<li>For the disk, the slice of the base at position $x$ is a segment. Find its endpoints and its length.</li>
+<li>Find the area $A(x)$ of the square cross-section at $x$.</li>
+<li>Find $V$.</li>
+<li>If instead each cross-section is a semicircle with its diameter on the base, find $V$. Which familiar solid is this?</li>
 </ol></div>
 
 <p><b>Solids of revolution: disks.</b> Rotate the region under $y = f(x) \ge 0$, $a \le x \le b$, about the $x$-axis. Each slice is a disk of radius $R(x) = f(x)$, so $A(x) = \pi R(x)^2$ and</p>
@@ -106,10 +106,10 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>The region between $y = x^2$ and $y = 2x$ is rotated about the line $y = 5$. Find the volume.</b></p>
 <ol>
-<li>Rotate the region under $y = 2x$, $0 \le x \le 2$, about the $x$-axis. Compare with the cone formula $\frac13\pi r^2 h$. <details><summary>Answer</summary><div>$V = \int_0^2\pi(2x)^2\,dx = \frac{32\pi}{3}$. The solid is a cone with radius $4$ and height $2$, and $\frac13\pi\cdot 16\cdot 2 = \frac{32\pi}{3}$.</div></details></li>
-<li>Rotate the region between $y = x^2$ and $y = 2x$ about the $x$-axis. <details><summary>Answer</summary><div>The curves meet at $x = 0$ and $x = 2$, with $2x \ge x^2$ in between. $R = 2x$, $r = x^2$, and $V = \pi\int_0^2(4x^2 - x^4)\,dx = \pi\left(\frac{32}{3} - \frac{32}{5}\right) = \frac{64\pi}{15}$.</div></details></li>
-<li>Now rotate about $y = 5$. Which curve is farther from the axis? Find $R(x)$ and $r(x)$. <details><summary>Answer</summary><div>The region lies below $y = 5$ (its $y$-values are at most $4$), so the lower curve $y = x^2$ is farther. A radius is a distance, larger minus smaller: $R = 5 - x^2$ and $r = 5 - 2x$.</div></details></li>
-<li>Set up and evaluate the volume. <details><summary>Answer</summary><div>$(5 - x^2)^2 - (5 - 2x)^2 = x^4 - 14x^2 + 20x$, so $V = \pi\int_0^2(x^4 - 14x^2 + 20x)\,dx = \pi\left(\frac{32}{5} - \frac{112}{3} + 40\right) = \frac{136\pi}{15}$.</div></details></li>
+<li>Rotate the region under $y = 2x$, $0 \le x \le 2$, about the $x$-axis. Compare with the cone formula $\frac13\pi r^2 h$.</li>
+<li>Rotate the region between $y = x^2$ and $y = 2x$ about the $x$-axis. What are the outer radius $R(x)$ and the inner radius $r(x)$ of the washer at $x$? Find the volume.</li>
+<li>Now rotate about $y = 5$. Which curve is farther from the axis of rotation? Find $R(x)$ and $r(x)$. <details><summary>Hint</summary><div>The distance from a point $(x, y)$ with $y &lt; 5$ to the line $y = 5$ is $5 - y$.</div></details></li>
+<li>Set up and evaluate the volume.</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>$\pi(R^2 - r^2)$ is not $\pi(R - r)^2$. Square each radius separately, then subtract. Also match the variable to the slices: slices perpendicular to the $x$-axis use $dx$ and radii in terms of $x$, and slices perpendicular to the $y$-axis use $dy$ and radii in terms of $y$.</p></div>
@@ -132,21 +132,21 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>A chain $10$ m long, weighing $8$ N per meter, hangs from the top of a building. How much work does it take to pull the whole chain up to the top?</b></p>
 <ol>
-<li>If the whole $80$ N chain were lifted $10$ m, what would the work be? Why is that too much? <details><summary>Answer</summary><div>$800$ J. Only the bottom end of the chain moves $10$ m. Pieces near the top barely move.</div></details></li>
-<li>Take a piece of chain of length $\Delta x$ located $x$ meters below the top. What is its weight, and how far does it move? <details><summary>Answer</summary><div>Its weight is $8\,\Delta x$ N and it moves $x$ m, so the work on it is about $8x\,\Delta x$ J.</div></details></li>
-<li>Add up the pieces as an integral. <details><summary>Answer</summary><div>$W = \int_0^{10}8x\,dx = 400$ J.</div></details></li>
-<li>Compare with lifting $80$ N a distance of $5$ m. <details><summary>Answer</summary><div>That is also $400$ J. On average a piece of chain moves $5$ m.</div></details></li>
-<li>How much work does it take to pull up only $5$ m of the chain, leaving the bottom half hanging? <details><summary>Answer</summary><div>A piece at depth $x \le 5$ moves $x$ m, and a piece at depth $x$ between $5$ and $10$ moves $5$ m. $W = \int_0^5 8x\,dx + \int_5^{10}8\cdot 5\,dx = 100 + 200 = 300$ J, three quarters of the total.</div></details></li>
+<li>If the whole $80$ N chain were lifted $10$ m, what would the work be? Why is that too much?</li>
+<li>Take a piece of chain of length $\Delta x$ located $x$ meters below the top. What is its weight, how far does it move, and about how much work does lifting it take?</li>
+<li>Write the total work as an integral and evaluate it.</li>
+<li>Compare your answer with the work it takes to lift $80$ N a distance of $5$ m. What does this say about how far a piece of chain moves on average?</li>
+<li>How much work does it take to pull up only $5$ m of the chain, leaving the bottom half hanging? <details><summary>Hint</summary><div>A piece more than $5$ m below the top moves exactly $5$ m.</div></details></li>
 </ol></div>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>A cylindrical tank of radius $1$ m and height $4$ m is full of water, which weighs $9800$ N/m³. How much work does it take to pump all of the water out over the top?</b></p>
 <ol>
-<li>Take a thin layer of water of thickness $\Delta x$ at $x$ meters below the top. Find its volume and its weight. <details><summary>Answer</summary><div>Volume $\pi(1)^2\Delta x = \pi\,\Delta x$ m³, weight $9800\pi\,\Delta x$ N.</div></details></li>
-<li>How far does that layer move, and about how much work does it take? <details><summary>Answer</summary><div>It moves $x$ m, so the work is about $9800\pi x\,\Delta x$ J.</div></details></li>
-<li>Find the total work. <details><summary>Answer</summary><div>$W = \int_0^4 9800\pi x\,dx = 9800\pi\cdot 8 = 78400\pi \approx 2.46 \times 10^5$ J.</div></details></li>
-<li>Why is the answer not the total weight times $4$ m? <details><summary>Answer</summary><div>The total weight is $39200\pi$ N, and lifting all of it $4$ m would take $156800\pi$ J, twice the answer. Layers near the top move less. On average a layer moves $2$ m.</div></details></li>
-<li>If the tank holds only its bottom $2$ m of water, how much work does it take? <details><summary>Answer</summary><div>The layers are now at depths $2$ to $4$: $W = \int_2^4 9800\pi x\,dx = 58800\pi$ J. Half the water takes three quarters of the work, because the water that remains is the water that moves farthest.</div></details></li>
+<li>Take a thin layer of water of thickness $\Delta x$ at $x$ meters below the top. Find its volume and its weight.</li>
+<li>How far does that layer move, and about how much work does it take?</li>
+<li>Find the total work.</li>
+<li>Why is the answer not the total weight times $4$ m?</li>
+<li>If the tank holds only its bottom $2$ m of water, how much work does it take?</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>In Hooke's Law, convert lengths to stretches by subtracting the natural length first, and keep units consistent (meters with newtons gives joules). Stretching from $25$ cm to $30$ cm means $x$ from $0.05$ to $0.10$ m, not from $0.25$ to $0.30$.</p></div>
@@ -168,11 +168,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is the average value of $f(x) = x^2$ on $[0, 3]$, and where does $f$ take that value?</b></p>
 <ol>
-<li>Find the average of the numbers $2$, $4$, and $9$. <details><summary>Answer</summary><div>$\frac{2 + 4 + 9}{3} = 5$.</div></details></li>
-<li>Find the average value of $g(x) = x$ on $[0, 4]$ from a picture. <details><summary>Answer</summary><div>The region under $g$ is a triangle of area $8$. A rectangle on $[0, 4]$ with that area has height $\frac84 = 2$, so $g_{\text{ave}} = 2$.</div></details></li>
-<li>Sample $f(x) = x^2$ at the right endpoints of $3$ equal subintervals of $[0, 3]$, and average the samples. <details><summary>Answer</summary><div>The right endpoints are $1, 2, 3$, so the average is $\frac{1 + 4 + 9}{3} = \frac{14}{3} \approx 4.67$.</div></details></li>
-<li>Find $f_{\text{ave}}$ exactly. Why was the sample average too big? <details><summary>Answer</summary><div>$f_{\text{ave}} = \frac13\int_0^3 x^2\,dx = \frac13\cdot 9 = 3$. Since $f$ is increasing, the right endpoint of each subinterval gives the largest value on it.</div></details></li>
-<li>Find the number $c$ in $[0, 3]$ with $f(c) = f_{\text{ave}}$. <details><summary>Answer</summary><div>$c^2 = 3$, so $c = \sqrt3 \approx 1.73$. (The other solution $-\sqrt3$ is not in $[0, 3]$.)</div></details></li>
+<li>Find the average of the numbers $2$, $4$, and $9$.</li>
+<li>Find the average value of $g(x) = x$ on $[0, 4]$ from a picture.</li>
+<li>Sample $f(x) = x^2$ at the right endpoints of $3$ equal subintervals of $[0, 3]$, and average the samples.</li>
+<li>Find $f_{\text{ave}}$ exactly. Why was the sample average too big?</li>
+<li>Find the number $c$ in $[0, 3]$ with $f(c) = f_{\text{ave}}$.</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The average value of $f$ is not $\tfrac{f(a) + f(b)}{2}$, and it is not the average rate of change $\tfrac{f(b) - f(a)}{b - a}$. Remember the factor $\tfrac{1}{b - a}$ in front of the integral.</p></div>

@@ -53,12 +53,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we choose $u$ and $dv$ in $\int\sqrt x\,\ln x\,dx$?</b></p>
 <ol>
-<li>In $\int xe^x\,dx$, compare the choices $u = x$ and $u = e^x$. Which gives a simpler $\int v\,du$? <details><summary>Answer</summary><div>$u = x$ gives $\int e^x\,dx$. $u = e^x$ gives $\int\tfrac12x^2e^x\,dx$, which is worse.</div></details></li>
-<li>In $\int\sqrt x\,\ln x\,dx$, try $u = \sqrt x$ and $dv = \ln x\,dx$. What must we compute to find $v$? <details><summary>Answer</summary><div>$v = \int\ln x\,dx = x\ln x - x$, which itself needed integration by parts, and the new integral $\int v\,du$ still contains $\ln x$.</div></details></li>
-<li>Try $u = \ln x$ and $dv = \sqrt x\,dx$ instead. Find $du$ and $v$. <details><summary>Answer</summary><div>$du = \dfrac{dx}{x}$ and $v = \tfrac23x^{3/2}$.</div></details></li>
-<li>Write $uv - \int v\,du$ and simplify the new integrand. <details><summary>Answer</summary><div>$\tfrac23x^{3/2}\ln x - \tfrac23\int x^{1/2}\,dx$.</div></details></li>
-<li>Finish the integral. <details><summary>Answer</summary><div>$\tfrac23x^{3/2}\ln x - \tfrac49x^{3/2} + C$.</div></details></li>
-<li>What property of $\ln x$ made it the right choice for $u$? <details><summary>Answer</summary><div>Its derivative $1/x$ is algebraic and combines with the power of $x$, while its antiderivative is harder. This is why logarithms come first in LIATE.</div></details></li>
+<li>In $\int xe^x\,dx$, compare the choices $u = x$ and $u = e^x$. Which gives a simpler $\int v\,du$?</li>
+<li>In $\int\sqrt x\,\ln x\,dx$, try $u = \sqrt x$ and $dv = \ln x\,dx$. What must we compute to find $v$? Is $\int v\,du$ simpler than the integral we started with?</li>
+<li>Try $u = \ln x$ and $dv = \sqrt x\,dx$ instead. Find $du$ and $v$.</li>
+<li>Write $uv - \int v\,du$ and simplify the new integrand.</li>
+<li>Finish the integral.</li>
+<li>What property of $\ln x$ made it the right choice for $u$?</li>
 </ol></div>
 </div>
 <div class="section"><h3>7.2 Trigonometric Integrals</h3>
@@ -77,11 +77,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>For $\int\sin^m x\cos^n x\,dx$, why does the method depend on whether $m$ and $n$ are odd?</b></p>
 <ol>
-<li>Evaluate $\int\sin^4x\cos x\,dx$. <details><summary>Answer</summary><div>With $u = \sin x$, $du = \cos x\,dx$, it is $\int u^4\,du = \tfrac15\sin^5x + C$.</div></details></li>
-<li>Evaluate $\int\cos^3x\,dx$ by writing $\cos^3x = (1 - \sin^2x)\cos x$. <details><summary>Answer</summary><div>With $u = \sin x$, it is $\int(1 - u^2)\,du = \sin x - \tfrac13\sin^3x + C$.</div></details></li>
-<li>Why does the same trick fail for $\int\cos^2x\,dx$? <details><summary>Answer</summary><div>After saving one $\cos x$ for $du$, one $\cos x$ is left, an odd power. It equals $\pm\sqrt{1 - \sin^2x}$, which is not a polynomial in $u = \sin x$.</div></details></li>
-<li>Evaluate $\int\cos^2x\,dx$ with the half-angle identity. <details><summary>Answer</summary><div>$\int\tfrac12(1 + \cos 2x)\,dx = \tfrac x2 + \tfrac14\sin 2x + C$.</div></details></li>
-<li>For $\int\sin^5x\cos^2x\,dx$, which factor do we save, and what is $u$? Evaluate the integral. <details><summary>Answer</summary><div>The power of $\sin$ is odd, so we save $\sin x$, write $\sin^4x = (1 - \cos^2x)^2$, and let $u = \cos x$. Then $-\int(1 - u^2)^2u^2\,du = -\tfrac13\cos^3x + \tfrac25\cos^5x - \tfrac17\cos^7x + C$.</div></details></li>
+<li>Evaluate $\int\sin^4x\cos x\,dx$.</li>
+<li>Evaluate $\int\cos^3x\,dx$ by writing $\cos^3x = (1 - \sin^2x)\cos x$.</li>
+<li>Why does the same trick fail for $\int\cos^2x\,dx$?</li>
+<li>Evaluate $\int\cos^2x\,dx$ with the half-angle identity.</li>
+<li>For $\int\sin^5x\cos^2x\,dx$, which factor do we save, and what is $u$? Evaluate the integral.</li>
 </ol></div>
 
 <p><b>Powers of tangent and secant,</b> $\int\tan^m x\sec^n x\,dx$.</p>
@@ -123,12 +123,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What does the substitution $x = a\sin\theta$ do to $\int_0^a\sqrt{a^2 - x^2}\,dx$, and what do its pieces mean?</b> We start from an integral whose value we already know from geometry. Here $a &gt; 0$.</p>
 <ol>
-<li>The graph of $y = \sqrt{a^2 - x^2}$ for $0 \le x \le a$ is which curve? What should the integral equal? <details><summary>Answer</summary><div>A quarter of the circle of radius $a$ centered at the origin. The integral should be $\pi a^2/4$.</div></details></li>
-<li>Let $x = a\sin\theta$ with $0 \le \theta \le \pi/2$. Write $\sqrt{a^2 - x^2}$ and $dx$ in terms of $\theta$. <details><summary>Answer</summary><div>$\sqrt{a^2 - a^2\sin^2\theta} = a\cos\theta$, since $\cos\theta \ge 0$ there, and $dx = a\cos\theta\,d\theta$.</div></details></li>
-<li>Which values of $\theta$ correspond to $x = 0$ and $x = a$? <details><summary>Answer</summary><div>$\theta = 0$ and $\theta = \pi/2$.</div></details></li>
-<li>Write the integral in $\theta$ and evaluate it. <details><summary>Answer</summary><div>$a^2\displaystyle\int_0^{\pi/2}\cos^2\theta\,d\theta = a^2\cdot\frac{\pi}{4}$, as expected.</div></details></li>
-<li>Now find the indefinite integral $\int\sqrt{a^2 - x^2}\,dx$ and convert back to $x$ with the triangle. <details><summary>Answer</summary><div>In $\theta$ it is $\tfrac{a^2}{2}(\theta + \sin\theta\cos\theta) + C$. With $\sin\theta = x/a$ and $\cos\theta = \sqrt{a^2 - x^2}/a$ this is $\dfrac{a^2}{2}\sin^{-1}\dfrac xa + \dfrac x2\sqrt{a^2 - x^2} + C$.</div></details></li>
-<li>For $0 &lt; x &lt; a$, the area under the circle from $0$ to $x$ splits, along the segment from the origin to $(x, \sqrt{a^2 - x^2})$, into a triangle and a circular sector. Which term of the answer is which? <details><summary>Answer</summary><div>The triangle has legs $x$ and $\sqrt{a^2 - x^2}$, so area $\tfrac x2\sqrt{a^2 - x^2}$. The sector has angle $\theta = \sin^{-1}(x/a)$, measured from the $y$-axis, so area $\tfrac{a^2}{2}\theta$.</div></details></li>
+<li>The graph of $y = \sqrt{a^2 - x^2}$ for $0 \le x \le a$ is which curve? What should the integral equal?</li>
+<li>Let $x = a\sin\theta$ with $0 \le \theta \le \pi/2$. Write $\sqrt{a^2 - x^2}$ and $dx$ in terms of $\theta$.</li>
+<li>Which values of $\theta$ correspond to $x = 0$ and $x = a$?</li>
+<li>Write the integral in $\theta$ and evaluate it.</li>
+<li>Now find the indefinite integral $\int\sqrt{a^2 - x^2}\,dx$ and convert back to $x$ with the triangle. <details><summary>Hint</summary><div>Write $\sin 2\theta = 2\sin\theta\cos\theta$ before converting back.</div></details></li>
+<li>For $0 &lt; x &lt; a$, the area under the circle from $0$ to $x$ splits, along the segment from the origin to $(x, \sqrt{a^2 - x^2})$, into a triangle and a circular sector. Which term of the indefinite integral from the previous step is the area of the triangle, and which is the area of the sector?</li>
 </ol></div>
 </div>
 <div class="section"><h3>7.4 Integration of Rational Functions by Partial Fractions</h3>
@@ -152,11 +152,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Why does each kind of factor of $Q$ get the partial fraction terms it does?</b> We read the decomposition backward first, by adding fractions.</p>
 <ol>
-<li>Combine $\dfrac{2}{x - 1} - \dfrac{1}{x + 2}$ into one fraction. <details><summary>Answer</summary><div>$\dfrac{2(x + 2) - (x - 1)}{(x - 1)(x + 2)} = \dfrac{x + 5}{(x - 1)(x + 2)}$, the example above read backward.</div></details></li>
-<li>Combine $\dfrac1x + \dfrac{1}{x^2}$. Could a single term $\dfrac{A}{x^2}$ with $A$ constant produce the same fraction? <details><summary>Answer</summary><div>$\dfrac{x + 1}{x^2}$. No, $\dfrac{A}{x^2}$ has a constant numerator, so the repeated factor needs both terms.</div></details></li>
-<li>A proper fraction with denominator $x(x^2 + 1)$ has a numerator of degree at most $2$, so $3$ coefficients. Count the unknown constants in $\dfrac Ax + \dfrac{B}{x^2 + 1}$ and in $\dfrac Ax + \dfrac{Bx + C}{x^2 + 1}$. <details><summary>Answer</summary><div>The first has $2$ unknowns, too few to match $3$ coefficients in general. The second has $3$. This is why an irreducible quadratic gets a linear numerator.</div></details></li>
-<li>Write the form of the decomposition of $\dfrac{x + 4}{x^2(x + 2)}$, using constants $A_1$, $A_2$, $B$, and find them. <details><summary>Answer</summary><div>$\dfrac{A_1}{x} + \dfrac{A_2}{x^2} + \dfrac{B}{x + 2}$. Clearing denominators, $x + 4 = A_1x(x + 2) + A_2(x + 2) + Bx^2$. At $x = 0$, $A_2 = 2$. At $x = -2$, $B = \tfrac12$. The $x^2$ coefficients give $A_1 + B = 0$, so $A_1 = -\tfrac12$.</div></details></li>
-<li>Integrate. <details><summary>Answer</summary><div>$-\tfrac12\ln|x| - \dfrac2x + \tfrac12\ln|x + 2| + C$.</div></details></li>
+<li>Combine $\dfrac{2}{x - 1} - \dfrac{1}{x + 2}$ into one fraction.</li>
+<li>Combine $\dfrac1x + \dfrac{1}{x^2}$. Could a single term $\dfrac{A}{x^2}$ with $A$ constant produce the same fraction?</li>
+<li>A proper fraction with denominator $x(x^2 + 1)$ has a numerator of degree at most $2$, so $3$ coefficients. Count the unknown constants in $\dfrac Ax + \dfrac{B}{x^2 + 1}$ and in $\dfrac Ax + \dfrac{Bx + C}{x^2 + 1}$. Which form can match every such numerator?</li>
+<li>Write the form of the decomposition of $\dfrac{x + 4}{x^2(x + 2)}$, using constants $A_1$, $A_2$, $B$, and find them.</li>
+<li>Integrate $\dfrac{x + 4}{x^2(x + 2)}$.</li>
 </ol></div>
 </div>
 <div class="section"><h3>7.5 Strategy for Integration</h3>
@@ -172,12 +172,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How does the method change when the integrand changes only a little?</b> We ask the same question about five integrals built from $x^2 \pm 4$.</p>
 <ol>
-<li>Evaluate $\displaystyle\int\frac{x}{x^2 + 4}\,dx$. <details><summary>Answer</summary><div>The numerator is half the derivative of the denominator. With $u = x^2 + 4$ we get $\tfrac12\ln(x^2 + 4) + C$.</div></details></li>
-<li>Evaluate $\displaystyle\int\frac{dx}{x^2 + 4}$. <details><summary>Answer</summary><div>There is no $x$ in the numerator, so no substitution of that kind works. It is $\tfrac12\tan^{-1}\tfrac x2 + C$.</div></details></li>
-<li>Evaluate $\displaystyle\int\frac{dx}{x^2 - 4}$. <details><summary>Answer</summary><div>Now the denominator factors as $(x - 2)(x + 2)$. Partial fractions give $\tfrac14\Bigl(\dfrac{1}{x - 2} - \dfrac{1}{x + 2}\Bigr)$, so the integral is $\tfrac14\ln\Bigl|\dfrac{x - 2}{x + 2}\Bigr| + C$.</div></details></li>
-<li>Evaluate $\displaystyle\int\frac{dx}{\sqrt{x^2 + 4}}$. <details><summary>Answer</summary><div>A root of $x^2 + a^2$ calls for $x = 2\tan\theta$. The integral becomes $\int\sec\theta\,d\theta = \ln|\sec\theta + \tan\theta| + C$, which is $\ln\bigl(x + \sqrt{x^2 + 4}\bigr) + C$ after absorbing $-\ln 2$ into the constant.</div></details></li>
-<li>Evaluate $\displaystyle\int\frac{x}{\sqrt{x^2 + 4}}\,dx$. <details><summary>Answer</summary><div>The numerator is again half the derivative of $x^2 + 4$. With $u = x^2 + 4$ we get $\sqrt{x^2 + 4} + C$.</div></details></li>
-<li>Which features of the integrand decided the method in the steps above? <details><summary>Answer</summary><div>Whether the numerator is a multiple of the derivative of the inside, whether the quadratic factors over the reals, and whether there is a root.</div></details></li>
+<li>Evaluate $\displaystyle\int\frac{x}{x^2 + 4}\,dx$.</li>
+<li>Evaluate $\displaystyle\int\frac{dx}{x^2 + 4}$.</li>
+<li>Evaluate $\displaystyle\int\frac{dx}{x^2 - 4}$.</li>
+<li>Evaluate $\displaystyle\int\frac{dx}{\sqrt{x^2 + 4}}$.</li>
+<li>Evaluate $\displaystyle\int\frac{x}{\sqrt{x^2 + 4}}\,dx$.</li>
+<li>Which features of the integrand decided the method in the steps above?</li>
 </ol></div>
 </div>
 <div class="section"><h3>7.7 Approximate Integration</h3>
@@ -211,12 +211,12 @@ S_n &amp;= \tfrac{\Delta x}{3}\,[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \cdots +
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we tell whether $T_n$ or $M_n$ overestimates, and how do we choose $n$ for a given accuracy?</b></p>
 <ol>
-<li>Let $f(x) = x^2$ on $[0, 2]$ with $n = 2$. Compute $T_2$ and $M_2$, and compare with the exact value $\int_0^2x^2\,dx = \tfrac83$. <details><summary>Answer</summary><div>$\Delta x = 1$. $T_2 = \tfrac12[0 + 2(1) + 4] = 3$ and $M_2 = f(0.5) + f(1.5) = 2.5$. So $T_2$ is too big and $M_2$ too small.</div></details></li>
-<li>Explain the result of the first step with concavity. <details><summary>Answer</summary><div>$f'' = 2 &gt; 0$, so $f$ is concave up. The chords lie above the graph and the midpoint tangent lines lie below it.</div></details></li>
-<li>Compute the errors $E_T$ and $E_M$ from the first step and compare them with the error bounds, using $K = 2$. <details><summary>Answer</summary><div>$E_T = \tfrac83 - 3 = -\tfrac13$ and $E_M = \tfrac83 - 2.5 = \tfrac16$. The bounds are $\dfrac{2\cdot 2^3}{12\cdot 2^2} = \tfrac13$ and $\dfrac{2\cdot 2^3}{24\cdot 2^2} = \tfrac16$. Here they are equalities, because $f''$ is constant.</div></details></li>
-<li>Predict $E_T$ for $n = 4$ without computing $T_4$, then check. <details><summary>Answer</summary><div>Doubling $n$ divides the error by $4$, so $E_T = -\tfrac1{12}$. Indeed $T_4 = \tfrac14[0 + 2(0.25 + 1 + 2.25) + 4] = 2.75$ and $\tfrac83 - 2.75 = -\tfrac1{12}$.</div></details></li>
-<li>Now let $f(x) = e^{-x^2}$ on $[0, 1]$. Then $f''(x) = (4x^2 - 2)e^{-x^2}$, which increases on $[0, 1]$ from $-2$ to $2/e$. Find a number $K$ with $|f''(x)| \le K$ on $[0, 1]$. <details><summary>Answer</summary><div>$K = 2$, the value of $|f''|$ at $x = 0$.</div></details></li>
-<li>How large must $n$ be for $|E_M| \le 0.0001$? <details><summary>Answer</summary><div>We need $\dfrac{2\cdot 1^3}{24n^2} \le 0.0001$, that is $n^2 \ge 833.\overline3$. Since $28^2 = 784$ and $29^2 = 841$, $n = 29$ is enough.</div></details></li>
+<li>Let $f(x) = x^2$ on $[0, 2]$ with $n = 2$. Compute $T_2$ and $M_2$, and compare with the exact value $\int_0^2x^2\,dx = \tfrac83$.</li>
+<li>Explain the result of the first step with concavity.</li>
+<li>Compute the errors $E_T$ and $E_M$ from the first step and compare them with the error bounds, using $K = 2$.</li>
+<li>Predict $E_T$ for $n = 4$ without computing $T_4$, then check.</li>
+<li>Now let $f(x) = e^{-x^2}$ on $[0, 1]$. Then $f''(x) = (4x^2 - 2)e^{-x^2}$, which increases on $[0, 1]$ from $-2$ to $2/e$. Find a number $K$ with $|f''(x)| \le K$ on $[0, 1]$.</li>
+<li>How large must $n$ be for the error bound for $M_n$ to guarantee $|E_M| \le 0.0001$?</li>
 </ol></div>
 </div>
 <div class="section"><h3>7.8 Improper Integrals</h3>
@@ -253,12 +253,12 @@ S_n &amp;= \tfrac{\Delta x}{3}\,[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \cdots +
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we decide whether $\displaystyle\int_1^\infty\frac{x}{x^3 + 1}\,dx$ converges, and in which direction should a comparison go?</b></p>
 <ol>
-<li>Which of $\int_1^\infty x^{-1/2}\,dx$, $\int_1^\infty x^{-1}\,dx$, $\int_1^\infty x^{-2}\,dx$ converge? <details><summary>Answer</summary><div>Only $\int_1^\infty x^{-2}\,dx$, which equals $1$. The $p$-integral converges exactly when $p &gt; 1$.</div></details></li>
-<li>For large $x$, $\dfrac{x}{x^3 + 1}$ behaves like which power of $x$? Do we expect convergence? <details><summary>Answer</summary><div>Like $\dfrac{x}{x^3} = \dfrac{1}{x^2}$. We expect convergence.</div></details></li>
-<li>Show that $\dfrac{x}{x^3 + 1} \le \dfrac{1}{x^2}$ for $x \ge 1$, and conclude. <details><summary>Answer</summary><div>Cross-multiplying, this says $x^3 \le x^3 + 1$, which is true. By comparison the integral converges, and its value is at most $1$.</div></details></li>
-<li>Ask the same question about $\displaystyle\int_1^\infty\frac{x^2}{x^3 + 1}\,dx$. Which power does the integrand behave like, and which direction of inequality do we need? <details><summary>Answer</summary><div>Like $\dfrac1x$, so we expect divergence and need a lower bound by a divergent integral.</div></details></li>
-<li>Find such a lower bound for $x \ge 1$ and conclude. <details><summary>Answer</summary><div>For $x \ge 1$, $x^3 + 1 \le 2x^3$, so $\dfrac{x^2}{x^3 + 1} \ge \dfrac{1}{2x}$. Since $\int_1^\infty\frac{dx}{2x}$ diverges, so does the integral.</div></details></li>
-<li>The inequality $\dfrac{x^2}{x^3 + 1} \le \dfrac1x$ is also true. Why does it not help? <details><summary>Answer</summary><div>Being smaller than a divergent integral gives no information.</div></details></li>
+<li>Which of $\int_1^\infty x^{-1/2}\,dx$, $\int_1^\infty x^{-1}\,dx$, $\int_1^\infty x^{-2}\,dx$ converge?</li>
+<li>For large $x$, $\dfrac{x}{x^3 + 1}$ behaves like which power of $x$? Do we expect convergence?</li>
+<li>Show that $\dfrac{x}{x^3 + 1} \le \dfrac{1}{x^2}$ for $x \ge 1$, and conclude.</li>
+<li>Ask the same question about $\displaystyle\int_1^\infty\frac{x^2}{x^3 + 1}\,dx$. Which power does the integrand behave like, and which direction of inequality do we need?</li>
+<li>Find such a lower bound for $x \ge 1$ and conclude.</li>
+<li>The inequality $\dfrac{x^2}{x^3 + 1} \le \dfrac1x$ is also true. Why does it not help?</li>
 </ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>

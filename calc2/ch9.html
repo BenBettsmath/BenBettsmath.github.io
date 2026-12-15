@@ -49,11 +49,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we turn a sentence about rates into a differential equation, and read its behavior without solving it?</b></p>
 <ol>
-<li>The amount $y(t)$ of a drug in the bloodstream (in mg, with $t$ in hours) decreases at a rate proportional to $y$. Write the equation with a constant $k &gt; 0$. <details><summary>Answer</summary><div>$\dfrac{dy}{dt} = -ky$. The minus sign makes the rate negative when $y &gt; 0$.</div></details></li>
-<li>The drug is also infused at a constant rate of $5$ mg/h. How does the equation change? <details><summary>Answer</summary><div>$\dfrac{dy}{dt} = 5 - ky$.</div></details></li>
-<li>Take $k = 0.5$. Find the equilibrium solution. <details><summary>Answer</summary><div>$5 - 0.5y = 0$ gives $y = 10$.</div></details></li>
-<li>If $y(0) = 4$, is $y$ increasing or decreasing at $t = 0$? What if $y(0) = 12$? <details><summary>Answer</summary><div>At $y = 4$ the rate is $5 - 2 = 3 &gt; 0$, so $y$ increases. At $y = 12$ it is $5 - 6 = -1 &lt; 0$, so $y$ decreases.</div></details></li>
-<li>What do you expect $y(t)$ to do as $t \to \infty$, from either starting value? <details><summary>Answer</summary><div>Below $10$ the rate is positive and above $10$ it is negative, so in both cases $y$ moves toward $10$ and approaches it.</div></details></li>
+<li>The amount $y(t)$ of a drug in the bloodstream (in mg, with $t$ in hours) decreases at a rate proportional to $y$. Write the equation with a constant $k &gt; 0$.</li>
+<li>The drug is also infused at a constant rate of $5$ mg/h. How does the equation change?</li>
+<li>Take $k = 0.5$. Find the equilibrium solution.</li>
+<li>If $y(0) = 4$, is $y$ increasing or decreasing at $t = 0$? What if $y(0) = 12$?</li>
+<li>What do you expect $y(t)$ to do as $t \to \infty$, from either starting value?</li>
 </ol></div>
 </div>
 <div class="section"><h3>9.2 Direction Fields and Euler's Method</h3>
@@ -64,11 +64,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we sketch the solutions of $y' = y^2 - 1$ from its direction field?</b></p>
 <ol>
-<li>Compute the slope $y'$ at the points $(0, 0)$, $(0, 2)$, $(0, -2)$, and $(3, 2)$. <details><summary>Answer</summary><div>$-1$, $3$, $3$, and $3$. The slope does not depend on $x$.</div></details></li>
-<li>Why is the field the same along every horizontal line? <details><summary>Answer</summary><div>The equation is autonomous: the right side depends only on $y$.</div></details></li>
-<li>Find the equilibrium solutions. <details><summary>Answer</summary><div>$y^2 - 1 = 0$ gives $y = 1$ and $y = -1$.</div></details></li>
-<li>On which intervals of $y$ do solutions increase, and on which do they decrease? <details><summary>Answer</summary><div>$y^2 - 1 &gt; 0$ for $y &gt; 1$ and for $y &lt; -1$, so solutions increase there. For $-1 &lt; y &lt; 1$ they decrease.</div></details></li>
-<li>Describe the solution with $y(0) = 0$ and the solution with $y(0) = 2$ as $x$ increases. <details><summary>Answer</summary><div>From $y(0) = 0$ the solution decreases toward $y = -1$. From $y(0) = 2$ it increases, moving away from $y = 1$. Nearby solutions approach $y = -1$ and move away from $y = 1$.</div></details></li>
+<li>Compute the slope $y'$ at the points $(0, 0)$, $(0, 2)$, $(0, -2)$, and $(3, 2)$.</li>
+<li>Why is the field the same along every horizontal line?</li>
+<li>Find the equilibrium solutions.</li>
+<li>On which intervals of $y$ do solutions increase, and on which do they decrease?</li>
+<li>Describe the solution with $y(0) = 0$ and the solution with $y(0) = 2$ as $x$ increases. Which equilibrium do nearby solutions approach, and which do they move away from?</li>
 </ol></div>
 
 <p><b>Euler's method.</b> Start at $(x_0, y_0)$ and choose a <b>step size</b> $h$. Follow the tangent line for one step, then recompute the slope and repeat.</p>
@@ -85,12 +85,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How large is the error in Euler's method, and what does halving $h$ do?</b> We test the method on an equation whose solution we know, $y' = y$ with $y(0) = 1$, whose solution is $y = e^x$.</p>
 <ol>
-<li>Estimate $y(1)$ with one step of size $h = 1$. <details><summary>Answer</summary><div>$y_1 = 1 + 1\cdot 1 = 2$.</div></details></li>
-<li>Estimate $y(1)$ with two steps of size $h = 0.5$. <details><summary>Answer</summary><div>$y_1 = 1 + 0.5(1) = 1.5$ and $y_2 = 1.5 + 0.5(1.5) = 2.25$.</div></details></li>
-<li>Estimate $y(1)$ with four steps of size $h = 0.25$. <details><summary>Answer</summary><div>Each step multiplies by $1.25$, so $y_4 = 1.25^4 \approx 2.441$.</div></details></li>
-<li>With $n$ steps of size $h = 1/n$, what is the estimate of $y(1)$? What is its limit as $n \to \infty$? <details><summary>Answer</summary><div>Each step multiplies by $1 + \tfrac1n$, so the estimate is $\bigl(1 + \tfrac1n\bigr)^n$, which tends to $e$ (6.4).</div></details></li>
-<li>Compute the errors for $h = 1$, $0.5$, $0.25$. What happens to the error each time $h$ is halved? <details><summary>Answer</summary><div>The errors are about $0.718$, $0.468$, and $0.277$. Each halving of $h$ cuts the error roughly in half.</div></details></li>
-<li>Why are all the estimates too small? <details><summary>Answer</summary><div>The solution $e^x$ is concave up, so each tangent line step lands below the curve.</div></details></li>
+<li>Estimate $y(1)$ with one step of size $h = 1$.</li>
+<li>Estimate $y(1)$ with two steps of size $h = 0.5$.</li>
+<li>Estimate $y(1)$ with four steps of size $h = 0.25$.</li>
+<li>With $n$ steps of size $h = 1/n$, what is the estimate of $y(1)$? What is its limit as $n \to \infty$?</li>
+<li>The error is $e - y_n$, the exact value minus the estimate. Compute the errors for $h = 1$, $0.5$, $0.25$. What happens to the error each time $h$ is halved?</li>
+<li>Why are all the estimates too small?</li>
 </ol></div>
 </div>
 <div class="section"><h3>9.3 Separable Equations</h3>
@@ -117,12 +117,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we solve the initial value problem $\dfrac{dy}{dx} = e^{x - y}$, $y(0) = 1$?</b> We start from two separable equations we can already solve.</p>
 <ol>
-<li>Solve $\dfrac{dy}{dx} = 3x^2$ with $y(0) = 1$. This is separable with $f(y) = 1$. <details><summary>Answer</summary><div>$y = x^3 + 1$.</div></details></li>
-<li>Solve $\dfrac{dy}{dx} = y$ with $y(0) = 2$ by separating. <details><summary>Answer</summary><div>$\int\frac{dy}{y} = \int dx$ gives $\ln|y| = x + C$, so $y = Ae^x$, and $y(0) = 2$ gives $y = 2e^x$.</div></details></li>
-<li>Is $\dfrac{dy}{dx} = e^{x - y}$ separable? Write the right side as $g(x)f(y)$. <details><summary>Answer</summary><div>Yes, $e^{x - y} = e^x\cdot e^{-y}$.</div></details></li>
-<li>Separate and integrate. <details><summary>Answer</summary><div>$e^y\,dy = e^x\,dx$, so $e^y = e^x + C$.</div></details></li>
-<li>Use $y(0) = 1$ to find $C$, then solve for $y$. <details><summary>Answer</summary><div>$e = 1 + C$, so $C = e - 1$ and $y = \ln\bigl(e^x + e - 1\bigr)$.</div></details></li>
-<li>Check the answer by substituting it into both sides of the equation. <details><summary>Answer</summary><div>$y' = \dfrac{e^x}{e^x + e - 1}$, and $e^{x - y} = \dfrac{e^x}{e^y} = \dfrac{e^x}{e^x + e - 1}$. They agree, and $y(0) = \ln e = 1$.</div></details></li>
+<li>Solve $\dfrac{dy}{dx} = 3x^2$ with $y(0) = 1$. This is separable with $f(y) = 1$.</li>
+<li>Solve $\dfrac{dy}{dx} = y$ with $y(0) = 2$ by separating.</li>
+<li>Is $\dfrac{dy}{dx} = e^{x - y}$ separable? Write the right side as $g(x)f(y)$.</li>
+<li>Separate and integrate.</li>
+<li>Use $y(0) = 1$ to find $C$, then solve for $y$.</li>
+<li>Check your solution by substituting it into both sides of the equation.</li>
 </ol></div>
 </div>
 <div class="section"><h3>9.4 Models for Population Growth</h3>
@@ -147,11 +147,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Why is the logistic solution concave up below $M/2$ and concave down above it?</b> Here $P(t)$ solves $\dfrac{dP}{dt} = kP\bigl(1 - \frac PM\bigr)$ with $k, M &gt; 0$.</p>
 <ol>
-<li>Let $F(P) = kP\bigl(1 - \frac PM\bigr)$. For which $P$ is $F$ largest, and what is its largest value? <details><summary>Answer</summary><div>At the vertex of the parabola, $P = M/2$, where $F = kM/4$.</div></details></li>
-<li>Differentiate $\dfrac{dP}{dt} = F(P)$ with respect to $t$ to find $\dfrac{d^2P}{dt^2}$. <details><summary>Answer</summary><div>By the chain rule, $\dfrac{d^2P}{dt^2} = F'(P)\dfrac{dP}{dt} = k\Bigl(1 - \dfrac{2P}{M}\Bigr)\cdot kP\Bigl(1 - \dfrac PM\Bigr)$.</div></details></li>
-<li>For $0 &lt; P &lt; M$, which factor decides the sign of $\dfrac{d^2P}{dt^2}$? <details><summary>Answer</summary><div>The factor $1 - \dfrac{2P}{M}$. It is positive for $P &lt; M/2$ (concave up) and negative for $M/2 &lt; P &lt; M$ (concave down).</div></details></li>
-<li>What is the concavity of a solution with $P &gt; M$? <details><summary>Answer</summary><div>Both $1 - \frac{2P}{M}$ and $1 - \frac PM$ are negative, so $\frac{d^2P}{dt^2} &gt; 0$. The solution is concave up as it decreases to $M$.</div></details></li>
-<li>In the example above ($M = 1000$, $k = 0.4$), how fast is the population growing when it reaches $500$? <details><summary>Answer</summary><div>$kM/4 = 100$ individuals per unit of time, the fastest rate along the solution.</div></details></li>
+<li>Let $F(P) = kP\bigl(1 - \frac PM\bigr)$. For which $P$ is $F$ largest, and what is its largest value?</li>
+<li>Differentiate $\dfrac{dP}{dt} = F(P)$ with respect to $t$ to find $\dfrac{d^2P}{dt^2}$.</li>
+<li>For $0 &lt; P &lt; M$, which factor decides the sign of $\dfrac{d^2P}{dt^2}$?</li>
+<li>What is the concavity of a solution with $P &gt; M$?</li>
+<li>In the example above ($M = 1000$, $k = 0.4$), how fast is the population growing when it reaches $500$?</li>
 </ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>

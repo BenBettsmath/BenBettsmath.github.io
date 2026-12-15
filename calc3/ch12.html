@@ -51,11 +51,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What surface is $x^2 + y^2 + z^2 - 4x + 6y + 2z + 5 = 0$, and where does it meet the $xy$-plane?</b></p>
 <ol>
-<li>What does the equation $x = 2$ describe on a number line, in the plane, and in space? <details><summary>Answer</summary><div>A point, a vertical line, and a plane parallel to the $yz$-plane.</div></details></li>
-<li>What does $x^2 + y^2 = 9$ describe in the plane, and in space? <details><summary>Answer</summary><div>In the plane it is the circle of radius $3$ centered at the origin. In space $z$ is free, so it is the circular cylinder of radius $3$ around the $z$-axis.</div></details></li>
-<li>Complete the square in $x^2 - 4x$, in $y^2 + 6y$, and in $z^2 + 2z$. <details><summary>Answer</summary><div>$(x - 2)^2 - 4$, $(y + 3)^2 - 9$, and $(z + 1)^2 - 1$.</div></details></li>
-<li>Rewrite the equation and identify the surface. <details><summary>Answer</summary><div>$(x - 2)^2 + (y + 3)^2 + (z + 1)^2 = 9$, the sphere with center $(2, -3, -1)$ and radius $3$.</div></details></li>
-<li>Where does the sphere meet the $xy$-plane? <details><summary>Answer</summary><div>Setting $z = 0$ gives $(x - 2)^2 + (y + 3)^2 = 8$, the circle of radius $2\sqrt2$ centered at $(2, -3, 0)$ in the plane $z = 0$. The center of the sphere is at distance $1$ from that plane, and $1^2 + (2\sqrt2)^2 = 3^2$.</div></details></li>
+<li>What does the equation $x = 2$ describe on a number line, in the plane, and in space?</li>
+<li>What does $x^2 + y^2 = 9$ describe in the plane, and in space?</li>
+<li>Complete the square in $x^2 - 4x$, in $y^2 + 6y$, and in $z^2 + 2z$.</li>
+<li>Rewrite the equation and identify the surface.</li>
+<li>Where does the sphere meet the $xy$-plane?</li>
 </ol></div>
 
 </div>
@@ -73,11 +73,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is the vector of length $6$ pointing from $P = (1, 2, 0)$ toward $Q = (3, 1, 2)$?</b></p>
 <ol>
-<li>On a number line, what is the displacement from $2$ to $7$, and from $7$ to $2$? <details><summary>Answer</summary><div>$7 - 2 = 5$ and $2 - 7 = -5$. A displacement is the end minus the start.</div></details></li>
-<li>Find $\overrightarrow{PQ}$. <details><summary>Answer</summary><div>$\langle 3 - 1,\ 1 - 2,\ 2 - 0\rangle = \langle 2, -1, 2\rangle$.</div></details></li>
-<li>Find $|\overrightarrow{PQ}|$ and the unit vector in the direction of $\overrightarrow{PQ}$. <details><summary>Answer</summary><div>$|\overrightarrow{PQ}| = \sqrt{4 + 1 + 4} = 3$, and the unit vector is $\langle \frac23, -\frac13, \frac23\rangle$.</div></details></li>
-<li>Stretch the unit vector to length $6$. <details><summary>Answer</summary><div>$6\langle \frac23, -\frac13, \frac23\rangle = \langle 4, -2, 4\rangle$, and $\sqrt{16 + 4 + 16} = 6$.</div></details></li>
-<li>Which point is two thirds of the way from $P$ to $Q$? <details><summary>Answer</summary><div>Its position vector is $\langle 1, 2, 0\rangle + \frac23\langle 2, -1, 2\rangle = \langle \frac73, \frac43, \frac43\rangle$, so the point is $(\frac73, \frac43, \frac43)$.</div></details></li>
+<li>On a number line, what is the displacement from $2$ to $7$, and from $7$ to $2$?</li>
+<li>Find $\overrightarrow{PQ}$.</li>
+<li>Find $|\overrightarrow{PQ}|$ and the unit vector in the direction of $\overrightarrow{PQ}$.</li>
+<li>Stretch the unit vector to length $6$.</li>
+<li>Which point is two thirds of the way from $P$ to $Q$?</li>
 </ol></div>
 
 </div>
@@ -99,11 +99,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How much of $\vec b = \langle 3, 1, 2\rangle$ points along $\vec a = \langle 1, 2, 2\rangle$, and what is left over?</b></p>
 <ol>
-<li>In the plane, take $\vec a = \langle 1, 0\rangle$ and $\vec b = \langle 3, 4\rangle$. Split $\vec b$ into a part along $\vec a$ and a part perpendicular to $\vec a$. <details><summary>Answer</summary><div>$\vec b = \langle 3, 0\rangle + \langle 0, 4\rangle$. The shadow of $\vec b$ on $\vec a$ has length $3$.</div></details></li>
-<li>Replace $\vec a$ by $\langle 2, 0\rangle$, keeping $\vec b = \langle 3, 4\rangle$. Compute $\vec a\cdot\vec b$ and $\dfrac{\vec a\cdot\vec b}{|\vec a|}$. Why do we divide by $|\vec a|$? <details><summary>Answer</summary><div>$\vec a\cdot\vec b = 6$ and $\dfrac{6}{2} = 3$. Stretching $\vec a$ does not change the shadow of $\vec b$, so we divide out the length of $\vec a$.</div></details></li>
-<li>Back in space, with $\vec a = \langle 1, 2, 2\rangle$ and $\vec b = \langle 3, 1, 2\rangle$, find $\mathrm{comp}_{\vec a}\vec b$. <details><summary>Answer</summary><div>$\vec a\cdot\vec b = 3 + 2 + 4 = 9$ and $|\vec a| = 3$, so $\mathrm{comp}_{\vec a}\vec b = 3$.</div></details></li>
-<li>Find $\mathrm{proj}_{\vec a}\vec b$ and $\mathrm{orth}_{\vec a}\vec b$, and check that the second is perpendicular to $\vec a$. <details><summary>Answer</summary><div>$\mathrm{proj}_{\vec a}\vec b = \frac99\langle 1, 2, 2\rangle = \langle 1, 2, 2\rangle$ and $\mathrm{orth}_{\vec a}\vec b = \langle 3, 1, 2\rangle - \langle 1, 2, 2\rangle = \langle 2, -1, 0\rangle$. Then $\langle 2, -1, 0\rangle\cdot\langle 1, 2, 2\rangle = 0$.</div></details></li>
-<li>Check that $|\mathrm{proj}_{\vec a}\vec b|^2 + |\mathrm{orth}_{\vec a}\vec b|^2 = |\vec b|^2$, and find the angle $\theta$ between $\vec a$ and $\vec b$. <details><summary>Answer</summary><div>$9 + 5 = 14 = |\vec b|^2$, which is Pythagoras. Also $\cos\theta = \dfrac{9}{3\sqrt{14}} = \dfrac{3}{\sqrt{14}}$, so $\theta \approx 36.7^\circ$.</div></details></li>
+<li>In the plane, take $\vec a = \langle 1, 0\rangle$ and $\vec b = \langle 3, 4\rangle$. Split $\vec b$ into a part along $\vec a$ and a part perpendicular to $\vec a$.</li>
+<li>Replace $\vec a$ by $\langle 2, 0\rangle$, keeping $\vec b = \langle 3, 4\rangle$. Compute $\vec a\cdot\vec b$ and $\dfrac{\vec a\cdot\vec b}{|\vec a|}$. Why do we divide by $|\vec a|$?</li>
+<li>Back in space, with $\vec a = \langle 1, 2, 2\rangle$ and $\vec b = \langle 3, 1, 2\rangle$, find $\mathrm{comp}_{\vec a}\vec b$.</li>
+<li>Find $\mathrm{proj}_{\vec a}\vec b$ and $\mathrm{orth}_{\vec a}\vec b$, and check that the second is perpendicular to $\vec a$.</li>
+<li>Check that $|\mathrm{proj}_{\vec a}\vec b|^2 + |\mathrm{orth}_{\vec a}\vec b|^2 = |\vec b|^2$, and find the angle $\theta$ between $\vec a$ and $\vec b$.</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="dotProjection"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="projShadow"></canvas></div>
@@ -132,12 +132,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is the area of the triangle with vertices $P = (1, 0, 0)$, $Q = (0, 2, 0)$, $R = (0, 0, 3)$, and which direction is perpendicular to it?</b></p>
 <ol>
-<li>In the $xy$-plane, take $\vec a = \langle 3, 0, 0\rangle$ and $\vec b = \langle 1, 2, 0\rangle$. Find the area of the parallelogram they span from its base and height, and compute $\vec a\times\vec b$. <details><summary>Answer</summary><div>The base is $3$ and the height is $2$, so the area is $6$. Also $\vec a\times\vec b = \langle 0, 0, 6\rangle$, which is perpendicular to the plane and has length $6$.</div></details></li>
-<li>Compute $\vec b\times\vec a$. <details><summary>Answer</summary><div>$\langle 0, 0, -6\rangle$. The order of the factors sets the direction, by the right-hand rule.</div></details></li>
-<li>Find $\overrightarrow{PQ}$, $\overrightarrow{PR}$, and $\overrightarrow{PQ}\times\overrightarrow{PR}$. <details><summary>Answer</summary><div>$\overrightarrow{PQ} = \langle -1, 2, 0\rangle$, $\overrightarrow{PR} = \langle -1, 0, 3\rangle$, and $\overrightarrow{PQ}\times\overrightarrow{PR} = \langle 6, 3, 2\rangle$.</div></details></li>
-<li>Check that $\langle 6, 3, 2\rangle$ is perpendicular to both edges. <details><summary>Answer</summary><div>$\langle 6, 3, 2\rangle\cdot\langle -1, 2, 0\rangle = -6 + 6 = 0$ and $\langle 6, 3, 2\rangle\cdot\langle -1, 0, 3\rangle = -6 + 6 = 0$.</div></details></li>
-<li>Find the area of the triangle. <details><summary>Answer</summary><div>$|\langle 6, 3, 2\rangle| = \sqrt{49} = 7$ is the area of the parallelogram, so the triangle has area $\frac72$.</div></details></li>
-<li>The shadows of the triangle on the $yz$-, $xz$-, and $xy$-planes are right triangles. Find their areas and compare them with the components of $\langle 6, 3, 2\rangle$. <details><summary>Answer</summary><div>The shadows have areas $3$, $\frac32$, and $1$, which are half of $6$, $3$, and $2$. Also $3^2 + (\frac32)^2 + 1^2 = \frac{49}{4} = (\frac72)^2$.</div></details></li>
+<li>In the $xy$-plane, take $\vec a = \langle 3, 0, 0\rangle$ and $\vec b = \langle 1, 2, 0\rangle$. Find the area of the parallelogram they span from its base and height, and compute $\vec a\times\vec b$.</li>
+<li>Compute $\vec b\times\vec a$.</li>
+<li>Find $\overrightarrow{PQ}$, $\overrightarrow{PR}$, and $\overrightarrow{PQ}\times\overrightarrow{PR}$.</li>
+<li>Check that $\langle 6, 3, 2\rangle$ is perpendicular to both edges.</li>
+<li>Find the area of the triangle.</li>
+<li>The shadows of the triangle on the $yz$-, $xz$-, and $xy$-planes are right triangles. Find their areas and compare them with the components of $\langle 6, 3, 2\rangle$.</li>
 </ol></div>
 <p><b>Torque.</b> A force $\vec F$ applied at the tip of the position vector $\vec r$ (from the pivot) has torque $\vec\tau = \vec r \times \vec F$. Its magnitude is $|\vec r||\vec F|\sin\theta$, with $\theta$ the angle between $\vec r$ and $\vec F$, which is force times moment arm.</p>
 
@@ -162,11 +162,11 @@ Symmetric form. $\dfrac{x - x_0}{a} = \dfrac{y - y_0}{b} = \dfrac{z - z_0}{c}.$
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Are the lines $L_1\colon x = 1 + t,\ y = -2 + 3t,\ z = 4 - t$ and $L_2\colon x = 2s,\ y = 3 + s,\ z = -3 + 4s$ parallel, intersecting, or skew?</b></p>
 <ol>
-<li>In the plane, how do the lines $y = 2x + 1$ and $y = 2x + 3$ meet? And $y = 2x + 1$ and $y = -x + 4$? <details><summary>Answer</summary><div>The first two are parallel and never meet. The second two cross at $(1, 3)$. In the plane these are the only possibilities.</div></details></li>
-<li>Are $L_1$ and $L_2$ parallel? <details><summary>Answer</summary><div>Their direction vectors $\langle 1, 3, -1\rangle$ and $\langle 2, 1, 4\rangle$ are not scalar multiples of each other, so no.</div></details></li>
-<li>Set the coordinates equal. Why do we use two different parameters $t$ and $s$? <details><summary>Answer</summary><div>$1 + t = 2s$, $-2 + 3t = 3 + s$, $4 - t = -3 + 4s$. The lines may pass through a common point at different parameter values.</div></details></li>
-<li>Solve the first two equations and test the third. <details><summary>Answer</summary><div>The first gives $t = 2s - 1$. Substituting into the second gives $5s = 8$, so $s = \frac85$ and $t = \frac{11}{5}$. Then $4 - t = \frac95$ while $-3 + 4s = \frac{17}{5}$, so the third equation fails.</div></details></li>
-<li>What do we conclude? What would it have meant if the third equation held? <details><summary>Answer</summary><div>The lines are not parallel and do not meet, so they are skew. If the third equation held, putting $t = \frac{11}{5}$ into $L_1$ would give the point where they cross.</div></details></li>
+<li>In the plane, how do the lines $y = 2x + 1$ and $y = 2x + 3$ meet? And $y = 2x + 1$ and $y = -x + 4$?</li>
+<li>Are $L_1$ and $L_2$ parallel?</li>
+<li>Set the coordinates equal. Why do we use two different parameters $t$ and $s$?</li>
+<li>Solve the first two equations and test the third.</li>
+<li>What do we conclude? What would it have meant if the third equation held?</li>
 </ol></div>
 <p><span class="dimtag">2D in 3D</span><b>Plane</b> through $P_0$ with normal $\vec n = \langle a, b, c\rangle$.</p>
 <div class="formula">$\vec n \cdot (\vec r - \vec r_0) = 0,\qquad a(x - x_0) + b(y - y_0) + c(z - z_0) = 0.$</div>
@@ -181,22 +181,22 @@ Symmetric form. $\dfrac{x - x_0}{a} = \dfrac{y - y_0}{b} = \dfrac{z - z_0}{c}.$
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>For the plane $6x + 3y + 2z = 6$, what are a normal vector, the intercepts, the distance from the origin, and the angle with the $xy$-plane?</b></p>
 <ol>
-<li>Which points $(x, y, z)$ satisfy $\langle 0, 0, 1\rangle\cdot\langle x - 1, y - 2, z - 3\rangle = 0$? <details><summary>Answer</summary><div>Those with $z = 3$, the horizontal plane through $(1, 2, 3)$. A normal vector and one point determine a plane.</div></details></li>
-<li>Expand $\vec n\cdot(\vec r - \vec r_0) = 0$ with $\vec n = \langle a, b, c\rangle$. What does this say about the coefficients of $6x + 3y + 2z = 6$? <details><summary>Answer</summary><div>It becomes $ax + by + cz = d$ with $d = \vec n\cdot\vec r_0$ a number. So the coefficients of $x$, $y$, $z$ form a normal vector, here $\vec n = \langle 6, 3, 2\rangle$.</div></details></li>
-<li>Find where the plane crosses the three axes. <details><summary>Answer</summary><div>Dividing by $6$ gives $\frac x1 + \frac y2 + \frac z3 = 1$, so the intercepts are $(1, 0, 0)$, $(0, 2, 0)$, and $(0, 0, 3)$.</div></details></li>
-<li>Check $\vec n$ against two directions that lie in the plane. <details><summary>Answer</summary><div>From $(1, 0, 0)$ to the other intercepts the directions are $\langle -1, 2, 0\rangle$ and $\langle -1, 0, 3\rangle$, and both have dot product $0$ with $\langle 6, 3, 2\rangle$. Their cross product is $\langle 6, 3, 2\rangle$, as in 12.4.</div></details></li>
-<li>Find the distance from the origin to the plane. <details><summary>Answer</summary><div>$D = \dfrac{|6\cdot 0 + 3\cdot 0 + 2\cdot 0 - 6|}{\sqrt{36 + 9 + 4}} = \dfrac67$.</div></details></li>
-<li>Find the angle between the plane and the $xy$-plane. <details><summary>Answer</summary><div>The normals are $\langle 6, 3, 2\rangle$ and $\langle 0, 0, 1\rangle$, so $\cos\theta = \frac27$ and $\theta \approx 73.4^\circ$.</div></details></li>
+<li>Which points $(x, y, z)$ satisfy $\langle 0, 0, 1\rangle\cdot\langle x - 1, y - 2, z - 3\rangle = 0$?</li>
+<li>Expand $\vec n\cdot(\vec r - \vec r_0) = 0$ with $\vec n = \langle a, b, c\rangle$. What does this say about the coefficients of $6x + 3y + 2z = 6$?</li>
+<li>Find where the plane crosses the three axes.</li>
+<li>Use the intercepts to find two vectors that lie in the plane, and check that $\vec n$ is perpendicular to both.</li>
+<li>Find the distance from the origin to the plane.</li>
+<li>Find the angle between the plane and the $xy$-plane.</li>
 </ol></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Along which line do the planes $x + y + z = 1$ and $x - 2y + 3z = 1$ meet, and at what angle?</b></p>
 <ol>
-<li>In the plane, two lines that are not parallel meet in a point. In space, what do two planes that are not parallel meet in? <details><summary>Answer</summary><div>A line.</div></details></li>
-<li>Why is a direction vector of that line perpendicular to both normals $\vec n_1 = \langle 1, 1, 1\rangle$ and $\vec n_2 = \langle 1, -2, 3\rangle$? <details><summary>Answer</summary><div>The line lies in each plane, and every direction within a plane is perpendicular to that plane's normal.</div></details></li>
-<li>Find a direction vector of the line. <details><summary>Answer</summary><div>$\vec v = \vec n_1\times\vec n_2 = \langle 5, -2, -3\rangle$.</div></details></li>
-<li>Find one point on both planes by setting $z = 0$. <details><summary>Answer</summary><div>$x + y = 1$ and $x - 2y = 1$ give $y = 0$ and $x = 1$, so $(1, 0, 0)$.</div></details></li>
-<li>Write the line and check that it lies in both planes. <details><summary>Answer</summary><div>$x = 1 + 5t$, $y = -2t$, $z = -3t$. Then $x + y + z = 1$ and $x - 2y + 3z = 1 + 5t + 4t - 9t = 1$ for every $t$.</div></details></li>
-<li>Find the angle between the planes. <details><summary>Answer</summary><div>$\cos\theta = \dfrac{\vec n_1\cdot\vec n_2}{|\vec n_1||\vec n_2|} = \dfrac{2}{\sqrt3\,\sqrt{14}} = \dfrac{2}{\sqrt{42}}$, so $\theta \approx 72^\circ$.</div></details></li>
+<li>In the plane, two lines that are not parallel meet in a point. In space, what do two planes that are not parallel meet in?</li>
+<li>Why is a direction vector of that line perpendicular to both normals $\vec n_1 = \langle 1, 1, 1\rangle$ and $\vec n_2 = \langle 1, -2, 3\rangle$?</li>
+<li>Find a direction vector of the line.</li>
+<li>Find one point on both planes by setting $z = 0$.</li>
+<li>Write the line and check that it lies in both planes.</li>
+<li>Find the angle between the planes.</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="planeIntersect"></canvas></div>
@@ -237,11 +237,11 @@ The trace $z = k$ gives $\tfrac{x^2}{a^2} + \tfrac{y^2}{b^2} = \tfrac{k^2}{c^2} 
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Which quadric surface is $4x^2 - y^2 + 2z^2 + 4 = 0$?</b></p>
 <ol>
-<li>In the plane, compare $\frac{x^2}{4} - y^2 = 1$ with $\frac{x^2}{4} - y^2 = -1$. <details><summary>Answer</summary><div>Both are hyperbolas. The first crosses the $x$-axis at $x = \pm 2$ and never meets the $y$-axis. The second crosses the $y$-axis at $y = \pm 1$ and never meets the $x$-axis.</div></details></li>
-<li>Rewrite the equation with $-1$ on the right side. <details><summary>Answer</summary><div>Dividing by $4$ gives $x^2 - \frac{y^2}{4} + \frac{z^2}{2} = -1$.</div></details></li>
-<li>Find the traces $y = k$. <details><summary>Answer</summary><div>$4x^2 + 2z^2 = k^2 - 4$. This is empty for $|k| &lt; 2$, the single point $(0, k, 0)$ for $|k| = 2$, and an ellipse for $|k| &gt; 2$.</div></details></li>
-<li>Find the traces $x = k$ and $z = k$. <details><summary>Answer</summary><div>$x = k$ gives $\frac{y^2}{4} - \frac{z^2}{2} = 1 + k^2$ and $z = k$ gives $\frac{y^2}{4} - x^2 = 1 + \frac{k^2}{2}$. Both are hyperbolas.</div></details></li>
-<li>Name the surface and its axis. <details><summary>Answer</summary><div>A hyperboloid of two sheets. The traces $y = k$ are empty for small $|k|$, so its axis is the $y$-axis, and $y$ plays the role that $z$ plays in the standard form.</div></details></li>
+<li>In the plane, compare $\frac{x^2}{4} - y^2 = 1$ with $\frac{x^2}{4} - y^2 = -1$.</li>
+<li>Rewrite the equation with $-1$ on the right side.</li>
+<li>Find the traces $y = k$.</li>
+<li>Find the traces $x = k$ and $z = k$.</li>
+<li>Name the surface and its axis.</li>
 </ol></div>
 
 <p><b>Cylinders.</b> A cylinder is a surface made of all lines (called <em>rulings</em>) parallel to a given line and passing through a given plane curve.</p>

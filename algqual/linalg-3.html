@@ -39,18 +39,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Example.</span> The $n \times n$ matrix $N$ with $1$s on the superdiagonal and zeros elsewhere has $N^n = 0$ but $N^{n-1} \neq 0$, since each power pushes the $1$s one diagonal further up. Its index is $n$, the largest possible. It is a single $n \times n$ Jordan block.
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $A$ in $\nu(A)$?</span>
-  <ol>
-    <li>$A = 0$ with $n \geq 1$: $\nu(A) = 1$.</li>
-    <li>$2 \times 2$: every nonzero nilpotent $A$ has $\nu(A) = 2$. For $A = \begin{pmatrix} a & b \\ c & -a \end{pmatrix}$ we get $A^2 = (a^2 + bc)I$, so $A = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$ has index $2$.</li>
-    <li>Powers of the shift: $\nu(N^j) = \lceil n/j \rceil$, since $(N^j)^m = N^{jm}$ is $0$ iff $jm \geq n$.</li>
-    <li>Block sums: $\nu(A \oplus B) = \max(\nu(A), \nu(B))$.</li>
-    <li>The derivative $D$ on polynomials of degree less than $n$ over $k$: if $\mathrm{char}(k) = 0$ then $\nu(D) = n$, since $D^{n-1} x^{n-1} = (n-1)! \neq 0$. If $\mathrm{char}(k) = p$ then $\nu(D) = \min(n, p)$, since $D^p x^m = m(m-1) \cdots (m - p + 1) x^{m-p}$ is a product of $p$ consecutive integers times $x^{m-p}$, and so is $0$.</li>
-    <li>Multiplication by $x$ on $k[x]/(x^n)$: index $n$, the same as the shift. Multiplication by $x + y$ on $k[x, y]/(x^2, y^2)$, with basis $1, x, y, xy$: $(x + y)^2 = 2xy$ and $(x + y)^3 = 0$, so $\nu = 3$ if $\mathrm{char}(k) \neq 2$ and $\nu = 2$ if $\mathrm{char}(k) = 2$.</li>
-  </ol>
-</div>
-
 <div class="thm-block ex">
   <span class="thm-label">Non-example.</span> $\mathrm{diag}(1, 0)$ has eigenvalue $1$, so it is not nilpotent. The matrix $\mathrm{diag}(0, 0, N_2)$ with $N_2$ the $2 \times 2$ shift is nilpotent of index $2$, not $4$, because the largest Jordan block has size $2$.
 </div>

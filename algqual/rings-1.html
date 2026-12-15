@@ -34,20 +34,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Non-example.</span> In $\mathbb{Z}$, $(6)$ is neither prime nor maximal, since $2 \cdot 3 = 6 \in (6)$ but neither $2$ nor $3$ is in $(6)$. In $\mathbb{Q}[x, y]$ the ideal $(x^2, xy)$ is not prime, since $x \cdot y = xy \in (x^2, xy)$ but $x, y \notin (x^2, xy)$. (Also the quotient $\mathbb{Q}[x,y]/(x^2,xy)$ has the nonzero nilpotent $x$, which a domain can't have.)
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $I$ in $R/I$, and when is $I$ prime or maximal?</span>
-  <ol>
-    <li>$I = R$: $R/R = 0$ is the zero ring, which is not a domain. This matches the convention that $R$ itself is neither prime nor maximal.</li>
-    <li>$I = (0)$: $R/(0) = R$, so $(0)$ is prime iff $R$ is a domain, and maximal iff $R$ is a field.</li>
-    <li>$R = \mathbb{Z}$ and $I = (n)$ with $n \geq 2$: $\mathbb{Z}/n$ is a field when $n$ is prime and has zero divisors otherwise. With $n = 0$ we get $\mathbb{Z}$ back, so $(0)$ is prime but not maximal.</li>
-    <li>$R = k[x]$ for a field $k$, and $I = (f)$ with $f \neq 0$: $k[x]/(f)$ is a $k$-vector space with basis $1, x, \ldots, x^{\deg f - 1}$, and it is a field iff $f$ is irreducible. For example $k[x]/(x - a) \cong k$ by evaluating at $a$, $\mathbb{R}[x]/(x^2+1) \cong \mathbb{C}$, and $\mathbb{Q}[x]/(x^2)$ has the nonzero nilpotent $x$.</li>
-    <li>$R = \mathbb{Z}[x]$: $\mathbb{Z}[x]/(x) \cong \mathbb{Z}$ and $\mathbb{Z}[x]/(2) \cong \mathbb{F}_2[x]$, so $(x)$ and $(2)$ are prime but not maximal. $\mathbb{Z}[x]/(2, x) \cong \mathbb{F}_2$, so $(2, x)$ is maximal. And $\mathbb{Z}[x]/(x^2+1) \cong \mathbb{Z}[i]$.</li>
-    <li>$R = \mathbb{Z}[i]$: $\mathbb{Z}[i]/(1+i) \cong \mathbb{F}_2$, since $2 = (1+i)(1-i)$ and $i \equiv -1$ there. $\mathbb{Z}[i]/(3) \cong \mathbb{F}_3[x]/(x^2+1)$ is a field with $9$ elements, since $x^2 + 1$ has no root mod $3$. But $(5)$ is not prime, since $5 = (2+i)(2-i)$.</li>
-    <li>$R = k[x,y]$: $k[x,y]/(y - x^2) \cong k[x]$ by substituting $y = x^2$, so $(y - x^2)$ is prime but not maximal. $k[x,y]/(x - a, y - b) \cong k$, so $(x - a, y - b)$ is maximal. And $k[x,y]/(xy)$ is not a domain, since $x \cdot y = 0$ there.</li>
-    <li>A quotient of a quotient: for ideals $I \subseteq J$ we have $(R/I)/(J/I) \cong R/J$ (D&amp;F &sect;7.3), so $J/I$ is prime or maximal in $R/I$ iff $J$ is prime or maximal in $R$. For example $\mathbb{Z}[x]/(2, x)$ is $\mathbb{Z}[x]/(x) \cong \mathbb{Z}$ modulo $2$, which is $\mathbb{F}_2$.</li>
-  </ol>
-</div>
-
 <div class="thm-block thm">
   <span class="thm-label">Thm (CRT).</span> <span class="cite">(D&amp;F &sect;7.6, Thm. 17)</span>
   Let $I$ and $J$ be ideals of a commutative ring $R$ with $1$. If $I + J = R$ then the map $r \mapsto (r + I, r + J)$ induces $R/(IJ) = R/(I \cap J) \cong R/I \times R/J$. For $n = p_1^{a_1} \cdots p_k^{a_k}$ with distinct primes $p_i$, $\mathbb{Z}/n\mathbb{Z} \cong \prod_i \mathbb{Z}/p_i^{a_i}\mathbb{Z}$.
@@ -58,19 +44,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   In $\mathbb{Z}$ we have $(a) + (b) = (\gcd(a,b))$, so $I + J = R$ is the ring version of two numbers being coprime. Powers of different primes are coprime, so the CRT splits $\mathbb{Z}/n$ up according to the prime factorization of $n$. This is the same as saying that a system of congruences with coprime moduli has exactly one solution mod the product.
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $I$ and $J$ in $R/(I \cap J) \cong R/I \times R/J$?</span>
-  <ol>
-    <li>$J = R$: $R/R = 0$, and the statement is $R/I \cong R/I \times 0$.</li>
-    <li>$I + J \neq R$, to see that the hypothesis matters: $I = J = (2)$ in $\mathbb{Z}$ gives $\mathbb{Z}/2$ on the left and $\mathbb{Z}/2 \times \mathbb{Z}/2$ on the right. Similarly $\mathbb{Z}/4 \not\cong \mathbb{Z}/2 \times \mathbb{Z}/2$, since the right side has no element of additive order $4$.</li>
-    <li>$R = \mathbb{Z}$: $\mathbb{Z}/6 \cong \mathbb{Z}/2 \times \mathbb{Z}/3$ and $\mathbb{Z}/12 \cong \mathbb{Z}/4 \times \mathbb{Z}/3$. Taking units, $(\mathbb{Z}/12)^\times \cong (\mathbb{Z}/4)^\times \times (\mathbb{Z}/3)^\times \cong (\mathbb{Z}/2)^2$.</li>
-    <li>$R = k[x]$ with $a \neq b$ in $k$, $I = (x - a)$ and $J = (x - b)$: $I + J$ contains $(x - a) - (x - b) = b - a$, a unit, so $k[x]/((x-a)(x-b)) \cong k \times k$, by evaluating at $a$ and at $b$. If $\mathrm{char}\, k \neq 2$, this gives $k[x]/(x^2 - 1) \cong k \times k$.</li>
-    <li>$R = \mathbb{Q}[x]$: $x^4 - 1 = (x-1)(x+1)(x^2+1)$ with pairwise coprime factors, so applying the CRT twice, $\mathbb{Q}[x]/(x^4 - 1) \cong \mathbb{Q} \times \mathbb{Q} \times \mathbb{Q}(i)$.</li>
-    <li>$R = \mathbb{Z}[i]$: $5 = (2+i)(2-i)$, and $(2+i) + (2-i)$ contains $4$ and $5$, hence $1$. Each $\mathbb{Z}[i]/(2 \pm i)$ is $\mathbb{F}_5$ (set $i = \mp 2$), so $\mathbb{Z}[i]/(5) \cong \mathbb{F}_5 \times \mathbb{F}_5$.</li>
-    <li>$R = k[x,y]$: $(x) + (x - 1) = R$, so $k[x,y]/(x(x-1)) \cong k[y] \times k[y]$, one copy for each of the two parallel lines $x = 0$ and $x = 1$.</li>
-  </ol>
-</div>
-
 <div class="thm-block note">
   <span class="thm-label">Note.</span> <strong>Maximal ideals of $\mathbb{Z}/n\mathbb{Z}$.</strong>
   By the lattice isomorphism theorem, the ideals of $\mathbb{Z}/n\mathbb{Z}$ are the ideals of $\mathbb{Z}$ containing $(n)$, which are $(d)/(n)$ for divisors $d$ of $n$. So the maximal ones are $(p)/(n)$ for primes $p \mid n$. For $n = 100 = 2^2 \cdot 5^2$, the maximal ideals are $(2)$ and $(5)$.
@@ -79,21 +52,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 <div class="thm-block defn">
   <span class="thm-label">Def.</span> <strong>Radical of an ideal.</strong> <span class="cite">(D&amp;F &sect;7.4)</span>
   The <strong>radical</strong> of an ideal $I \leq R$ is $\sqrt{I} := \{r \in R : r^n \in I \text{ for some } n\}$, an ideal with $I \subseteq \sqrt{I} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$ (intersection of primes containing $I$). <em>The radical $\sqrt{I}$ consists of the elements that become nilpotent in $R/I$. Since a prime can't contain $r^n$ without containing $r$, every prime containing $I$ also contains $\sqrt{I}$.</em> $I$ is <strong>radical</strong> if $I = \sqrt I$. Primes are radical. The nilradical is $\mathrm{nil}(R) = \sqrt{(0)}$.
-</div>
-
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $I$ in $\sqrt{I}$?</span>
-  <ol>
-    <li>$I = R$: $\sqrt{R} = R$.</li>
-    <li>$I = \mathfrak{p}$ prime: $\sqrt{\mathfrak{p}} = \mathfrak{p}$.</li>
-    <li>$I = (0)$ in a domain: there are no nonzero nilpotents, so $\sqrt{(0)} = (0)$.</li>
-    <li>$R = \mathbb{Z}$ and $I = (n)$ with $n \geq 2$: $\sqrt{(n)} = (p_1 \cdots p_k)$, where $p_1, \ldots, p_k$ are the distinct primes dividing $n$. So $\sqrt{(12)} = (6)$, $\sqrt{(8)} = (2)$ and $\sqrt{(30)} = (30)$.</li>
-    <li>The nilradical of $\mathbb{Z}/n$: it is $\sqrt{(n)}/(n)$, so in $\mathbb{Z}/12$ it is $\{0, 6\}$, and $\mathbb{Z}/n$ is reduced iff $n$ is squarefree.</li>
-    <li>$R = k[x]$ for a field $k$: $\sqrt{(f)}$ is generated by the product of the distinct irreducible factors of $f$. For example $\sqrt{(x^2(x-1)^3)} = (x(x-1))$.</li>
-    <li>$R = k[x,y]$: $\sqrt{(x^2, y^3)} = (x, y)$, since $x, y \in \sqrt{I}$ and $(x,y)$ is a maximal ideal containing $I$. $\sqrt{(x^2, xy)} = (x)$, since $x \in \sqrt{I}$ and $(x)$ is a prime containing $I$. And $(xy) = (x) \cap (y)$ is already radical.</li>
-    <li>Quotients: $\mathrm{nil}(R/I) = \sqrt{I}/I$. For example $\mathrm{nil}(k[x,y]/(x^2, xy)) = (x)/(x^2, xy)$, which consists of the multiples $cx$ with $c \in k$.</li>
-    <li>Intersections and products: $\sqrt{I \cap J} = \sqrt{I} \cap \sqrt{J}$, and $\mathrm{nil}(R \times S) = \mathrm{nil}(R) \times \mathrm{nil}(S)$. For example $\mathrm{nil}(\mathbb{Z}/4 \times \mathbb{Q}[x]/(x^2)) = (2) \times (x)$.</li>
-  </ol>
 </div>
 
 <div class="thm-block thm">

@@ -66,12 +66,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is the volume of the solid under $z = 16 - x^2 - 2y^2$ and above the square $R = [0, 2]\times[0, 2]$?</b></p>
 <ol>
-<li>One variable first. Estimate $\int_0^2 (4 - x^2)\,dx$ with two midpoint strips, then compute it exactly. <details><summary>Answer</summary><div>The strips have width $1$ and heights $4 - \frac14 = 3.75$ and $4 - \frac94 = 1.75$, so the estimate is $5.5$. The exact value is $\frac{16}{3} \approx 5.33$.</div></details></li>
-<li>Split $R$ into four unit squares and estimate the volume using the upper right corner of each square as its sample point. <details><summary>Answer</summary><div>$f(1, 1) + f(1, 2) + f(2, 1) + f(2, 2) = 13 + 7 + 10 + 4 = 34$. Since $f$ decreases in both $x$ and $y$, this underestimates the volume.</div></details></li>
-<li>Estimate the volume with the Midpoint Rule on the same four squares. <details><summary>Answer</summary><div>$f(\frac12, \frac12) + f(\frac12, \frac32) + f(\frac32, \frac12) + f(\frac32, \frac32) = 15.25 + 11.25 + 13.25 + 9.25 = 49$.</div></details></li>
-<li>Compute the inner integral $\int_0^2 (16 - x^2 - 2y^2)\,dy$. What does it measure? <details><summary>Answer</summary><div>$\frac{80}{3} - 2x^2$. It is the area of the slice of the solid at a fixed $x$.</div></details></li>
-<li>Integrate the slice areas to get the volume, and check that the other order gives the same answer. <details><summary>Answer</summary><div>$\int_0^2 \left(\frac{80}{3} - 2x^2\right)dx = \frac{160}{3} - \frac{16}{3} = 48$. Integrating in $x$ first gives $\int_0^2 \left(\frac{88}{3} - 4y^2\right)dy = 48$ as well, as Fubini's Theorem says.</div></details></li>
-<li>What is the average height of the solid? <details><summary>Answer</summary><div>$\dfrac{48}{4} = 12$.</div></details></li>
+<li>One variable first. Estimate $\int_0^2 (4 - x^2)\,dx$ with two midpoint strips, then compute it exactly.</li>
+<li>Split $R$ into four unit squares and estimate the volume using the upper right corner of each square as its sample point.</li>
+<li>Estimate the volume with the Midpoint Rule on the same four squares.</li>
+<li>Compute the inner integral $\int_0^2 (16 - x^2 - 2y^2)\,dy$. What does it measure?</li>
+<li>Integrate the slice areas to get the volume, and check that the other order gives the same answer.</li>
+<li>What is the average height of the solid?</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="riemann"></canvas></div>
@@ -95,21 +95,21 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we compute $\displaystyle\int_0^1\!\int_{\sqrt x}^1 \sqrt{y^3 + 1}\,dy\,dx$?</b></p>
 <ol>
-<li>Why is the inner integral hard as written? <details><summary>Answer</summary><div>$\sqrt{y^3 + 1}$ has no elementary antiderivative.</div></details></li>
-<li>Sketch the region $D$ of integration. <details><summary>Answer</summary><div>$0 \le x \le 1$ and $\sqrt x \le y \le 1$. It is the region bounded by the curve $y = \sqrt x$, the line $y = 1$, and the $y$-axis, with corners $(0, 0)$, $(0, 1)$, $(1, 1)$.</div></details></li>
-<li>Describe $D$ with horizontal strips. For a fixed $y$, which $x$ lie in $D$? <details><summary>Answer</summary><div>$0 \le y \le 1$ and $0 \le x \le y^2$, since $y \ge \sqrt x$ means $x \le y^2$.</div></details></li>
-<li>As a check, compute the area of $D$ both ways. <details><summary>Answer</summary><div>$\int_0^1 (1 - \sqrt x)\,dx = \frac13$ and $\int_0^1 y^2\,dy = \frac13$.</div></details></li>
-<li>Rewrite the integral in the order $dx\,dy$ and evaluate it. <details><summary>Answer</summary><div>$\int_0^1\!\int_0^{y^2} \sqrt{y^3 + 1}\,dx\,dy = \int_0^1 y^2\sqrt{y^3 + 1}\,dy = \frac29\left(2\sqrt2 - 1\right)$, with the substitution $u = y^3 + 1$.</div></details></li>
+<li>Why is the inner integral hard as written?</li>
+<li>Sketch the region $D$ of integration.</li>
+<li>Describe $D$ with horizontal strips. For a fixed $y$, which $x$ lie in $D$?</li>
+<li>As a check, compute the area of $D$ both ways.</li>
+<li>Rewrite the integral in the order $dx\,dy$ and evaluate it.</li>
 </ol></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we integrate $f = x + 2y$ over the region $D$ between the parabolas $y = 2x^2$ and $y = 1 + x^2$?</b></p>
 <ol>
-<li>Where do the parabolas meet? <details><summary>Answer</summary><div>$2x^2 = 1 + x^2$ gives $x = \pm 1$, at the points $(\pm 1, 2)$.</div></details></li>
-<li>Which curve is on top between the crossings? <details><summary>Answer</summary><div>At $x = 0$, $1 + x^2 = 1 &gt; 0 = 2x^2$, so $y = 1 + x^2$ is on top.</div></details></li>
-<li>Set up the integral with $D$ as a type I region. <details><summary>Answer</summary><div>$\displaystyle\int_{-1}^{1}\!\int_{2x^2}^{1 + x^2} (x + 2y)\,dy\,dx$.</div></details></li>
-<li>Compute the inner integral. <details><summary>Answer</summary><div>$\bigl[xy + y^2\bigr]_{y = 2x^2}^{y = 1 + x^2} = -3x^4 - x^3 + 2x^2 + x + 1$.</div></details></li>
-<li>Compute the outer integral. <details><summary>Answer</summary><div>The odd powers integrate to $0$ over $[-1, 1]$, leaving $\int_{-1}^{1} (-3x^4 + 2x^2 + 1)\,dx = -\frac65 + \frac43 + 2 = \frac{32}{15}$.</div></details></li>
-<li>Why is a type II description worse here? <details><summary>Answer</summary><div>For $0 \le y \le 1$ a horizontal strip runs between the two halves of $y = 2x^2$. For $1 \le y \le 2$ it splits into two pieces, each bounded by both parabolas. So we would need several integrals.</div></details></li>
+<li>Where do the parabolas meet?</li>
+<li>Which curve is on top between the crossings?</li>
+<li>Set up the integral with $D$ as a type I region.</li>
+<li>Compute the inner integral.</li>
+<li>Compute the outer integral.</li>
+<li>Why is a type II description worse here?</li>
 </ol></div>
 </div>
 <div class="section"><h3>15.3 Double Integrals in Polar Coordinates</h3>
@@ -129,11 +129,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is the volume under $z = x^2 + y^2$ above the disk bounded by the circle $x^2 + y^2 = 2x$?</b></p>
 <ol>
-<li>Compute the area of the unit disk as $\int_0^{2\pi}\!\int_0^1 r\,dr\,d\theta$, and then without the factor $r$. <details><summary>Answer</summary><div>With $r$ we get $\pi$. Without it we get $2\pi$, the area of the rectangle $0 \le r \le 1$, $0 \le \theta \le 2\pi$ in the $(r, \theta)$-plane, not the area of the disk.</div></details></li>
-<li>Write the circle $x^2 + y^2 = 2x$ in polar coordinates. <details><summary>Answer</summary><div>$r^2 = 2r\cos\theta$, so $r = 2\cos\theta$. It is the circle of radius $1$ centered at $(1, 0)$.</div></details></li>
-<li>Which $\theta$ describe the disk, and for each such $\theta$, which $r$? <details><summary>Answer</summary><div>$-\frac\pi2 \le \theta \le \frac\pi2$, where $\cos\theta \ge 0$, and $0 \le r \le 2\cos\theta$.</div></details></li>
-<li>Check the description by computing the area of the disk. <details><summary>Answer</summary><div>$\int_{-\pi/2}^{\pi/2}\!\int_0^{2\cos\theta} r\,dr\,d\theta = \int_{-\pi/2}^{\pi/2} 2\cos^2\theta\,d\theta = \pi$, the area of a disk of radius $1$.</div></details></li>
-<li>Compute the volume. <details><summary>Answer</summary><div>$\int_{-\pi/2}^{\pi/2}\!\int_0^{2\cos\theta} r^2\cdot r\,dr\,d\theta = \int_{-\pi/2}^{\pi/2} 4\cos^4\theta\,d\theta = \frac{3\pi}{2}$.</div></details></li>
+<li>Compute the area of the unit disk as $\int_0^{2\pi}\!\int_0^1 r\,dr\,d\theta$, and then without the factor $r$.</li>
+<li>Write the circle $x^2 + y^2 = 2x$ in polar coordinates.</li>
+<li>Which $\theta$ describe the disk, and for each such $\theta$, which $r$?</li>
+<li>Check the description by computing the area of the disk.</li>
+<li>Compute the volume.</li>
 </ol></div>
 </div>
 <div class="section"><h3>15.4 Applications of Double Integrals</h3>
@@ -153,11 +153,11 @@ The $x$ in the numerator is the tile position, its lever arm to the $y$-axis, an
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Where is the center of mass of the triangular plate with vertices $(0, 0)$, $(1, 0)$, $(0, 1)$, first with constant density and then with density $\rho = x$?</b></p>
 <ol>
-<li>Discrete first. Masses $1$ at $x = 0$ and $3$ at $x = 4$ sit on a number line. Where do they balance? <details><summary>Answer</summary><div>$\bar x = \dfrac{1\cdot 0 + 3\cdot 4}{1 + 3} = 3$, closer to the heavier mass.</div></details></li>
-<li>Put equal masses at the three vertices. Where do they balance? <details><summary>Answer</summary><div>At $(\frac13, \frac13)$, the average of the vertices.</div></details></li>
-<li>With density $\rho = 1$, find $m$, $M_y$, and $\bar x$. Why is $\bar y = \bar x$? <details><summary>Answer</summary><div>$m = \frac12$ and $M_y = \int_0^1\!\int_0^{1-x} x\,dy\,dx = \int_0^1 x(1 - x)\,dx = \frac16$, so $\bar x = \frac13$. The plate is symmetric across the line $y = x$, so $\bar y = \frac13$ too. This matches step 2.</div></details></li>
-<li>Now let $\rho = x$, so the plate is heavier on the right. Before computing, which way does the center of mass move? Then find $m$. <details><summary>Answer</summary><div>It moves right, and also down, since the right part of the triangle is short. $m = \int_0^1\!\int_0^{1-x} x\,dy\,dx = \frac16$.</div></details></li>
-<li>Find $M_y$, $M_x$, and the center of mass. <details><summary>Answer</summary><div>$M_y = \iint_D x^2\,dA = \int_0^1 x^2(1 - x)\,dx = \frac1{12}$ and $M_x = \iint_D xy\,dA = \int_0^1 \frac{x(1 - x)^2}{2}\,dx = \frac1{24}$. So $(\bar x, \bar y) = (\frac12, \frac14)$.</div></details></li>
+<li>Discrete first. Masses $1$ at $x = 0$ and $3$ at $x = 4$ sit on a number line. Where do they balance?</li>
+<li>Put equal masses at the three vertices. Where do they balance?</li>
+<li>With density $\rho = 1$, find $m$, $M_y$, and $\bar x$. Why is $\bar y = \bar x$?</li>
+<li>Now let $\rho = x$, so the plate is heavier on the right. Before computing, which way does the center of mass move? Then find $m$.</li>
+<li>Find $M_y$, $M_x$, and the center of mass.</li>
 </ol></div>
 
 <p><b>Average value.</b> $\bar f = \dfrac{1}{A(D)} \iint_D f\,dA.$</p>
@@ -181,11 +181,11 @@ The $x$ in the numerator is the tile position, its lever arm to the $y$-axis, an
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is the volume of the solid bounded by the parabolic cylinder $y = x^2$ and the planes $z = 0$ and $y + z = 1$?</b></p>
 <ol>
-<li>Double integral first. Find the area of the region $D$ given by $x^2 \le y \le 1$. <details><summary>Answer</summary><div>$\int_{-1}^{1} (1 - x^2)\,dx = \frac43$.</div></details></li>
-<li>For a point $(x, y)$ of $D$, which $z$ lie in the solid? Why is $D$ the shadow of the solid in the $xy$-plane? <details><summary>Answer</summary><div>$0 \le z \le 1 - y$. The top $z = 1 - y$ is above the bottom $z = 0$ exactly when $y \le 1$, and the solid is on the side $y \ge x^2$ of the cylinder.</div></details></li>
-<li>Write the volume as an iterated triple integral. <details><summary>Answer</summary><div>$\displaystyle\int_{-1}^{1}\!\int_{x^2}^{1}\!\int_0^{1 - y} dz\,dy\,dx$.</div></details></li>
-<li>Evaluate it. <details><summary>Answer</summary><div>$\int_{-1}^{1}\!\int_{x^2}^{1} (1 - y)\,dy\,dx = \int_{-1}^{1} \left(\frac12 - x^2 + \frac{x^4}{2}\right)dx = \frac{8}{15}$.</div></details></li>
-<li>Redo it with $x$ innermost, using the shadow of the solid in the $yz$-plane. <details><summary>Answer</summary><div>The shadow is the triangle $0 \le y \le 1$, $0 \le z \le 1 - y$, and over it $-\sqrt y \le x \le \sqrt y$. So $V = \int_0^1\!\int_0^{1 - y}\!\int_{-\sqrt y}^{\sqrt y} dx\,dz\,dy = \int_0^1 2\sqrt y\,(1 - y)\,dy = \frac{8}{15}$.</div></details></li>
+<li>Double integral first. Find the area of the region $D$ given by $x^2 \le y \le 1$.</li>
+<li>For a point $(x, y)$ of $D$, which $z$ lie in the solid? Why is $D$ the shadow of the solid in the $xy$-plane?</li>
+<li>Write the volume as an iterated triple integral.</li>
+<li>Evaluate it.</li>
+<li>Redo it with $x$ innermost, using the shadow of the solid in the $yz$-plane. <details><summary>Hint</summary><div>For fixed $y$ and $z$, the solid runs in the $x$ direction from one side of the cylinder $y = x^2$ to the other.</div></details></li>
 </ol></div>
 
 <p><b>Applications.</b></p>
@@ -212,11 +212,11 @@ The $x$ in the numerator is the tile position, its lever arm to the $y$-axis, an
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What are the volume and the centroid of the solid between the paraboloid $z = x^2 + y^2$ and the plane $z = 4$?</b></p>
 <ol>
-<li>What do $r = 1$ and $\theta = \frac\pi4$ describe in the plane, and in space? What does $z = r$ describe in space? <details><summary>Answer</summary><div>In the plane, $r = 1$ is a circle and $\theta = \frac\pi4$ is a ray. In space they become a cylinder around the $z$-axis and a vertical half-plane. The equation $z = r$ is a cone opening upward.</div></details></li>
-<li>Write the paraboloid in cylindrical coordinates, and find the shadow of the solid in the $xy$-plane. <details><summary>Answer</summary><div>$z = r^2$. It meets $z = 4$ where $r = 2$, so the shadow is the disk $r \le 2$.</div></details></li>
-<li>Set up and compute the volume. <details><summary>Answer</summary><div>$\int_0^{2\pi}\!\int_0^2\!\int_{r^2}^{4} r\,dz\,dr\,d\theta = 2\pi\int_0^2 (4r - r^3)\,dr = 8\pi$.</div></details></li>
-<li>Check by subtracting the solid under the paraboloid from the cylinder $r \le 2$, $0 \le z \le 4$. <details><summary>Answer</summary><div>$16\pi - \int_0^{2\pi}\!\int_0^2 r^2\cdot r\,dr\,d\theta = 16\pi - 8\pi = 8\pi$.</div></details></li>
-<li>With density $1$, symmetry gives $\bar x = \bar y = 0$. Find $\bar z$. <details><summary>Answer</summary><div>$\iiint_E z\,dV = \int_0^{2\pi}\!\int_0^2\!\int_{r^2}^{4} z\,r\,dz\,dr\,d\theta = \frac{64\pi}{3}$, so $\bar z = \dfrac{64\pi/3}{8\pi} = \dfrac83$. The solid is wider near the top, so $\bar z$ is above the middle height $2$.</div></details></li>
+<li>What do $r = 1$ and $\theta = \frac\pi4$ describe in the plane, and in space? What does $z = r$ describe in space?</li>
+<li>Write the paraboloid in cylindrical coordinates, and find the shadow of the solid in the $xy$-plane.</li>
+<li>Set up and compute the volume.</li>
+<li>Check by subtracting the solid under the paraboloid from the cylinder $r \le 2$, $0 \le z \le 4$.</li>
+<li>With density $1$, symmetry gives $\bar x = \bar y = 0$. Find $\bar z$.</li>
 </ol></div>
 
 <details class="fig-fold"><summary>Figures, the cylindrical cell and the full coordinate grid</summary>
@@ -239,12 +239,12 @@ The $x$ in the numerator is the tile position, its lever arm to the $y$-axis, an
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is the volume of the region above the cone $z = \sqrt{x^2 + y^2}$ and inside the sphere $x^2 + y^2 + z^2 = 1$?</b></p>
 <ol>
-<li>What do $\rho = 1$, $\phi = \frac\pi4$, and $\theta = \frac\pi4$ describe in space? <details><summary>Answer</summary><div>The unit sphere, the cone of half-angle $\frac\pi4$ around the positive $z$-axis, and a vertical half-plane.</div></details></li>
-<li>Write the sphere and the cone in spherical coordinates. <details><summary>Answer</summary><div>The sphere is $\rho = 1$. On the cone $\rho\cos\phi = \rho\sin\phi$, so $\phi = \frac\pi4$.</div></details></li>
-<li>Give the ranges of $\rho$, $\phi$, and $\theta$ for the region. <details><summary>Answer</summary><div>$0 \le \rho \le 1$, $0 \le \phi \le \frac\pi4$, and $0 \le \theta \le 2\pi$.</div></details></li>
-<li>Set up and compute the volume. <details><summary>Answer</summary><div>$\int_0^{2\pi}\!\int_0^{\pi/4}\!\int_0^1 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi\cdot\left(1 - \frac{\sqrt2}{2}\right)\cdot\frac13 = \dfrac{\pi(2 - \sqrt2)}{3} \approx 0.61$.</div></details></li>
-<li>Check the setup by changing the upper limit of $\phi$ to $\frac\pi2$ and then to $\pi$. <details><summary>Answer</summary><div>We get $\frac{2\pi}{3}$, the upper half of the ball, and $\frac{4\pi}{3}$, the whole ball.</div></details></li>
-<li>Set up the same volume in cylindrical coordinates. Why is the spherical setup easier? <details><summary>Answer</summary><div>$\int_0^{2\pi}\!\int_0^{1/\sqrt2}\!\int_r^{\sqrt{1 - r^2}} r\,dz\,dr\,d\theta$, which also equals $\frac{\pi(2 - \sqrt2)}{3}$. Its bounds involve a square root and the radius $r = \frac{1}{\sqrt2}$ where the cone meets the sphere, while in spherical coordinates every bound is a constant.</div></details></li>
+<li>What do $\rho = 1$, $\phi = \frac\pi4$, and $\theta = \frac\pi4$ describe in space?</li>
+<li>Write the sphere and the cone in spherical coordinates.</li>
+<li>Give the ranges of $\rho$, $\phi$, and $\theta$ for the region.</li>
+<li>Set up and compute the volume.</li>
+<li>Check the setup by changing the upper limit of $\phi$ to $\frac\pi2$ and then to $\pi$.</li>
+<li>Set up the same volume in cylindrical coordinates. Why is the spherical setup easier?</li>
 </ol></div>
 
 <details class="fig-fold"><summary>Figures, the spherical cell and the full coordinate grid</summary>

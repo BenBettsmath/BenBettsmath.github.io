@@ -24,26 +24,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 <div class="part-nav"><a href="linalg-1.html">&larr; Minimal and characteristic polynomials</a><a href="linalg.html">Linear Algebra contents</a><a href="linalg-3.html">Nilpotent matrices &rarr;</a></div>
 <h2 style="border:none; margin-top:0.5em;">Rational canonical form</h2>
 
-<div class="thm-block defn">
-  <span class="thm-label">Def.</span> <strong>Companion matrix.</strong> <span class="cite">(D&amp;F &sect;12.2)</span>
-  For monic $f = x^d + b_{d-1} x^{d-1} + \cdots + b_0 \in k[x]$, the companion matrix $C_f$ is the $d \times d$ matrix with $1$'s on the diagonal just below the main diagonal, last column $(-b_0, -b_1, \ldots, -b_{d-1})^T$, and zeros elsewhere.
-  Then $\chi_{C_f} = m_{C_f} = f$. <em>It's the matrix of multiplication by $x$ on $k[x]/(f)$ in the basis $1, x, \ldots, x^{d-1}$, which is why $f$ is its minimal polynomial.</em>
-</div>
-
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $f$ in $C_f$?</span>
-  <ol>
-    <li>$f = x - a$: $C_f = (a)$.</li>
-    <li>$f = x^2 + b_1 x + b_0$: $C_f = \begin{pmatrix} 0 & -b_0 \\ 1 & -b_1 \end{pmatrix}$.</li>
-    <li>$f = x^2 + 1$: the rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Over $\mathbb{F}_3$ it satisfies $C_f^2 = -I$, so it is an element of order $4$ in $GL_2(\mathbb{F}_3)$.</li>
-    <li>$f = x^2 - x - 1$: $C_f = \begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$, whose powers are $\begin{pmatrix} F_{m-1} & F_m \\ F_m & F_{m+1} \end{pmatrix}$ with $F_m$ the Fibonacci numbers ($F_0 = 0$, $F_1 = 1$, $F_{m+1} = F_m + F_{m-1}$).</li>
-    <li>$f = x^n$: the shift with $1$s just below the diagonal, so $C_f$ is nilpotent.</li>
-    <li>$f = x^n - 1$: the permutation matrix of the $n$-cycle $e_1 \mapsto e_2 \mapsto \cdots \mapsto e_n \mapsto e_1$.</li>
-    <li>$f = (x - \lambda)^2 = x^2 - 2\lambda x + \lambda^2$: $C_f = \begin{pmatrix} 0 & -\lambda^2 \\ 1 & 2\lambda \end{pmatrix}$, whose minimal polynomial $(x - \lambda)^2$ has a repeated root.</li>
-    <li>$f = gh$ with $\gcd(g, h) = 1$: $C_{gh}$ is similar to $\mathrm{diag}(C_g, C_h)$, since $k[x]/(gh) \cong k[x]/(g) \times k[x]/(h)$ as $k[x]$-modules by the Chinese Remainder Theorem. For example, if $\mathrm{char}(k) \neq 2$ then $C_{x^2 - 1} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ is similar to $\mathrm{diag}(1, -1)$.</li>
-  </ol>
-</div>
-
 <div class="thm-block thm">
   <span class="thm-label">Thm (RCF).</span> <span class="cite">(D&amp;F &sect;12.2, Thm. 16-17)</span>
   Let $T$ be an operator on an $n$-dimensional vector space $V$ over a field $k$. Then $T$ has a unique rational canonical form, a block diagonal matrix $\mathrm{diag}(C_{a_1}, \ldots, C_{a_r})$ of companion matrices for polynomials $a_1 \mid a_2 \mid \cdots \mid a_r$ in $k[x]$.
@@ -51,18 +31,10 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <em>So two operators are similar iff they have the same invariant factors. This comes from viewing $V$ as a $k[x]$-module where $x$ acts by $T$, and applying the structure theorem for modules over the PID $k[x]$.</em>
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $T$ in its rational canonical form?</span>
-  <ol>
-    <li>$T = \lambda I_n$: $a_1 = \cdots = a_n = x - \lambda$, and the form is $\lambda I_n$ itself.</li>
-    <li>$\chi_T = m_T$: a single block $C_{\chi_T}$. For example $\mathrm{diag}(1, 2)$ over $\mathbb{Q}$ has form $C_{x^2 - 3x + 2} = \begin{pmatrix} 0 & -2 \\ 1 & 3 \end{pmatrix}$.</li>
-    <li>$2 \times 2$ and not scalar: $m_T = \chi_T$, so the form is $C_{\chi_T}$. Two non-scalar $2 \times 2$ matrices are similar iff they have the same trace and determinant.</li>
-    <li>$n \leq 3$: the pair $(\chi_T, m_T)$ determines the chain, since the factors other than $a_r = m_T$ multiply to $\chi_T/m_T$, of degree at most $2$, and there is only one way to split it into divisors of $m_T$ forming a chain.</li>
-    <li>$4 \times 4$ with $\chi = x^4$ and $m = x^2$: two chains, $x^2 \mid x^2$ and $x \mid x \mid x^2$. So $n = 4$ is the first size where $\chi$ and $m$ do not determine the similarity class.</li>
-    <li>Over $\mathbb{F}_p$: $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ satisfies $A^p = \begin{pmatrix} 1 & p \\ 0 & 1 \end{pmatrix} = I$ and $A \neq I$. Its form is $C_{(x-1)^2} = \begin{pmatrix} 0 & -1 \\ 1 & 2 \end{pmatrix}$.</li>
-    <li>The rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$: over $\mathbb{R}$ it is already $C_{x^2 + 1}$. Over $\mathbb{C}$ it is similar to $\mathrm{diag}(i, -i)$, but its rational canonical form over $\mathbb{C}$ is still $C_{x^2 + 1}$, since the invariant factors are computed in $\mathbb{R}[x]$ and do not change in $\mathbb{C}[x]$.</li>
-    <li>The swap $\sigma$ on $V \otimes V$ with $\dim V = 2$ and $\mathrm{char}(k) \neq 2$: $\sigma$ fixes $e_1 \otimes e_1$, $e_2 \otimes e_2$, $e_1 \otimes e_2 + e_2 \otimes e_1$ and negates $e_1 \otimes e_2 - e_2 \otimes e_1$. So the invariant factors are $x - 1 \mid x - 1 \mid (x-1)(x+1)$, and the form is $\mathrm{diag}(1, 1, C_{x^2 - 1})$.</li>
-  </ol>
+<div class="thm-block defn">
+  <span class="thm-label">Def.</span> <strong>Companion matrix.</strong> <span class="cite">(D&amp;F &sect;12.2)</span>
+  For monic $f = x^d + b_{d-1} x^{d-1} + \cdots + b_0 \in k[x]$, the companion matrix $C_f$ is the $d \times d$ matrix with $1$'s on the diagonal just below the main diagonal, last column $(-b_0, -b_1, \ldots, -b_{d-1})^T$, and zeros elsewhere.
+  Then $\chi_{C_f} = m_{C_f} = f$. <em>It's the matrix of multiplication by $x$ on $k[x]/(f)$ in the basis $1, x, \ldots, x^{d-1}$, which is why $f$ is its minimal polynomial.</em>
 </div>
 
 <div class="thm-block ex">
@@ -73,18 +45,6 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 <div class="thm-block thm">
   <span class="thm-label">Thm (Jordan canonical form).</span> <span class="cite">(D&amp;F &sect;12.3)</span>
   Let $T$ be an operator on a finite-dimensional vector space over an algebraically closed field. Then $T$ is similar to a block diagonal matrix of Jordan blocks $J_k(\lambda) = \lambda I_k + N_k$, where $N_k$ is the $k \times k$ nilpotent shift (the matrix with $1$s on the superdiagonal and zeros elsewhere). There is one Jordan block for each elementary divisor $(x - \lambda)^k$. <em>Jordan form needs all the eigenvalues to be in $k$, so over $\mathbb{Q}$ or a finite field, where the eigenvalues need not lie in the field, we use the rational canonical form instead.</em>
-</div>
-
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $T$ in its Jordan form?</span>
-  <ol>
-    <li>$T$ diagonalizable: every block has size $1$, and the form is the diagonal matrix of eigenvalues.</li>
-    <li>$T = \begin{pmatrix} \lambda & 1 \\ 0 & \lambda \end{pmatrix}$: already the block $J_2(\lambda)$.</li>
-    <li>The rotation $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ over $\mathbb{C}$: $J_1(i) \oplus J_1(-i) = \mathrm{diag}(i, -i)$.</li>
-    <li>Multiplication by $x$ on $k[x]/((x - \lambda)^j)$: in the basis $(x - \lambda)^{j-1}, \ldots, (x - \lambda), 1$ the matrix is $J_j(\lambda)$, since $x(x - \lambda)^m = \lambda (x - \lambda)^m + (x - \lambda)^{m+1}$. This is why each elementary divisor $(x - \lambda)^j$ gives one block.</li>
-    <li>$C_{(x - \lambda)^2}$: similar to $J_2(\lambda)$, since both are multiplication by $x$ on $k[x]/((x - \lambda)^2)$ in different bases.</li>
-    <li>$\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ over $\mathbb{F}_p$: already $J_2(1)$, an element of order $p$ in $GL_2(\mathbb{F}_p)$. It is a single block of size $2$, so it is not diagonalizable.</li>
-  </ol>
 </div>
 
 <div class="thm-block prop">

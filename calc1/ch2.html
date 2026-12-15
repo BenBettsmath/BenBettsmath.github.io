@@ -46,11 +46,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What is $f'(1)$ for $f(x) = x^2 - 3x$, and what does it mean when $f$ is a position?</b></p>
 <ol>
-<li>Find the average rate of change of $f$ over $[1, 3]$ and over $[1, 1.5]$. <details><summary>Answer</summary><div>$f(1) = -2$, $f(3) = 0$, $f(1.5) = -2.25$. The rates are $\frac{0 - (-2)}{2} = 1$ and $\frac{-2.25 - (-2)}{0.5} = -0.5$.</div></details></li>
-<li>Simplify $f(1 + h) - f(1)$. <details><summary>Answer</summary><div>$f(1 + h) = 1 + 2h + h^2 - 3 - 3h = h^2 - h - 2$, so $f(1 + h) - f(1) = h^2 - h$.</div></details></li>
-<li>Find $f'(1)$. <details><summary>Answer</summary><div>$f'(1) = \lim_{h \to 0}\frac{h^2 - h}{h} = \lim_{h \to 0}(h - 1) = -1$.</div></details></li>
-<li>Write the tangent line at $(1, f(1))$. <details><summary>Answer</summary><div>$y + 2 = -(x - 1)$.</div></details></li>
-<li>Suppose $f(t)$ is the position in meters of an object on a line at time $t$ seconds. What does $f'(1) = -1$ say, with units? <details><summary>Answer</summary><div>At $t = 1$ s the velocity is $-1$ m/s. The object moves in the negative direction with speed $1$ m/s.</div></details></li>
+<li>Find the average rate of change of $f$ over $[1, 3]$ and over $[1, 1.5]$.</li>
+<li>Simplify $f(1 + h) - f(1)$.</li>
+<li>Find $f'(1)$ from the definition of the derivative.</li>
+<li>Write the tangent line at $(1, f(1))$.</li>
+<li>Suppose $f(t)$ is the position in meters of an object on a line at time $t$ seconds. What does $f'(1) = -1$ say, with units?</li>
 </ol></div>
 </div>
 
@@ -85,12 +85,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Is $f(x) = x|x|$ differentiable at $0$?</b></p>
 <ol>
-<li>Write $f$ without absolute values, separately for $x \ge 0$ and $x &lt; 0$. <details><summary>Answer</summary><div>$f(x) = x^2$ for $x \ge 0$ and $f(x) = -x^2$ for $x &lt; 0$.</div></details></li>
-<li>For $h &gt; 0$, simplify $\frac{f(0 + h) - f(0)}{h}$ and find its limit as $h \to 0^+$. <details><summary>Answer</summary><div>$\frac{h^2}{h} = h \to 0$.</div></details></li>
-<li>Do the same for $h &lt; 0$ and $h \to 0^-$. <details><summary>Answer</summary><div>$\frac{-h^2}{h} = -h \to 0$.</div></details></li>
-<li>Is $f$ differentiable at $0$? Compare with $|x|$ at $0$. <details><summary>Answer</summary><div>Yes, $f'(0) = 0$, since both one-sided limits are $0$. For $|x|$ the quotients are $1$ and $-1$, so the one-sided limits differ and there is a corner.</div></details></li>
-<li>Find $f'(x)$ for $x \neq 0$, and write $f'$ as one formula valid for all $x$. <details><summary>Answer</summary><div>$f'(x) = 2x$ for $x &gt; 0$ and $f'(x) = -2x$ for $x &lt; 0$. Together with $f'(0) = 0$ this is $f'(x) = 2|x|$.</div></details></li>
-<li>Is $f'$ differentiable at $0$? <details><summary>Answer</summary><div>No. $f'(x) = 2|x|$ has a corner at $0$. So $f$ is differentiable everywhere while $f'$ is not.</div></details></li>
+<li>Write $f$ without absolute values, separately for $x \ge 0$ and $x &lt; 0$.</li>
+<li>For $h &gt; 0$, simplify $\frac{f(0 + h) - f(0)}{h}$ and find its limit as $h \to 0^+$.</li>
+<li>Do the same for $h &lt; 0$ and $h \to 0^-$.</li>
+<li>Is $f$ differentiable at $0$? Do the same computation for $|x|$ at $0$. What is different?</li>
+<li>Find $f'(x)$ for $x \neq 0$, and write $f'$ as one formula valid for all $x$.</li>
+<li>Is $f'$ differentiable at $0$?</li>
 </ol></div>
 
 <p><b>Higher derivatives.</b> $f'' = (f')'$ is the <b>second derivative</b>, also written $\dfrac{d^2y}{dx^2}$. If $s(t)$ is position, $v(t) = s'(t)$ is velocity and $a(t) = v'(t) = s''(t)$ is acceleration.</p>
@@ -115,20 +115,20 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Find $\displaystyle\lim_{x \to 0}\frac{\sin 3x}{\sin 5x}$.</b></p>
 <ol>
-<li>With $\theta = 3x$, find $\displaystyle\lim_{x \to 0}\frac{\sin 3x}{3x}$. <details><summary>Answer</summary><div>As $x \to 0$ we have $\theta \to 0$, so the limit is $\lim_{\theta \to 0}\frac{\sin\theta}{\theta} = 1$.</div></details></li>
-<li>Find $\displaystyle\lim_{x \to 0}\frac{\sin 3x}{x}$. <details><summary>Answer</summary><div>$\frac{\sin 3x}{x} = 3\cdot\frac{\sin 3x}{3x} \to 3$.</div></details></li>
-<li>Find $\displaystyle\lim_{x \to 0}\frac{x}{\sin 5x}$. <details><summary>Answer</summary><div>$\frac{x}{\sin 5x} = \frac15\cdot\frac{1}{\sin 5x/(5x)} \to \frac15$, by the quotient law, since $\frac{\sin 5x}{5x} \to 1 \neq 0$.</div></details></li>
-<li>Write $\frac{\sin 3x}{\sin 5x}$ as a product of the quotients in steps 2 and 3, and find the limit. <details><summary>Answer</summary><div>$\frac{\sin 3x}{\sin 5x} = \frac{\sin 3x}{x}\cdot\frac{x}{\sin 5x} \to 3\cdot\frac15 = \frac35$.</div></details></li>
-<li>Check numerically at $x = 0.01$. <details><summary>Answer</summary><div>$\frac{\sin 0.03}{\sin 0.05} \approx 0.6002$.</div></details></li>
+<li>With $\theta = 3x$, find $\displaystyle\lim_{x \to 0}\frac{\sin 3x}{3x}$.</li>
+<li>Find $\displaystyle\lim_{x \to 0}\frac{\sin 3x}{x}$.</li>
+<li>Find $\displaystyle\lim_{x \to 0}\frac{x}{\sin 5x}$.</li>
+<li>Write $\frac{\sin 3x}{\sin 5x}$ as a product of the quotients in steps 2 and 3, and find the limit.</li>
+<li>Evaluate $\frac{\sin 3x}{\sin 5x}$ at $x = 0.01$ and compare with your answer.</li>
 </ol></div>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Differentiate $y = \dfrac{(x + 1)^2}{\sqrt x}$ with the rules of this section.</b></p>
 <ol>
-<li>Write $\sqrt x$, $\frac{1}{\sqrt x}$, and $\frac{x}{\sqrt x}$ as powers of $x$. <details><summary>Answer</summary><div>$x^{1/2}$, $x^{-1/2}$, and $x^{1/2}$.</div></details></li>
-<li>Expand $(x + 1)^2$ and divide each term by $\sqrt x$. <details><summary>Answer</summary><div>$\frac{x^2 + 2x + 1}{x^{1/2}} = x^{3/2} + 2x^{1/2} + x^{-1/2}$.</div></details></li>
-<li>Differentiate term by term. <details><summary>Answer</summary><div>$y' = \frac32 x^{1/2} + x^{-1/2} - \frac12 x^{-3/2}$.</div></details></li>
-<li>A student differentiates the numerator and the denominator separately and gets $\frac{2(x + 1)}{\frac12 x^{-1/2}}$. Compare the two answers at $x = 1$. <details><summary>Answer</summary><div>The correct value is $\frac32 + 1 - \frac12 = 2$. The student gets $\frac{4}{1/2} = 8$. The derivative of a quotient is not the quotient of the derivatives.</div></details></li>
+<li>Write $\sqrt x$, $\frac{1}{\sqrt x}$, and $\frac{x}{\sqrt x}$ as powers of $x$.</li>
+<li>Expand $(x + 1)^2$ and divide each term by $\sqrt x$.</li>
+<li>Differentiate term by term.</li>
+<li>A student differentiates the numerator and the denominator separately and gets $\frac{2(x + 1)}{\frac12 x^{-1/2}}$. Compare the two answers at $x = 1$.</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The power rule needs a constant exponent on the variable. It does not apply to $2^x$ (variable exponent), and $\dfrac{d}{dx}\pi^2 = 0$ since $\pi^2$ is a constant. Rewrite roots and reciprocals as powers first: $\dfrac{1}{x^4} = x^{-4}$, $\sqrt[3]{x^2} = x^{2/3}$.</p></div>
@@ -144,12 +144,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>If $f(2) = 3$, $f'(2) = -1$, $g(2) = 4$, and $g'(2) = 5$, what are $(fg)'(2)$ and $(f/g)'(2)$?</b></p>
 <ol>
-<li>A rectangle has width $w$ and height $\ell$ (in meters), both changing with time $t$ (in seconds). At one instant $w = 3$ and $\ell = 4$, $w$ grows at $2$ m/s, and $\ell$ grows at $1$ m/s. About what are the width and height $0.01$ s later? <details><summary>Answer</summary><div>About $3.02$ m and $4.01$ m.</div></details></li>
-<li>Find the change in area over those $0.01$ s, and split it into the two strips and the corner. <details><summary>Answer</summary><div>$3.02 \cdot 4.01 - 12 = 0.1102$. The strips are $0.02 \cdot 4 = 0.08$ and $3 \cdot 0.01 = 0.03$, and the corner is $0.02 \cdot 0.01 = 0.0002$.</div></details></li>
-<li>Divide by $0.01$. Which piece becomes negligible as the time step shrinks? At what rate does the area grow at that instant? <details><summary>Answer</summary><div>We get $8 + 3 + 0.02$. The corner term $0.02$ goes to $0$ with the time step, so the rate is $w'\ell + w\ell' = 2 \cdot 4 + 3 \cdot 1 = 11$ m²/s.</div></details></li>
-<li>Why is the rate not $w'\ell' = 2$? <details><summary>Answer</summary><div>The change comes from the two strips. The only piece that involves both changes is the corner, and it is negligible.</div></details></li>
-<li>Find $(fg)'(2)$. <details><summary>Answer</summary><div>$f'(2)g(2) + f(2)g'(2) = (-1)(4) + (3)(5) = 11$.</div></details></li>
-<li>Find $(f/g)'(2)$. <details><summary>Answer</summary><div>$\frac{f'(2)g(2) - f(2)g'(2)}{g(2)^2} = \frac{-4 - 15}{16} = -\frac{19}{16}$.</div></details></li>
+<li>A rectangle has width $w$ and height $\ell$ (in meters), both changing with time $t$ (in seconds). At one instant $w = 3$ and $\ell = 4$, $w$ grows at $2$ m/s, and $\ell$ grows at $1$ m/s. About what are the width and height $0.01$ s later?</li>
+<li>Find the change in area over those $0.01$ s. Draw the old and the new rectangle, split the change into two strips and a small corner rectangle, and find the area of each.</li>
+<li>Divide each piece by $0.01$. Which piece becomes negligible as the time step shrinks? At what rate does the area grow at that instant?</li>
+<li>Why is the rate not $w'\ell' = 2$?</li>
+<li>Find $(fg)'(2)$.</li>
+<li>Find $(f/g)'(2)$.</li>
 </ol></div>
 
 <p><b>The other trigonometric derivatives</b> follow from the quotient rule:</p>
@@ -176,11 +176,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>If $F(x) = f(g(x))$ with $g(1) = 2$, $g'(1) = 3$, $f'(1) = 7$, and $f'(2) = 4$, what is $F'(1)$?</b></p>
 <ol>
-<li>Let $g(x) = 3x - 1$ and $f(u) = 4u$. Write $F(x) = f(g(x))$ and find $F'(x)$. <details><summary>Answer</summary><div>$F(x) = 4(3x - 1) = 12x - 4$, so $F'(x) = 12 = 4 \cdot 3$. The slopes multiply.</div></details></li>
-<li>In the target, which value of $f'$ belongs in the chain rule at $x = 1$, $f'(1)$ or $f'(2)$? <details><summary>Answer</summary><div>$f'(g(1)) = f'(2)$. The function $f$ acts on $u = g(x)$, and $u = 2$ when $x = 1$.</div></details></li>
-<li>Find $F'(1)$. <details><summary>Answer</summary><div>$F'(1) = f'(2)\,g'(1) = 4 \cdot 3 = 12$. The value $f'(1) = 7$ is not used.</div></details></li>
-<li>Check with $g(x) = x^2 + x$ and $f(u) = u^2$, which satisfy $g(1) = 2$, $g'(1) = 3$, and $f'(2) = 4$. Expand $F(x)$, differentiate, and evaluate at $1$. <details><summary>Answer</summary><div>$F(x) = (x^2 + x)^2 = x^4 + 2x^3 + x^2$, so $F'(x) = 4x^3 + 6x^2 + 2x$ and $F'(1) = 12$.</div></details></li>
-<li>Three layers: differentiate $y = \cos^2(3x)$, naming each layer. <details><summary>Answer</summary><div>$u = 3x$, $v = \cos u$, $y = v^2$. Then $\frac{dy}{dx} = \frac{dy}{dv}\frac{dv}{du}\frac{du}{dx} = 2v\cdot(-\sin u)\cdot 3 = -6\cos(3x)\sin(3x)$.</div></details></li>
+<li>Let $g(x) = 3x - 1$ and $f(u) = 4u$. Write $F(x) = f(g(x))$ and find $F'(x)$.</li>
+<li>In the target, which value of $f'$ belongs in the chain rule at $x = 1$, $f'(1)$ or $f'(2)$?</li>
+<li>Find $F'(1)$.</li>
+<li>Check with $g(x) = x^2 + x$ and $f(u) = u^2$, which satisfy $g(1) = 2$, $g'(1) = 3$, and $f'(2) = 4$. Expand $F(x)$, differentiate, and evaluate at $1$.</li>
+<li>Differentiate $y = \cos^2(3x)$ by writing it as a composition of three functions.</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not forget the inner derivative: $\dfrac{d}{dx}\sin(4x) = 4\cos(4x)$, not $\cos(4x)$. Evaluate the outer derivative at the inside function: $f'(g(x))$, not $f'(x)$.</p></div>
@@ -205,12 +205,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Find the tangent line to $x^2 + xy + y^2 = 7$ at $(1, 2)$.</b></p>
 <ol>
-<li>The upper half of the circle $x^2 + y^2 = 25$ is $y = \sqrt{25 - x^2}$. Differentiate this to find the slope at $(3, 4)$. <details><summary>Answer</summary><div>$y' = \frac{-x}{\sqrt{25 - x^2}}$, which is $-\frac34$ at $x = 3$.</div></details></li>
-<li>Find the same slope by implicit differentiation. <details><summary>Answer</summary><div>$2x + 2y\,y' = 0$, so $y' = -\frac{x}{y} = -\frac34$.</div></details></li>
-<li>Differentiate $xy$ with respect to $x$, treating $y$ as a function of $x$. <details><summary>Answer</summary><div>By the product rule, $\frac{d}{dx}(xy) = y + xy'$.</div></details></li>
-<li>Differentiate both sides of $x^2 + xy + y^2 = 7$ and solve for $y'$. <details><summary>Answer</summary><div>$2x + y + xy' + 2y\,y' = 0$, so $y' = -\frac{2x + y}{x + 2y}$.</div></details></li>
-<li>Check that $(1, 2)$ is on the curve, then find the slope and the tangent line there. <details><summary>Answer</summary><div>$1 + 2 + 4 = 7$. The slope is $-\frac{2 + 2}{1 + 4} = -\frac45$, and the tangent line is $y - 2 = -\frac45(x - 1)$.</div></details></li>
-<li>At which points of the curve is the tangent line horizontal? <details><summary>Answer</summary><div>Where $2x + y = 0$, that is, $y = -2x$. Substituting gives $x^2 - 2x^2 + 4x^2 = 3x^2 = 7$, so $x = \pm\sqrt{7/3}$. The points are $\left(\sqrt{7/3}, -2\sqrt{7/3}\right)$ and $\left(-\sqrt{7/3}, 2\sqrt{7/3}\right)$, and there the denominator $x + 2y = -3x$ is not $0$.</div></details></li>
+<li>The upper half of the circle $x^2 + y^2 = 25$ is $y = \sqrt{25 - x^2}$. Differentiate this to find the slope at $(3, 4)$.</li>
+<li>Find the same slope by implicit differentiation.</li>
+<li>Differentiate $xy$ with respect to $x$, treating $y$ as a function of $x$.</li>
+<li>Differentiate both sides of $x^2 + xy + y^2 = 7$ and solve for $y'$.</li>
+<li>Check that $(1, 2)$ is on the curve, then find the slope and the tangent line there.</li>
+<li>At which points of the curve is the tangent line horizontal? <details><summary>Hint</summary><div>Where is the numerator of $y'$ equal to $0$? Combine that condition with the equation of the curve.</div></details></li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not drop the factor $y'$: $\dfrac{d}{dx}y^3 = 3y^2y'$, not $3y^2$. A product such as $xy$ needs the product rule: $\dfrac{d}{dx}(xy) = y + xy'$.</p></div>
@@ -236,12 +236,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Water flows at $2$ m³/min into a conical tank with vertex down, height $6$ m, and top radius $3$ m. How fast is the water level rising when the water is $4$ m deep?</b></p>
 <ol>
-<li>First a cylinder of radius $3$ m with the same inflow. With water depth $h$ the volume is $V = 9\pi h$. Find $\frac{dh}{dt}$. <details><summary>Answer</summary><div>$\frac{dV}{dt} = 9\pi\frac{dh}{dt}$, so $\frac{dh}{dt} = \frac{2}{9\pi}$ m/min at every depth.</div></details></li>
-<li>In the cone, let $h$ be the depth of the water and $r$ the radius of its surface. Why does $r$ change with $h$? Find an equation relating them. <details><summary>Answer</summary><div>The water forms a smaller cone similar to the tank. By similar triangles $\frac rh = \frac36$, so $r = \frac h2$.</div></details></li>
-<li>Write $V$ as a function of $h$ alone. <details><summary>Answer</summary><div>$V = \frac13\pi r^2 h = \frac13\pi\left(\frac h2\right)^2 h = \frac{\pi h^3}{12}$.</div></details></li>
-<li>Differentiate with respect to $t$. <details><summary>Answer</summary><div>$\frac{dV}{dt} = \frac{\pi h^2}{4}\frac{dh}{dt}$.</div></details></li>
-<li>Substitute $\frac{dV}{dt} = 2$ and $h = 4$. <details><summary>Answer</summary><div>$2 = 4\pi\frac{dh}{dt}$, so $\frac{dh}{dt} = \frac{1}{2\pi} \approx 0.16$ m/min.</div></details></li>
-<li>Does the level rise faster when $h = 2$ m or when $h = 4$ m? Why, physically? <details><summary>Answer</summary><div>At $h = 2$, $2 = \pi\frac{dh}{dt}$, so $\frac{dh}{dt} = \frac2\pi \approx 0.64$ m/min, four times as fast. Lower in the cone the water surface is smaller, so the same volume raises the level more.</div></details></li>
+<li>First a cylinder of radius $3$ m with the same inflow. With water depth $h$ the volume is $V = 9\pi h$. Find $\frac{dh}{dt}$.</li>
+<li>In the cone, let $h$ be the depth of the water and $r$ the radius of its surface. Why does $r$ change with $h$? Find an equation relating them. <details><summary>Hint</summary><div>Draw a vertical cross-section through the axis of the cone and look for similar triangles.</div></details></li>
+<li>Write $V$ as a function of $h$ alone.</li>
+<li>Differentiate both sides of your formula for $V$ with respect to $t$.</li>
+<li>Substitute $\frac{dV}{dt} = 2$ and $h = 4$, and solve for $\frac{dh}{dt}$.</li>
+<li>Does the level rise faster when $h = 2$ m or when $h = 4$ m? Why, physically?</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not substitute the values at the given instant before differentiating. If we set $x = 5$ first, $x$ becomes a constant and $\dfrac{dx}{dt}$ disappears. Fixed quantities (the ladder's length $13$ ft) may be substituted early, but changing quantities may not.</p></div>
@@ -264,12 +264,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Estimate $\sqrt[3]{27.54}$, and decide whether the estimate is too big or too small.</b></p>
 <ol>
-<li>Find the linearization of $f(x) = 2x + 1$ at $a = 3$. How good is it? <details><summary>Answer</summary><div>$L(x) = 7 + 2(x - 3) = 2x + 1$. It is exact, since a line is its own tangent line.</div></details></li>
-<li>Which number near $27.54$ has a cube root we know exactly? <details><summary>Answer</summary><div>$27$, with $\sqrt[3]{27} = 3$.</div></details></li>
-<li>With $f(x) = x^{1/3}$ and $a = 27$, find $f(a)$, $f'(a)$, and $L(x)$. <details><summary>Answer</summary><div>$f(27) = 3$ and $f'(x) = \frac13 x^{-2/3}$, so $f'(27) = \frac{1}{3 \cdot 9} = \frac{1}{27}$. Then $L(x) = 3 + \frac{1}{27}(x - 27)$.</div></details></li>
-<li>Estimate $\sqrt[3]{27.54}$. <details><summary>Answer</summary><div>$L(27.54) = 3 + \frac{0.54}{27} = 3.02$.</div></details></li>
-<li>Is the estimate too big or too small? Cube it to decide. <details><summary>Answer</summary><div>$3.02^3 = 27.543608 &gt; 27.54$, so $3.02$ is slightly too big.</div></details></li>
-<li>Redo the estimate with differentials, taking $x = 27$ and $dx = 0.54$. <details><summary>Answer</summary><div>$dy = f'(27)\,dx = \frac{0.54}{27} = 0.02$, so $\sqrt[3]{27.54} \approx 3 + dy = 3.02$. It is the same computation in different notation.</div></details></li>
+<li>Find the linearization of $f(x) = 2x + 1$ at $a = 3$. How good is it?</li>
+<li>Which number near $27.54$ has a cube root we know exactly?</li>
+<li>With $f(x) = x^{1/3}$ and $a = 27$, find $f(a)$, $f'(a)$, and $L(x)$.</li>
+<li>Estimate $\sqrt[3]{27.54}$.</li>
+<li>Is the estimate too big or too small? Cube it to decide.</li>
+<li>Redo the estimate with differentials, taking $x = 27$ and $dx = 0.54$.</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Choose $a$ so that $f(a)$ and $f'(a)$ are easy to compute exactly and $a$ is close to the target. For $\sqrt{26}$ use $a = 25$, not $a = 26$.</p></div>

@@ -29,38 +29,9 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   Let $F \subseteq E$ be fields. Then $E/F$ is a field extension, and its <strong>degree</strong> is $[E:F] := \dim_F E$, viewing $E$ as a vector space over $F$. <em>So the degree is a dimension, and linear algebra applies to it.</em> The <strong>tower law</strong> says that if $F \subseteq E \subseteq K$ are fields, then $[K:F] = [K:E][E:F]$. It holds because if $\{a_i\}$ is a basis of $K$ over $E$ and $\{b_j\}$ is a basis of $E$ over $F$, then the products $\{a_i b_j\}$ are a basis of $K$ over $F$. So $[E:F] \mid [K:F]$.
 </div>
 
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $E$ and $F$ in $[E:F]$?</span>
-  <ol>
-    <li>$E = F$: $[E:F] = 1$, and degree $1$ happens only for $E = F$.</li>
-    <li>$\mathbb{C}/\mathbb{R}$: degree $2$, with basis $1, i$.</li>
-    <li>$\mathbb{Q}(\sqrt d)/\mathbb{Q}$ for an integer $d$ that is not a square: degree $2$, with basis $1, \sqrt d$.</li>
-    <li>$F[x]/(f)$ over $F$, for $f$ irreducible of degree $d$: a field of degree $d$, with basis $1, \bar x, \ldots, \bar x^{d-1}$. For example $\mathbb{F}_2[x]/(x^2 + x + 1)$ is a field with $4$ elements, of degree $2$ over $\mathbb{F}_2$, since $x^2 + x + 1$ has no root in $\mathbb{F}_2$.</li>
-    <li>A finite field $E$ of characteristic $p$, over its subfield $\mathbb{F}_p = \mathbb{Z}/p$: if $[E:\mathbb{F}_p] = n$ then $E \cong \mathbb{F}_p^n$ as a vector space, so $|E| = p^n$. So the order of a finite field is a prime power.</li>
-    <li>$\mathbb{R}/\mathbb{Q}$: infinite degree, since a finite-dimensional $\mathbb{Q}$-vector space is countable.</li>
-    <li>Rational functions: $F(t)/F$ has infinite degree, since $1, t, t^2, \ldots$ are independent. $F(t)/F(t^2)$ has degree $2$. Here $t$ is a root of $x^2 - t^2 \in F(t^2)[x]$, and $t \notin F(t^2)$, since $t = p(t^2)/q(t^2)$ would give $t\,q(t^2) = p(t^2)$, with only odd powers of $t$ on the left and only even powers on the right.</li>
-    <li>Towers: $\mathbb{Q} \subseteq \mathbb{Q}(\sqrt 2) \subseteq \mathbb{Q}(\sqrt[4]{2})$ has degrees $2 \cdot 2 = 4$, matching the degree of $x^4 - 2$, which is irreducible over $\mathbb{Q}$ by Eisenstein at $2$. With $\omega = e^{2\pi i/3}$, the tower $\mathbb{Q} \subseteq \mathbb{Q}(\sqrt[3]{2}) \subseteq \mathbb{Q}(\sqrt[3]{2}, \omega)$ has degrees $3 \cdot 2 = 6$, since $\omega \notin \mathbb{R}$ is a root of $x^2 + x + 1$.</li>
-  </ol>
-</div>
-
 <div class="thm-block defn">
   <span class="thm-label">Def.</span> <strong>Algebraic element, minimal polynomial.</strong> <span class="cite">(D&amp;F &sect;13.1)</span>
   Let $E/F$ be a field extension. An element $\alpha \in E$ is <strong>algebraic over $F$</strong> if there exists a nonzero $f \in F[x]$ with $f(\alpha) = 0$. <em>Equivalently, $F(\alpha)$ is a finite extension of $F$. One direction holds because the powers $1, \alpha, \alpha^2, \ldots$ can't all be linearly independent over $F$ in a finite-dimensional $F$-vector space.</em> For $\alpha$ algebraic over $F$, the <strong>minimal polynomial</strong> $m_{\alpha,F} \in F[x]$ is the unique monic polynomial that is irreducible over $F$ and vanishes at $\alpha$. Every $f \in F[x]$ with $f(\alpha) = 0$ satisfies $m_{\alpha,F} \mid f$. This is because evaluation at $\alpha$ is a map $F[x] \to E$ whose kernel is $(m_{\alpha,F})$, so $F(\alpha) \cong F[x]/(m_{\alpha,F})$ and $[F(\alpha):F] = \deg m_{\alpha,F}$.
-</div>
-
-<div class="thm-block slip">
-  <span class="thm-label">What can we put in for $\alpha$ and $F$ in $m_{\alpha,F}$?</span>
-  <ol>
-    <li>$\alpha \in F$: $m_{\alpha,F} = x - \alpha$.</li>
-    <li>$\alpha = \sqrt 2$: over $\mathbb{Q}$ it is $x^2 - 2$, and over $\mathbb{Q}(\sqrt 2)$ or $\mathbb{R}$ it is $x - \sqrt 2$. The same $\alpha$ has different minimal polynomials over different fields.</li>
-    <li>$\alpha = i$: $x^2 + 1$ over $\mathbb{Q}$ and over $\mathbb{R}$, and $x - i$ over $\mathbb{C}$.</li>
-    <li>$\alpha = \sqrt[3]{2}$: $x^3 - 2$ over $\mathbb{Q}$ and $x - \sqrt[3]{2}$ over $\mathbb{R}$. Over $\mathbb{Q}(\sqrt 2)$ it is still $x^3 - 2$, since $[\mathbb{Q}(\sqrt 2, \sqrt[3]{2}):\mathbb{Q}(\sqrt 2)] \leq 3$, and the tower law through $\mathbb{Q}(\sqrt[3]{2})$ shows $3$ divides $2 \cdot [\mathbb{Q}(\sqrt 2, \sqrt[3]{2}):\mathbb{Q}(\sqrt 2)]$.</li>
-    <li>$\alpha = \omega = e^{2\pi i/3}$: $m_{\omega,\mathbb{Q}} = x^2 + x + 1$, not $x^3 - 1$, which has the root $1$ and so is reducible.</li>
-    <li>$\alpha = \sqrt 2 + \sqrt 3$ over $\mathbb{Q}(\sqrt 2)$: squaring $\alpha - \sqrt 2 = \sqrt 3$ gives $x^2 - 2\sqrt 2\, x - 1$, of degree $2$ since $\alpha \notin \mathbb{Q}(\sqrt 2)$. Multiplying by its conjugate $x^2 + 2\sqrt 2\, x - 1$ gives $x^4 - 10x^2 + 1$, the minimal polynomial over $\mathbb{Q}$.</li>
-    <li>$\alpha = t$ over $F(t^2)$: $x^2 - t^2$.</li>
-    <li>$\alpha = \bar x \in F[x]/(f)$ for $f$ monic irreducible: $m_{\bar x, F} = f$.</li>
-    <li>Linear algebra: for $\alpha \in E$ with $[E:F]$ finite, multiplication by $\alpha$ is an $F$-linear operator $T_\alpha$ on $E$, and $g(T_\alpha)$ is multiplication by $g(\alpha)$. So $m_{T_\alpha} = m_{\alpha,F}$. For $\alpha = \sqrt 2$ on $\mathbb{Q}(\sqrt 2)$ with basis $1, \sqrt 2$, the matrix is $\begin{pmatrix} 0 & 2 \\ 1 & 0 \end{pmatrix}$, with $\chi = m = x^2 - 2$. On the bigger field $\mathbb{Q}(\sqrt 2, \sqrt 3)$, $T_{\sqrt 2}$ still has $m = x^2 - 2$ but $\chi = (x^2 - 2)^2$.</li>
-  </ol>
 </div>
 
 <div class="thm-block ex">

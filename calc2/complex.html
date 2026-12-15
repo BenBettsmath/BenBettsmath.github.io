@@ -50,11 +50,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we divide by a complex number, and why does the conjugate work?</b></p>
 <ol>
-<li>Write $\dfrac{1}{1 + \sqrt2}$ without a root in the denominator. <details><summary>Answer</summary><div>Multiply top and bottom by $1 - \sqrt2$: $\dfrac{1 - \sqrt2}{1 - 2} = \sqrt2 - 1$.</div></details></li>
-<li>Compute $(3 + 4i)(3 - 4i)$. <details><summary>Answer</summary><div>$9 - 16i^2 = 25$, a real number.</div></details></li>
-<li>Write $\dfrac{1}{3 + 4i}$ in the form $a + bi$. <details><summary>Answer</summary><div>$\dfrac{3 - 4i}{25} = \dfrac{3}{25} - \dfrac{4}{25}i$.</div></details></li>
-<li>Write $\dfrac{5 + 5i}{3 + 4i}$ in the form $a + bi$. <details><summary>Answer</summary><div>$\dfrac{(5 + 5i)(3 - 4i)}{25} = \dfrac{35 - 5i}{25} = \dfrac75 - \dfrac15i$.</div></details></li>
-<li>Check the last answer by multiplying it by $3 + 4i$. <details><summary>Answer</summary><div>$\bigl(\tfrac75 - \tfrac15i\bigr)(3 + 4i) = \tfrac{21}{5} + \tfrac45 + \bigl(\tfrac{28}{5} - \tfrac35\bigr)i = 5 + 5i$.</div></details></li>
+<li>Write $\dfrac{1}{1 + \sqrt2}$ without a root in the denominator.</li>
+<li>Compute $(3 + 4i)(3 - 4i)$. Why is the result real?</li>
+<li>Write $\dfrac{1}{3 + 4i}$ in the form $a + bi$.</li>
+<li>Write $\dfrac{5 + 5i}{3 + 4i}$ in the form $a + bi$.</li>
+<li>Check your answer to the previous step by multiplying it by $3 + 4i$.</li>
 </ol></div>
 </div>
 <div class="section"><h3>Polar Form</h3>
@@ -75,11 +75,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we find the polar form of $-1 - \sqrt3\,i$, and what does it tell us about products?</b></p>
 <ol>
-<li>Find the modulus and an argument of $1 + \sqrt3\,i$. <details><summary>Answer</summary><div>$r = \sqrt{1 + 3} = 2$ and $\theta = \pi/3$.</div></details></li>
-<li>Plot $-1 - \sqrt3\,i$. In which quadrant is it? What does $\tan^{-1}(b/a)$ give, and what is a correct argument? <details><summary>Answer</summary><div>It is in the third quadrant. $\tan^{-1}\frac{-\sqrt3}{-1} = \tan^{-1}\sqrt3 = \frac\pi3$, which points the opposite way. A correct argument is $\frac\pi3 + \pi = \frac{4\pi}{3}$, and the modulus is $2$.</div></details></li>
-<li>Multiply $(1 + \sqrt3\,i)(-1 - \sqrt3\,i)$ in the form $a + bi$. <details><summary>Answer</summary><div>$-1 - 2\sqrt3\,i - 3i^2 = 2 - 2\sqrt3\,i$.</div></details></li>
-<li>Multiply the same two numbers in polar form, and check against the previous step. <details><summary>Answer</summary><div>Modulus $2\cdot 2 = 4$, argument $\frac\pi3 + \frac{4\pi}3 = \frac{5\pi}3$. So $4\bigl(\cos\frac{5\pi}3 + i\sin\frac{5\pi}3\bigr) = 4\bigl(\frac12 - \frac{\sqrt3}{2}i\bigr) = 2 - 2\sqrt3\,i$.</div></details></li>
-<li>Multiply $2 - 2\sqrt3\,i$ by $i$. Describe the result geometrically. <details><summary>Answer</summary><div>$i(2 - 2\sqrt3\,i) = 2\sqrt3 + 2i$. It is the same point turned a quarter turn counterclockwise, with the same modulus $4$.</div></details></li>
+<li>Find the modulus and an argument of $1 + \sqrt3\,i$.</li>
+<li>Plot $-1 - \sqrt3\,i$. In which quadrant is it? What does $\tan^{-1}(b/a)$ give, and is it an argument of $-1 - \sqrt3\,i$? Find the modulus and a correct argument.</li>
+<li>Multiply $(1 + \sqrt3\,i)(-1 - \sqrt3\,i)$ in the form $a + bi$.</li>
+<li>Multiply the same two numbers in polar form, and check against the previous step.</li>
+<li>Multiply $2 - 2\sqrt3\,i$ by $i$. Describe the result geometrically.</li>
 </ol></div>
 </div>
 <div class="section"><h3>Powers and Roots</h3>
@@ -101,12 +101,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How do we find all solutions of $z^6 = -64$?</b> We start with equations we can solve by factoring.</p>
 <ol>
-<li>Solve $z^2 = -1$ and $z^4 = 1$ by factoring. <details><summary>Answer</summary><div>$z = \pm i$. And $z^4 - 1 = (z^2 - 1)(z^2 + 1)$ gives $z = \pm1, \pm i$.</div></details></li>
-<li>Plot the four solutions of $z^4 = 1$. What are their moduli and arguments? <details><summary>Answer</summary><div>All have modulus $1$, with arguments $0, \frac\pi2, \pi, \frac{3\pi}2$, spaced $\frac{2\pi}{4}$ apart: a square.</div></details></li>
-<li>Solve $z^2 = i$ with the root formula, and check one root by squaring. <details><summary>Answer</summary><div>$i = \cos\frac\pi2 + i\sin\frac\pi2$, so the roots have modulus $1$ and arguments $\frac\pi4$ and $\frac{5\pi}4$: $z = \pm\frac{\sqrt2}{2}(1 + i)$. Indeed $\frac12(1 + i)^2 = \frac12(2i) = i$.</div></details></li>
-<li>Write $-64$ in polar form and find the modulus and arguments of the six solutions of $z^6 = -64$. <details><summary>Answer</summary><div>$-64 = 64(\cos\pi + i\sin\pi)$. The roots have modulus $64^{1/6} = 2$ and arguments $\frac{\pi + 2k\pi}{6}$: $\frac\pi6, \frac\pi2, \frac{5\pi}6, \frac{7\pi}6, \frac{3\pi}2, \frac{11\pi}6$.</div></details></li>
-<li>Are any of the six roots real? Why should we expect this? <details><summary>Answer</summary><div>None of the arguments is $0$ or $\pi$, so none is real. This matches the fact that $x^6 \ge 0$ for every real $x$.</div></details></li>
-<li>Write the roots with arguments $\frac\pi2$ and $\frac\pi6$ in the form $a + bi$, and check one. <details><summary>Answer</summary><div>$2i$ and $\sqrt3 + i$. Check: $(2i)^6 = 64i^6 = 64\cdot(-1) = -64$.</div></details></li>
+<li>Solve $z^2 = -1$ and $z^4 = 1$ by factoring.</li>
+<li>Plot the four solutions of $z^4 = 1$. What are their moduli and arguments?</li>
+<li>Solve $z^2 = i$ with the root formula, and check one root by squaring.</li>
+<li>Write $-64$ in polar form and find the modulus and arguments of the six solutions of $z^6 = -64$.</li>
+<li>Are any of the six roots real? Why should we expect this?</li>
+<li>Write the roots with arguments $\frac\pi2$ and $\frac\pi6$ in the form $a + bi$, and check one of them by raising it to the sixth power.</li>
 </ol></div>
 </div>
 <div class="section"><h3>Euler's Formula</h3>
@@ -127,12 +127,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What does $e^{x + iy}$ look like as $x$ and $y$ vary?</b></p>
 <ol>
-<li>Compute $e^{i\pi/2}$, $e^{i\pi}$, and $e^{2\pi i}$. <details><summary>Answer</summary><div>$i$, $-1$, and $1$.</div></details></li>
-<li>As $y$ goes from $0$ to $2\pi$, where does the point $e^{iy}$ move? <details><summary>Answer</summary><div>Once around the unit circle counterclockwise, starting and ending at $1$.</div></details></li>
-<li>What are the modulus and an argument of $e^{x + iy}$? <details><summary>Answer</summary><div>Modulus $e^x$ and argument $y$.</div></details></li>
-<li>Write $e^{\ln 2 + i\pi/3}$ in the form $a + bi$. <details><summary>Answer</summary><div>$2\bigl(\cos\frac\pi3 + i\sin\frac\pi3\bigr) = 1 + \sqrt3\,i$.</div></details></li>
-<li>Show that $e^{z + 2\pi i} = e^z$ for every complex $z$. How does this differ from the real function $e^x$? <details><summary>Answer</summary><div>$e^{z + 2\pi i} = e^z e^{2\pi i} = e^z\cdot 1$. So $e^z$ is periodic and not one-to-one, while the real $e^x$ is one-to-one.</div></details></li>
-<li>Expand both sides of $e^{i(\alpha + \beta)} = e^{i\alpha}e^{i\beta}$ and compare real parts. Here $\alpha$ and $\beta$ are real. <details><summary>Answer</summary><div>The left side has real part $\cos(\alpha + \beta)$. The right side is $(\cos\alpha + i\sin\alpha)(\cos\beta + i\sin\beta)$, with real part $\cos\alpha\cos\beta - \sin\alpha\sin\beta$. This is the addition formula for cosine.</div></details></li>
+<li>Compute $e^{i\pi/2}$, $e^{i\pi}$, and $e^{2\pi i}$.</li>
+<li>As $y$ goes from $0$ to $2\pi$, where does the point $e^{iy}$ move?</li>
+<li>What are the modulus and an argument of $e^{x + iy}$? <details><summary>Hint</summary><div>Write $e^{x + iy} = e^xe^{iy}$.</div></details></li>
+<li>Write $e^{\ln 2 + i\pi/3}$ in the form $a + bi$.</li>
+<li>Show that $e^{z + 2\pi i} = e^z$ for every complex $z$. How does this differ from the real function $e^x$?</li>
+<li>Expand both sides of $e^{i(\alpha + \beta)} = e^{i\alpha}e^{i\beta}$ and compare real parts. Here $\alpha$ and $\beta$ are real.</li>
 </ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>

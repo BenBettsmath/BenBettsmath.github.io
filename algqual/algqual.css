@@ -48,8 +48,3 @@ p, li { line-height: 1.65; }
 
 .q-seq { margin: 0.5em 0 0 1.3em; padding: 0; color: #5b625c; font-size: 0.95em; line-height: 1.45; }
 .q-seq li { margin: 0.2em 0; }
-
-/* What can we slip into the symbol: instances from the easiest case up */
-.thm-block.slip { border-color: #2d8a8a; background: #f1f8f8; font-size: 0.95em; }
-.thm-block.slip ol, .thm-block.slip ul { margin: 0.3em 0 0.3em 1.3em; padding: 0; }
-.thm-block.slip li { margin: 0.25em 0; }

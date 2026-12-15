@@ -51,11 +51,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>What vector function traces the curve where the cylinder $x^2 + y^2 = 4$ meets the plane $y + z = 3$?</b></p>
 <ol>
-<li>Parametrize the circle $x^2 + y^2 = 4$ in the $xy$-plane. <details><summary>Answer</summary><div>$x = 2\cos t$, $y = 2\sin t$, $0 \le t \le 2\pi$.</div></details></li>
-<li>Every point of the curve lies on the cylinder. What does that say about its $x$ and $y$? <details><summary>Answer</summary><div>They satisfy $x^2 + y^2 = 4$, so we can use the $x$ and $y$ of step 1. The curve lies directly above or below that circle.</div></details></li>
-<li>Use the plane to find $z$, and write $\vec r(t)$. <details><summary>Answer</summary><div>$z = 3 - y = 3 - 2\sin t$, so $\vec r(t) = \langle 2\cos t,\ 2\sin t,\ 3 - 2\sin t\rangle$, $0 \le t \le 2\pi$.</div></details></li>
-<li>Find the highest and lowest points of the curve. <details><summary>Answer</summary><div>$z$ is largest, $5$, at $t = \frac{3\pi}2$, the point $(0, -2, 5)$. It is smallest, $1$, at $t = \frac\pi2$, the point $(0, 2, 1)$.</div></details></li>
-<li>Do the same for the dome $z = 1 - x^2 - y^2$ and the vertical plane $y = x$. <details><summary>Answer</summary><div>Take $x = t$. Then $y = t$ and $z = 1 - 2t^2$, so $\vec r(t) = \langle t, t, 1 - 2t^2\rangle$, a parabola in the plane $y = x$.</div></details></li>
+<li>Parametrize the circle $x^2 + y^2 = 4$ in the $xy$-plane.</li>
+<li>Every point of the curve lies on the cylinder. What does that say about its $x$ and $y$?</li>
+<li>Use the plane to find $z$, and write $\vec r(t)$.</li>
+<li>Find the highest and lowest points of the curve.</li>
+<li>Find a vector function for the curve where the paraboloid $z = 1 - x^2 - y^2$ meets the vertical plane $y = x$.</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="curveIntersect"></canvas></div>
@@ -80,12 +80,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Which way is the curve $\vec r(t) = \langle t, t^2, t^3\rangle$ heading at $t = 1$, and what is its tangent line there?</b></p>
 <ol>
-<li>Differentiate the line $\vec r(t) = \langle 1, 2, 3\rangle + t\langle 4, 5, 6\rangle$. <details><summary>Answer</summary><div>$\vec r\,'(t) = \langle 4, 5, 6\rangle$, the direction vector of the line.</div></details></li>
-<li>Differentiate the circle $\vec r(t) = \langle \cos t, \sin t, 0\rangle$ and evaluate at $t = \frac\pi2$. <details><summary>Answer</summary><div>$\vec r\,'(t) = \langle -\sin t, \cos t, 0\rangle$, which is $\langle -1, 0, 0\rangle$ at the point $(0, 1, 0)$. At the top of the circle the point moves left, perpendicular to the radius.</div></details></li>
-<li>Differentiate $\vec r(t) = \langle t, t^2, t^3\rangle$ and evaluate at $t = 1$. <details><summary>Answer</summary><div>$\vec r\,'(t) = \langle 1, 2t, 3t^2\rangle$, which is $\langle 1, 2, 3\rangle$ at the point $(1, 1, 1)$.</div></details></li>
-<li>Write the tangent line and the unit tangent vector at $t = 1$. <details><summary>Answer</summary><div>With parameter $s$, the tangent line is $\langle 1, 1, 1\rangle + s\langle 1, 2, 3\rangle$, and $\vec T(1) = \frac{1}{\sqrt{14}}\langle 1, 2, 3\rangle$.</div></details></li>
-<li>For the circle $\vec r\,'(t) \perp \vec r(t)$. Is $\vec r\,'(1) \perp \vec r(1)$ for $\langle t, t^2, t^3\rangle$? <details><summary>Answer</summary><div>No. $\vec r(1)\cdot\vec r\,'(1) = 1 + 2 + 3 = 6$. The theorem needs $|\vec r(t)|$ constant, and here $|\vec r(t)|^2 = t^2 + t^4 + t^6$ changes.</div></details></li>
-<li>The curve $\vec r(t) = \langle \frac35\cos t, \frac35\sin t, \frac45\rangle$ is a circle on the unit sphere. Check that $\vec r\,' \perp \vec r$, and say why the theorem predicts it. <details><summary>Answer</summary><div>$\vec r\,'(t) = \langle -\frac35\sin t, \frac35\cos t, 0\rangle$, and $\vec r\cdot\vec r\,' = -\frac{9}{25}\cos t\sin t + \frac{9}{25}\sin t\cos t = 0$. The theorem applies because $|\vec r(t)|^2 = \frac{9}{25} + \frac{16}{25} = 1$ is constant.</div></details></li>
+<li>Differentiate the line $\vec r(t) = \langle 1, 2, 3\rangle + t\langle 4, 5, 6\rangle$.</li>
+<li>Differentiate the circle $\vec r(t) = \langle \cos t, \sin t, 0\rangle$ and evaluate at $t = \frac\pi2$.</li>
+<li>Differentiate $\vec r(t) = \langle t, t^2, t^3\rangle$ and evaluate at $t = 1$.</li>
+<li>Write the tangent line and the unit tangent vector at $t = 1$.</li>
+<li>For the circle of step 2, $\vec r\,'(t) \perp \vec r(t)$. Is $\vec r\,'(1) \perp \vec r(1)$ for $\vec r(t) = \langle t, t^2, t^3\rangle$? Why does the theorem not apply?</li>
+<li>The curve $\vec r(t) = \langle \frac35\cos t, \frac35\sin t, \frac45\rangle$ is a circle on the unit sphere. Check that $\vec r\,' \perp \vec r$, and say why the theorem predicts it.</li>
 </ol></div>
 
 <p><b>Integral.</b> $\displaystyle \int_a^b \vec r(t)\,dt = \langle \int_a^b f\,dt,\ \int_a^b g\,dt,\ \int_a^b h\,dt\rangle.$</p>
@@ -100,11 +100,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How long is the curve $\vec r(t) = \langle 2t, t^2, \frac13 t^3\rangle$ from $t = 0$ to $t = 3$?</b></p>
 <ol>
-<li>Find the length of the segment $\vec r(t) = t\langle 1, 2, 2\rangle$, $0 \le t \le 1$, with the arc length integral. <details><summary>Answer</summary><div>$|\vec r\,'(t)| = |\langle 1, 2, 2\rangle| = 3$ is constant, so $L = \int_0^1 3\,dt = 3$.</div></details></li>
-<li>For $\vec r(t) = \langle 2t, t^2, \frac13 t^3\rangle$, find $\vec r\,'(t)$ and simplify the speed $|\vec r\,'(t)|$. <details><summary>Answer</summary><div>$\vec r\,'(t) = \langle 2, 2t, t^2\rangle$ and $|\vec r\,'(t)|^2 = 4 + 4t^2 + t^4 = (t^2 + 2)^2$, so the speed is $t^2 + 2$.</div></details></li>
-<li>Find the length from $t = 0$ to $t = 3$. <details><summary>Answer</summary><div>$L = \int_0^3 (t^2 + 2)\,dt = 9 + 6 = 15$.</div></details></li>
-<li>Find the arc-length function $s(t)$ measured from $t = 0$. How far has the point traveled at $t = 1$? <details><summary>Answer</summary><div>$s(t) = \int_0^t (u^2 + 2)\,du = \frac{t^3}{3} + 2t$, so $s(1) = \frac73$.</div></details></li>
-<li>Compare $L$ with the straight-line distance from $\vec r(0)$ to $\vec r(3)$. <details><summary>Answer</summary><div>$\vec r(0) = (0, 0, 0)$ and $\vec r(3) = (6, 9, 9)$, at distance $\sqrt{36 + 81 + 81} = \sqrt{198} \approx 14.07$. The curve is longer than the chord, as it must be.</div></details></li>
+<li>Find the length of the segment $\vec r(t) = t\langle 1, 2, 2\rangle$, $0 \le t \le 1$, with the arc length integral.</li>
+<li>For $\vec r(t) = \langle 2t, t^2, \frac13 t^3\rangle$, find $\vec r\,'(t)$ and simplify the speed $|\vec r\,'(t)|$.</li>
+<li>Find the length from $t = 0$ to $t = 3$.</li>
+<li>Find the arc-length function $s(t)$ measured from $t = 0$. How far has the point traveled at $t = 1$?</li>
+<li>Compare $L$ with the straight-line distance from $\vec r(0)$ to $\vec r(3)$.</li>
 </ol></div>
 
 <p><b>Curvature.</b> The curvature $\kappa$ measures how fast the unit tangent direction turns per unit of arc length. A line has $\kappa = 0$, and a circle of radius $R$ has $\kappa = 1/R$, so $1/\kappa$ is the radius of the best-fitting circle.</p>
@@ -119,20 +119,20 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>Where does the ellipse $\frac{x^2}{4} + y^2 = 1$ bend most sharply, and where least?</b></p>
 <ol>
-<li>What are the curvatures of a line, of a circle of radius $2$, and of a circle of radius $\frac12$? <details><summary>Answer</summary><div>$0$, $\frac12$, and $2$.</div></details></li>
-<li>Before computing, guess where the ellipse bends most sharply. <details><summary>Answer</summary><div>At the ends of the long axis, $(\pm 2, 0)$, where the ellipse turns around quickly. It is flattest at $(0, \pm 1)$.</div></details></li>
-<li>Write the ellipse as $\vec r(t) = \langle 2\cos t, \sin t, 0\rangle$ and compute $\vec r\,'$, $\vec r\,''$, and $\vec r\,'\times\vec r\,''$. <details><summary>Answer</summary><div>$\vec r\,' = \langle -2\sin t, \cos t, 0\rangle$, $\vec r\,'' = \langle -2\cos t, -\sin t, 0\rangle$, and $\vec r\,'\times\vec r\,'' = \langle 0, 0, 2\sin^2 t + 2\cos^2 t\rangle = \langle 0, 0, 2\rangle$.</div></details></li>
-<li>Find $\kappa(t)$. <details><summary>Answer</summary><div>$\kappa(t) = \dfrac{2}{(4\sin^2 t + \cos^2 t)^{3/2}}$.</div></details></li>
-<li>Find the curvature, the radius of curvature, and the center of the osculating circle at $(2, 0)$ and at $(0, 1)$. <details><summary>Answer</summary><div>At $(2, 0)$, $t = 0$ and $\kappa = 2$. The radius is $\frac12$ and $\vec N = \langle -1, 0, 0\rangle$, so the center is $(\frac32, 0)$. At $(0, 1)$, $t = \frac\pi2$ and $\kappa = \frac28 = \frac14$. The radius is $4$ and $\vec N = \langle 0, -1, 0\rangle$, so the center is $(0, -3)$. This confirms the guess.</div></details></li>
+<li>What are the curvatures of a line, of a circle of radius $2$, and of a circle of radius $\frac12$?</li>
+<li>Before computing, guess where the ellipse bends most sharply.</li>
+<li>Write the ellipse as $\vec r(t) = \langle 2\cos t, \sin t, 0\rangle$ and compute $\vec r\,'$, $\vec r\,''$, and $\vec r\,'\times\vec r\,''$.</li>
+<li>Find $\kappa(t)$.</li>
+<li>Find the curvature, the radius of curvature, and the center of the osculating circle at $(2, 0)$ and at $(0, 1)$.</li>
 </ol></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>How does the curvature of the helix $\vec r(t) = \langle a\cos t, a\sin t, bt\rangle$, with $a &gt; 0$, depend on its radius $a$ and its rate of climb $b$?</b></p>
 <ol>
-<li>What is the curvature when $b = 0$? <details><summary>Answer</summary><div>The curve is the circle of radius $a$, so $\kappa = \frac1a$.</div></details></li>
-<li>Before computing, guess whether the curvature goes up or down as $b$ grows. <details><summary>Answer</summary><div>Down. The helix still goes around once per turn, but it travels farther while doing so, so it turns less per unit of length.</div></details></li>
-<li>Compute $\vec r\,'$, $\vec r\,''$, $\vec r\,'\times\vec r\,''$, and their lengths. <details><summary>Answer</summary><div>$\vec r\,' = \langle -a\sin t, a\cos t, b\rangle$ with $|\vec r\,'| = \sqrt{a^2 + b^2}$, $\vec r\,'' = \langle -a\cos t, -a\sin t, 0\rangle$, and $\vec r\,'\times\vec r\,'' = \langle ab\sin t, -ab\cos t, a^2\rangle$ with length $a\sqrt{a^2 + b^2}$.</div></details></li>
-<li>Find $\kappa$. <details><summary>Answer</summary><div>$\kappa = \dfrac{a\sqrt{a^2 + b^2}}{(a^2 + b^2)^{3/2}} = \dfrac{a}{a^2 + b^2}$. For $b = 0$ this is $\frac1a$, and as $b \to \infty$ it tends to $0$.</div></details></li>
-<li>Compare the radius of curvature with the radius $a$ of the cylinder. <details><summary>Answer</summary><div>$\rho = \dfrac{a^2 + b^2}{a} \ge a$, with equality only for $b = 0$. The osculating circle is larger than the circle the helix winds around.</div></details></li>
+<li>What is the curvature when $b = 0$?</li>
+<li>Before computing, guess whether the curvature goes up or down as $b$ grows.</li>
+<li>Compute $\vec r\,'$, $\vec r\,''$, $\vec r\,'\times\vec r\,''$, and their lengths.</li>
+<li>Find $\kappa$.</li>
+<li>Compare the radius of curvature with the radius $a$ of the cylinder.</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="osculating"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="osculatingEllipse"></canvas></div>
@@ -152,11 +152,11 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>A car drives around a circular track of radius $1$ while speeding up, with position $\vec r(t) = \langle \cos(t^2), \sin(t^2), 0\rangle$ for $t &gt; 0$. Which part of its acceleration speeds it up, and which part turns it?</b></p>
 <ol>
-<li>Straight motion first. For $\vec r(t) = \langle t^2, 0, 0\rangle$ with $t &gt; 0$, find $\vec a$, $a_T$, and $a_N$. <details><summary>Answer</summary><div>$\vec v = \langle 2t, 0, 0\rangle$ and $\vec a = \langle 2, 0, 0\rangle$, which points along the motion. So $a_T = 2$ and $a_N = 0$.</div></details></li>
-<li>Steady motion around the circle, $\vec r(t) = \langle \cos t, \sin t, 0\rangle$. Find $\vec a$, $a_T$, and $a_N$. <details><summary>Answer</summary><div>The speed is constantly $1$, so $a_T = 0$. Here $\vec a = -\vec r$ points to the center, and $a_N = |\vec a| = 1$, which is $v^2/R$ with $v = R = 1$.</div></details></li>
-<li>For the car, find $\vec v$ and the speed. <details><summary>Answer</summary><div>$\vec v = 2t\langle -\sin(t^2), \cos(t^2), 0\rangle$, with speed $2t$.</div></details></li>
-<li>Find $a_T$ and $a_N$ from their meanings, without the formulas. <details><summary>Answer</summary><div>$a_T = \dfrac{d}{dt}(2t) = 2$. The track has $\kappa = 1$, so $a_N = \kappa|\vec v|^2 = 4t^2$.</div></details></li>
-<li>Compute $\vec a$ and check that $|\vec a|^2 = a_T^2 + a_N^2$. <details><summary>Answer</summary><div>$\vec a = 2\langle -\sin(t^2), \cos(t^2), 0\rangle - 4t^2\langle \cos(t^2), \sin(t^2), 0\rangle$. The first term points along $\vec T$ and the second toward the center. Then $|\vec a|^2 = 4 + 16t^4 = a_T^2 + a_N^2$.</div></details></li>
+<li>Straight motion first. For $\vec r(t) = \langle t^2, 0, 0\rangle$ with $t &gt; 0$, find $\vec a$, $a_T$, and $a_N$.</li>
+<li>Steady motion around the circle, $\vec r(t) = \langle \cos t, \sin t, 0\rangle$. Find $\vec a$, $a_T$, and $a_N$.</li>
+<li>For the car, find $\vec v$ and the speed.</li>
+<li>Find $a_T$ as the rate of change of the speed, and $a_N$ from the curvature of the track and the speed.</li>
+<li>Compute $\vec a$ and check that $|\vec a|^2 = a_T^2 + a_N^2$.</li>
 </ol></div>
 
 <p><b>Projectile motion.</b> In the plane, with $g \approx 9.8$ m/s$^2$ the acceleration due to gravity, $\vec a = -g\hat\jmath$. Integrate twice, using the initial values $\vec r(0)$ and $\vec v(0)$.</p>
@@ -168,12 +168,12 @@ window.MathJax = {
 <div class="ladder"><div class="ladder-name">Build it up</div>
 <p><b>A ball is thrown from a height of $2$ m with speed $14$ m/s at angle $30^\circ$ above the horizontal. Where does it land? Take $g = 9.8$ m/s$^2$.</b></p>
 <ol>
-<li>One dimension first. A ball is thrown straight up at $7$ m/s from a height of $2$ m. Integrate $y'' = -9.8$ twice. <details><summary>Answer</summary><div>$y'(t) = 7 - 9.8t$ and $y(t) = 2 + 7t - 4.9t^2$.</div></details></li>
-<li>Write the initial velocity vector of the thrown ball. <details><summary>Answer</summary><div>$\vec v(0) = \langle 14\cos 30^\circ, 14\sin 30^\circ\rangle = \langle 7\sqrt3, 7\rangle$.</div></details></li>
-<li>Integrate $\vec a = \langle 0, -9.8\rangle$ twice, using $\vec v(0)$ and $\vec r(0) = \langle 0, 2\rangle$. <details><summary>Answer</summary><div>$\vec v(t) = \langle 7\sqrt3, 7 - 9.8t\rangle$ and $\vec r(t) = \langle 7\sqrt3\,t,\ 2 + 7t - 4.9t^2\rangle$. The vertical part is the motion of step 1.</div></details></li>
-<li>Find the maximum height. <details><summary>Answer</summary><div>$y'(t) = 0$ at $t = \frac57$ s, where $y = 2 + 5 - 2.5 = 4.5$ m.</div></details></li>
-<li>Find when and where the ball lands. <details><summary>Answer</summary><div>The positive root of $2 + 7t - 4.9t^2 = 0$ is $t \approx 1.67$ s. Then $x = 7\sqrt3\,t \approx 20.3$ m.</div></details></li>
-<li>Why does the range formula give a different answer? <details><summary>Answer</summary><div>$R = v_0^2\sin 2\alpha/g = 196\sin 60^\circ/9.8 \approx 17.3$ m assumes the ball lands at its launch height. Here it lands $2$ m below its launch height, stays in the air longer, and travels about $3$ m farther.</div></details></li>
+<li>One dimension first. A ball is thrown straight up at $7$ m/s from a height of $2$ m. Integrate $y'' = -9.8$ twice.</li>
+<li>Write the initial velocity vector of the thrown ball.</li>
+<li>Integrate $\vec a = \langle 0, -9.8\rangle$ twice, using $\vec v(0)$ and $\vec r(0) = \langle 0, 2\rangle$.</li>
+<li>Find the maximum height.</li>
+<li>Find when and where the ball lands.</li>
+<li>Compute the range formula $R = v_0^2\sin 2\alpha/g$ for this throw. Why does it give a different answer?</li>
 </ol></div>
 <div class="fig-inline-canvas"><canvas data-fig="projectile"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="projectileTNa"></canvas></div>
 </div>
