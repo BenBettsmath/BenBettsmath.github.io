@@ -44,15 +44,6 @@ window.MathJax = {
 <p><b>Circle of radius $r$ centered at $(h,k)$.</b> $\;x = h + r\cos t,\ y = k + r\sin t,\ 0 \le t \le 2\pi.$ Cosine and sine trace the unit circle, the factor $r$ scales it, and adding $(h, k)$ shifts the center.</p>
 
 <p><b>Line segment from $(x_0, y_0)$ to $(x_1, y_1)$.</b> $\;x = x_0 + (x_1-x_0)t,\ y = y_0 + (y_1-y_0)t,\ 0 \le t \le 1.$ The point starts at $(x_0, y_0)$ and moves toward $(x_1, y_1)$, with $t$ the fraction of the trip completed.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we parametrize the ellipse $\frac{x^2}{4} + \frac{y^2}{9} = 1$ so that it is traced once clockwise, starting at $(0, 3)$?</b> The equation fixes only the shape. A parametrization also fixes a starting point and a direction.</p>
-<ol>
-<li>Parametrize the unit circle $x^2 + y^2 = 1$ once counterclockwise, starting at $(1, 0)$.</li>
-<li>The ellipse equation says $\left(\frac x2\right)^2 + \left(\frac y3\right)^2 = 1$. Which choice of $x$ and $y$ makes $\frac x2$ and $\frac y3$ the cosine and sine of step 1?</li>
-<li>Where does the parametrization of step 2, with $0 \le t \le 2\pi$, start, and which way does it go?</li>
-<li>Swap the roles of cosine and sine, $x = 2\sin t$, $y = 3\cos t$, $0 \le t \le 2\pi$. Where does it start, and which way does it go? Does it answer the question?</li>
-<li>Eliminate the parameter from step 2 and from step 4. What is lost?</li>
-</ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="cycloid"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="astroid"></canvas></div>
 </div>
@@ -66,40 +57,22 @@ window.MathJax = {
 <div class="formula">$\displaystyle \frac{d^2y}{dx^2} = \frac{\frac{d}{dt}\!\left(\frac{dy}{dx}\right)}{dx/dt}.$</div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The second derivative is <em>not</em> $\dfrac{d^2y/dt^2}{d^2x/dt^2}$. Differentiate the slope $\dfrac{dy}{dx}$ with respect to $t$, then divide by $\dfrac{dx}{dt}$ once more.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Where is the curve $x = t^2$, $y = t^3 - 3t$ concave up?</b></p>
-<ol>
-<li>Warm-up. For $x = t$, $y = t^3 - 3t$ the curve is the graph $y = x^3 - 3x$. Find $dy/dx$ and $d^2y/dx^2$.</li>
-<li>Now take $x = t^2$, $y = t^3 - 3t$. Find $dx/dt$, $dy/dt$, and $dy/dx$.</li>
-<li>Where is the tangent horizontal, and where is it vertical?</li>
-<li>Differentiate the slope $\dfrac{dy}{dx}$ with respect to $t$.</li>
-<li>Step 4 measures how fast the slope changes per unit of $t$. Concavity asks how fast it changes per unit of $x$. Convert, and find $d^2y/dx^2$.</li>
-<li>Where is the curve concave up? Compare the value at $t = 1$ with the wrong guess $\dfrac{d^2y/dt^2}{d^2x/dt^2}$.</li>
-</ol></div>
+
 <p><b>Arc length.</b> If $f'$ and $g'$ are continuous on $[\alpha, \beta]$ and the curve is traced once as $t$ runs from $\alpha$ to $\beta$, then</p>
 <div class="formula">$\displaystyle L = \int_{\alpha}^{\beta} \sqrt{\left(\tfrac{dx}{dt}\right)^2 + \left(\tfrac{dy}{dt}\right)^2}\,dt.$</div>
 <p><em>Why.</em> This is Pythagoras on a tiny step. The legs are $dx$ and $dy$, so $ds^2 = dx^2 + dy^2 = \bigl((dx/dt)^2 + (dy/dt)^2\bigr)\,dt^2$, and adding up the lengths of all the steps gives the integral. The curve must be traced once, since any piece traced twice is counted twice.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How long is the astroid $x = \cos^3 t$, $y = \sin^3 t$, $0 \le t \le 2\pi$?</b></p>
-<ol>
-<li>Find the length of the segment from $(0, 0)$ to $(3, 4)$ by Pythagoras. Then parametrize it as $x = 3t$, $y = 4t$, $0 \le t \le 1$, and use the arc length integral.</li>
-<li>Use the integral for the circle $x = \cos t$, $y = \sin t$, first on $0 \le t \le 2\pi$ and then on $0 \le t \le 4\pi$. Which answer is the length of the circle?</li>
-<li>For the astroid, find $dx/dt$ and $dy/dt$, and simplify $\sqrt{(dx/dt)^2 + (dy/dt)^2}$.</li>
-<li>Why is $\int_0^{2\pi} 3\sin t\cos t\,dt = 0$ not the length?</li>
-<li>Use the symmetry of the astroid to find its length.</li>
-</ol></div>
 
 <p><b>Area under a parametric curve.</b> If the curve is traversed left to right as $t$ runs from $\alpha$ to $\beta$, with $y \ge 0$, then</p>
 <div class="formula">$\displaystyle A = \int_{\alpha}^{\beta} y\,\frac{dx}{dt}\,dt.$</div>
 <p><em>Why.</em> This is the familiar $A = \int y\,dx$, a stack of thin vertical strips of height $y$ and width $dx$, with the width rewritten along the curve as $dx = (dx/dt)\,dt$.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the area under one arch of the cycloid $x = t - \sin t$, $y = 1 - \cos t$?</b></p>
-<ol>
-<li>For $x = t$, $y = f(t)$ with $a \le t \le b$, what does $\int_a^b y\,\frac{dx}{dt}\,dt$ become?</li>
-<li>For the upper half of the unit circle, $x = \cos t$, $y = \sin t$, $0 \le t \le \pi$, compute $\int_0^\pi y\,\frac{dx}{dt}\,dt$. Why is the sign wrong?</li>
-<li>Does the cycloid move left to right, and which $t$-interval traces one arch?</li>
-<li>Compute the area.</li>
-<li>The arch fits in a box of width $2\pi$ and height $2$. What fraction of the box does it fill?</li>
+<p><b>Let $C$ be the cycloid $x = t - \sin t$, $y = 1 - \cos t$, $0 \le t \le 2\pi$, traced by a point on a wheel of radius $1$ rolling along the $x$-axis.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>Plot the points of $C$ at $t = 0, \tfrac\pi2, \pi, \tfrac{3\pi}2, 2\pi$, and sketch $C$.</li>
+<li><span class="pl">(b)</span> Find $\dfrac{dy}{dx}$. Where is the tangent line horizontal? What happens at $t = 0$ and $t = 2\pi$?</li>
+<li><span class="pl">(c)</span> Find $\dfrac{d^2y}{dx^2}$. Where is $C$ concave up, and where concave down?</li>
+<li><span class="pl">(d)</span> Find the length of $C$. <details><summary>Hint</summary><div>$1 - \cos t = 2\sin^2(t/2)$.</div></details></li>
+<li><span class="pl">(e)</span> Find the area under $C$, and compare it with the area of the rectangle $[0, 2\pi]\times[0, 2]$.</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="lissajousTangent"></canvas></div>
@@ -121,15 +94,7 @@ window.MathJax = {
   <li>Archimedean spiral. $r = k\theta$.</li>
 </ul>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What does the curve $r = 1 + 2\cos\theta$ look like, and where is its inner loop?</b></p>
-<ol>
-<li>Convert $(x, y) = (-1, 1)$ to polar coordinates with $r &gt; 0$. Is $\theta = \tan^{-1}(-1)$ correct?</li>
-<li>Write the same point with a negative $r$.</li>
-<li>Make a table of $r = 1 + 2\cos\theta$ at $\theta = 0, \frac\pi2, \frac{2\pi}3, \pi, \frac{4\pi}3, \frac{3\pi}2$.</li>
-<li>For which $\theta$ is $r &lt; 0$, and where do those points land? Locate $(r, \theta) = (-1, \pi)$.</li>
-<li>Sketch the curve.</li>
-</ol></div>
+
 <div class="fig-inline-canvas"><canvas data-fig="cardioid"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="rose"></canvas></div>
 <div class="fig-inline-canvas"><canvas data-fig="lemniscate"></canvas></div>
 <div class="fig-inline-canvas"><canvas data-fig="spiral"></canvas></div>
@@ -138,15 +103,6 @@ window.MathJax = {
 
 <p class="part"><span class="dimtag">1D in 2D</span><b>Tangent line.</b> A polar curve is parametric, $x = r\cos\theta$ and $y = r\sin\theta$ with parameter $\theta$. The product rule and the slope rule of 10.2 give</p>
 <div class="formula">$\displaystyle \frac{dy}{dx} = \frac{dy/d\theta}{dx/d\theta} = \frac{(dr/d\theta)\sin\theta + r\cos\theta}{(dr/d\theta)\cos\theta - r\sin\theta}.$</div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Where does the cardioid $r = 1 + \cos\theta$ have horizontal or vertical tangent lines?</b></p>
-<ol>
-<li>For the circle $r = 2$, write $x$ and $y$ as functions of $\theta$, and find the slope at $\theta = \frac\pi4$.</li>
-<li>Write the cardioid in parametric form.</li>
-<li>Find $dy/d\theta$ and $dx/d\theta$, and factor them. <details><summary>Hint</summary><div>In $dy/d\theta$, replace $\sin^2\theta$ by $1 - \cos^2\theta$ and factor the result as a quadratic in $\cos\theta$.</div></details></li>
-<li>Find the horizontal and vertical tangents for $0 \le \theta &lt; 2\pi$, leaving out any $\theta$ where both derivatives vanish.</li>
-<li>At $\theta = \pi$ both derivatives vanish. Where is that point? Find the limit of $dy/dx$ as $\theta \to \pi$, and describe what the curve does there.</li>
-</ol></div>
 
 <p><b>Area.</b> The region swept out by $r = f(\theta)$ from $\theta = \alpha$ to $\theta = \beta$ has area</p>
 <div class="formula">$\displaystyle A = \tfrac12\int_{\alpha}^{\beta} r^2\,d\theta.$</div>
@@ -164,14 +120,14 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p><b>Limits for loops and petals.</b> Integrate over exactly the $\theta$ range that traces the piece once. One petal of $r=\cos 3\theta$ runs from $\theta=-\tfrac\pi6$ to $\tfrac\pi6$ where $r\ge0$, and integrating from $0$ to $2\pi$ overcounts or undercounts. When two polar curves meet, solving $f(\theta)=g(\theta)$ can miss crossings at the pole or at points written with different $(r,\theta)$ labels, so sketch the curves before setting limits.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the area inside the inner loop of $r = 1 + 2\cos\theta$?</b> The curve is sketched in 10.3.</p>
-<ol>
-<li>Use $A = \frac12\int r^2\,d\theta$ to find the area of a quarter of the unit disk.</li>
-<li>Which $\theta$-interval traces the circle $r = 2\cos\theta$ once? Find the area it encloses, and compare with $\frac12\int_0^{2\pi} r^2\,d\theta$.</li>
-<li>Which $\theta$-interval traces the inner loop of $r = 1 + 2\cos\theta$ once?</li>
-<li>On that interval $r$ is negative. Why can we still use $\frac12 r^2\,d\theta$?</li>
-<li>Compute the area inside the inner loop.</li>
-<li>The outer loop is traced for $-\frac{2\pi}3 \le \theta \le \frac{2\pi}3$. Find the area it encloses and the area between the two loops. Why is $\frac12\int_0^{2\pi} r^2\,d\theta$ not the area between the loops?</li>
+<p><b>Let $C$ be the cardioid $r = 1 + \cos\theta$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>Find $r$ for $\theta = 0, \tfrac\pi2, \pi, \tfrac{3\pi}2$, and sketch $C$.</li>
+<li><span class="pl">(b)</span> Find an equation for $C$ in Cartesian coordinates.</li>
+<li><span class="pl">(c)</span> Find the points where the tangent line is horizontal, and those where it is vertical. <details><summary>Hint</summary><div>$\dfrac{dy}{d\theta} = (2\cos\theta - 1)(\cos\theta + 1)$.</div></details></li>
+<li><span class="pl">(d)</span> Find the area enclosed by $C$.</li>
+<li><span class="pl">(e)</span> Find the length of $C$, and compare it with the length of the cycloid in the previous block.</li>
+<li><span class="pl">(f)</span> Find the area inside $C$ and outside the circle $r = 1$.</li>
 </ol></div>
 </div>
 <div class="section"><h3>Worked example</h3>

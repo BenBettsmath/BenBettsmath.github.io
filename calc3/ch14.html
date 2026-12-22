@@ -50,14 +50,7 @@ window.MathJax = {
 
 <div class="fig-inline-canvas"><canvas data-fig="contourZoo"></canvas></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How does a contour map show where a surface is steep?</b></p>
-<ol>
-<li>Draw the level curves of the plane $f = x + y$ at $k = 0, 1, 2$. How far apart are they?</li>
-<li>Find the radii of the level circles $1 - x^2 - y^2 = k$ of the dome at $k = 0, \frac14, \frac12, \frac34$.</li>
-<li>Find the gaps between consecutive circles. Where is the dome steepest?</li>
-<li>Find the radii of the level circles of the cone $z = 1 - \sqrt{x^2 + y^2}$ at the same four heights, and the gaps between them. Where is the cone steepest?</li>
-</ol></div>
+
 <p class="part"><span class="dimtag">2D in 3D</span><b>Practice.</b> Sketch the level curves of $f = x^2 + 4y^2$ at $k = 1, 4, 9$ and say in which direction the contours are closest together. Find the domain of $f = \ln(y - x^2)$ and shade it.</p>
 </div>
 <div class="section"><h3>14.2 Limits and Continuity</h3>
@@ -68,15 +61,7 @@ window.MathJax = {
 
 <p>$f$ is continuous at $(a, b)$ when $\lim_{(x,y) \to (a,b)} f(x, y) = f(a, b)$. Polynomials and rational functions are continuous everywhere they're defined.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we decide whether $\lim_{(x,y)\to(0,0)} f(x, y)$ exists, for $f = \dfrac{x^2 - y^2}{x^2 + y^2}$ and for $g = \dfrac{x^2 y}{x^2 + y^2}$?</b></p>
-<ol>
-<li>One variable first. Does $\lim_{x\to 0} \dfrac{|x|}{x}$ exist?</li>
-<li>Approach the origin in $f$ along the $x$-axis and along the $y$-axis.</li>
-<li>Write $f$ in polar coordinates. How does this explain step 2?</li>
-<li>For $g$, approach along every line $y = mx$. Does this prove that the limit is $0$?</li>
-<li>Write $g$ in polar coordinates and finish.</li>
-</ol></div>
+
 <p class="part"><span class="dimtag">2D</span><b>Practice.</b> Use polar coordinates on $\lim_{(x,y)\to(0,0)} \dfrac{x^3 + y^3}{x^2 + y^2}$. Show $\lim_{(x,y)\to(0,0)} \dfrac{xy^3}{x^2 + y^6}$ does not exist even though every straight line gives $0$.</p>
 </div>
 <div class="section"><h3>14.3 Partial Derivatives</h3>
@@ -91,15 +76,7 @@ window.MathJax = {
 
 <div class="fig-inline-canvas"><canvas data-fig="contourRead"></canvas></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>At the point $(-\frac12, \frac12)$ of the dome $z = 1 - x^2 - y^2$, does the surface go uphill or downhill in the $x$ direction, and in the $y$ direction?</b></p>
-<ol>
-<li>One variable first. What are the slope and the concavity of $y = 1 - x^2$ at $x = -\frac12$?</li>
-<li>Freeze $y = \frac12$. Which curve is the trace, and what is its slope at $x = -\frac12$?</li>
-<li>Freeze $x = -\frac12$ and find $f_y$ at the point.</li>
-<li>Read the same signs off the contour map of level circles.</li>
-<li>Find $f_{xx}$ and $f_{yy}$ at $(-\frac12, \frac12)$. What do they say about the concavity of the two traces? Compare with step 1.</li>
-</ol></div>
+
 <p class="part"><span class="dimtag">1D in 3D</span><b>Practice.</b> Find $f_x$ and $f_y$ for $f = x^4 y^2 - 10x^2 y + 7y - 3$. For $f = e^x\sin y$ check that $f_{xy} = f_{yx}$.</p>
 </div>
 <div class="section"><h3>14.4 Tangent Planes and Linear Approximations</h3>
@@ -113,18 +90,6 @@ window.MathJax = {
 <p>Cut with $y = y_0$ to get the trace $z = f(x, y_0)$ whose tangent line is $z - z_0 = f_x(x - x_0)$. Cut with $x = x_0$ to get the other tangent line $z - z_0 = f_y(y - y_0)$. The plane containing both lines is given by the formula above. The linearization $L(x, y) = f(a, b) + f_x(a, b)(x - a) + f_y(a, b)(y - b)$ is the same plane written as a function. With $\Delta\vec x = \langle x - a, y - b\rangle$, when the error $f - L$ goes to zero faster than $|\Delta\vec x|$ we call $f$ <em>differentiable</em> at $(a, b)$.</p>
 
 <p class="part"><span class="dimtag">2D in 3D</span><b>Example.</b> At $(\tfrac12, \tfrac12)$ the dome has $f_x = f_y = -1$ and $z_0 = \tfrac12$, so the tangent plane is $z = \tfrac32 - x - y$. The dome bends down in every direction, so the plane sits above the surface and the linearization overestimates. A saddle bends up in one direction and down in another, so its tangent plane cuts through the surface and the estimate is too high in some directions and too low in others.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Which direction points straight out of a curved surface, and how does it give the tangent plane?</b> We answer the same question four times, for a line in the plane, a plane in space, a curve in the plane, and finally a curved surface.</p>
-<ol>
-<li>A line in the plane, $2x + 3y = 6$. Find a direction along the line from two of its points, and a vector perpendicular to it. How is that vector related to the equation?</li>
-<li>Let $(x_0, y_0)$ and $(x, y)$ be two points of the line $2x + 3y = 6$. Subtract their equations and write the result as a dot product. Why does this explain step 1?</li>
-<li>A plane in space, $2x + 3y + 6z = 6$. Guess a vector pointing straight out of it, and check it against two directions in the plane found from its intercepts.</li>
-<li>A curve in the plane, the level circle $x^2 + y^2 = \frac12$ of the dome, at $(\frac12, \frac12)$. Find a tangent direction and a perpendicular direction. Compare with the partial derivatives $\langle g_x, g_y\rangle$ of $g = x^2 + y^2$ at that point, and compare the partial derivatives of $2x + 3y$ with the vector of step 1.</li>
-<li>Test the pattern on a curve that is not a circle, $y = x^2$ at $(1, 1)$, written as $g(x, y) = 0$ with $g = x^2 - y$. Is $\langle g_x, g_y\rangle$ perpendicular to a tangent direction of the curve?</li>
-<li>A curved surface, the dome written as $F(x, y, z) = 1$ with $F = x^2 + y^2 + z$, at $(\frac12, \frac12, \frac12)$. Guess the normal from the pattern, and check it against the tangent lines of the traces in the planes $y = \frac12$ and $x = \frac12$.</li>
-<li>Write the tangent plane to the dome at $(\frac12, \frac12, \frac12)$.</li>
-<li>For a general graph $z = f(x, y)$ at $(x_0, y_0, z_0)$, find tangent directions of the traces in the planes $y = y_0$ and $x = x_0$, and take their cross product to get a normal. Recover the tangent plane formula. <details><summary>Hint</summary><div>Along the trace in the plane $y = y_0$, the slope is $f_x(x_0, y_0)$, so a step of $1$ in $x$ comes with a step of $f_x(x_0, y_0)$ in $z$.</div></details></li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>If $f_x$ and $f_y$ exist near a point and are <em>continuous</em> at that point, then $f$ is differentiable at that point. The existence of $f_x$ and $f_y$ at a point is not enough for differentiability of $f$ at that point, or even for continuity of $f$ there, since the partials only see the two directions along the axes. For $f(x,y)=\dfrac{xy}{x^2+y^2}$ with $f(0,0)=0$, both partials exist at the origin, yet $f$ is not even continuous there.</p></div>
 <p><b>Total differential.</b> The differential $dz = \dfrac{\partial z}{\partial x}\,dx + \dfrac{\partial z}{\partial y}\,dy$ estimates the change $\Delta z \approx dz$. Here $dz$ is how much we rise along the tangent plane and $\Delta z$ is how much we rise on the surface. The difference between them is of second order, and for the dome it's the overestimate from before.</p>
@@ -148,13 +113,14 @@ window.MathJax = {
 <div class="formula">$\dfrac{\partial z}{\partial x} = -\dfrac{F_x}{F_z},\qquad \dfrac{\partial z}{\partial y} = -\dfrac{F_y}{F_z}.$</div>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How fast does the height change for a walker on the dome $z = 1 - x^2 - y^2$, and how do we keep track of the terms when the position depends on two variables?</b></p>
-<ol>
-<li>One variable first. Differentiate $h(t) = (3t + 1)^2$.</li>
-<li>The walker follows $x = t$, $y = t^2$. Find $dz/dt$ at $t = \frac12$ with the chain rule, and check by substituting.</li>
-<li>The walker follows the level circle $x = \frac{1}{\sqrt2}\cos t$, $y = \frac{1}{\sqrt2}\sin t$. Find $dz/dt$, first without computing and then with the chain rule.</li>
-<li>Now let $x = st$ and $y = s - t$. Draw the tree diagram and find $\partial z/\partial s$ and $\partial z/\partial t$.</li>
-<li>Implicit differentiation. On the sphere $x^2 + y^2 + z^2 = 1$, find $\partial z/\partial x$ at $(\frac12, \frac12, \frac{1}{\sqrt2})$, and check with $z = \sqrt{1 - x^2 - y^2}$.</li>
+<p><b>Let $f(x, y) = 1 - x^2 - y^2$, whose graph is the dome, and let $P = (\tfrac12, \tfrac12, \tfrac12)$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>Slice the dome with the plane $y = \tfrac12$. Find the curve, and its slope at $x = \tfrac12$.</li>
+<li><span class="pl">(b)</span> <span class="dimtag">2D in 3D</span>Sketch the level curves $f = 0$, $f = \tfrac14$, $f = \tfrac12$, $f = \tfrac34$. Why do they get closer together away from the center?</li>
+<li><span class="pl">(c)</span> Find $f_x$ and $f_y$ at $(\tfrac12, \tfrac12)$, and compare $f_x$ with (a).</li>
+<li><span class="pl">(d)</span> Find the tangent plane to the dome at $P$, and use it to estimate $f(0.51, 0.49)$. Is the estimate too big or too small?</li>
+<li><span class="pl">(e)</span> <span class="dimtag">3D</span>Write the dome as the level surface $F(x, y, z) = x^2 + y^2 + z = 1$, and find the tangent plane at $P$ from $\nabla F$. Check that it agrees with (d).</li>
+<li><span class="pl">(f)</span> Write $x = s\cos t$, $y = s\sin t$. Find $\dfrac{\partial z}{\partial s}$ and $\dfrac{\partial z}{\partial t}$ with the chain rule, and explain why $\dfrac{\partial z}{\partial t} = 0$.</li>
 </ol></div>
 <p class="part"><span class="dimtag">1D in 3D</span><b>Practice.</b> For $z = x^2 y$ with $x = r\cos\theta$, $y = r\sin\theta$, find $\partial z/\partial\theta$. For $w = f(x, y)$ with $x = s + t$ and $y = s - t$, show $w_s + w_t = 2f_x$.</p>
 </div>
@@ -177,15 +143,6 @@ window.MathJax = {
 <p class="part"><span class="dimtag">2D</span><b>The gradient need not point at the origin.</b> For $f = x^2 + 3y^2$ the level curves are ellipses and $\nabla f = \langle 2x, 6y\rangle$. At $(1, 1)$ the gradient is $\langle 2, 6\rangle$ while the position vector is $\langle 1, 1\rangle$, and these are not parallel. The gradient is perpendicular to the level curve through the point, and it lines up with the position vector at every point only when the level curves are circles centered at the origin.</p>
 
 <div class="fig-inline-canvas"><canvas data-fig="gradPerpLevel"></canvas></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Standing at $(1, 1)$ on the bowl $z = x^2 + 3y^2$, in which direction is the bowl steepest, and is that the direction toward its bottom?</b></p>
-<ol>
-<li>One variable first. The slope of $y = x^2$ at $x = 1$ is $2$ moving right. What is it moving left?</li>
-<li>Find $\nabla f(1, 1)$ for $f = x^2 + 3y^2$, and the slopes in the $+x$ and $+y$ directions.</li>
-<li>Find the slope in the direction toward the origin. What goes wrong if we forget to normalize?</li>
-<li>Find the direction of steepest descent and its slope. Compare with step 3.</li>
-<li>In which directions is the slope $0$, and why?</li>
-</ol></div>
 
 <p class="part"><span class="dimtag">2D in 3D</span><b>Level surfaces.</b> The tangent plane to $F(x, y, z) = k$ at $(x_0, y_0, z_0)$ is</p>
 <div class="formula">$\nabla F(x_0, y_0, z_0) \cdot \langle x - x_0,\ y - y_0,\ z - z_0\rangle = 0.$</div>
@@ -222,25 +179,16 @@ window.MathJax = {
 <div class="fig-inline-canvas"><canvas data-fig="saddleTraces"></canvas></div>
 
 <p><b>Hessian.</b> The matrix $H = \begin{pmatrix} f_{xx} &amp; f_{xy} \\ f_{xy} &amp; f_{yy}\end{pmatrix}$ holds all the second derivatives. Its eigenvalues are the two special curvatures, $D = \det H$ is their product, and the eigenvectors are the special directions. Two positive eigenvalues give a minimum, two negative eigenvalues give a maximum, and eigenvalues of opposite signs give a saddle.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What are the critical points of $f = x^3 + y^3 - 3xy$, and which are local maxima, local minima, or saddles?</b></p>
-<ol>
-<li>One variable first. Classify the critical points of $g(x) = x^3 - 3x$.</li>
-<li>Write the equations $f_x = 0$ and $f_y = 0$.</li>
-<li>Solve the system.</li>
-<li>Compute $f_{xx}$, $f_{yy}$, $f_{xy}$, and $D$ at each critical point.</li>
-<li>Classify the points, and confirm the saddle by slicing along $y = x$ and $y = -x$.</li>
-</ol></div>
 
 <p class="part"><span class="dimtag">2D</span><b>Absolute extrema.</b> By the Extreme Value Theorem a continuous $f$ on a closed (containing its boundary) and bounded (contained in some disk) set $D$ attains its max and min. Find the interior critical points, treat the boundary as a one variable problem, and compare all the candidates.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What are the absolute maximum and minimum of $f = x^2 - y^2 + y$ on the disk $x^2 + y^2 \le 1$?</b></p>
-<ol>
-<li>One variable first. Find the maximum and minimum of $h(x) = x^2 - 2x$ on $[0, 3]$.</li>
-<li>Find the critical points of $f$ inside the disk.</li>
-<li>On the boundary circle $x^2 = 1 - y^2$. Use this to write $f$ there as a function of $y$ alone, with $-1 \le y \le 1$.</li>
-<li>Find the largest and smallest values of $1 - 2y^2 + y$ on $[-1, 1]$.</li>
-<li>Compare all candidates. Why was the interior critical point not the answer?</li>
+<p><b>Let $f(x, y) = x^3 + y^3 - 3xy$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>Restrict $f$ to the line $y = x$. Find the critical numbers of the resulting function of $x$, and classify them.</li>
+<li><span class="pl">(b)</span> <span class="dimtag">2D in 3D</span>Find the critical points of $f$.</li>
+<li><span class="pl">(c)</span> Classify them with the second derivative test.</li>
+<li><span class="pl">(d)</span> At $(0, 0)$, (a) and (c) seem to disagree. Restrict $f$ to the line $y = -x$, and explain.</li>
+<li><span class="pl">(e)</span> Find the absolute maximum and minimum of $f$ on the square $0 \le x \le 2$, $0 \le y \le 2$.</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="hessMin"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="hessMax"></canvas></div>
@@ -273,13 +221,14 @@ window.MathJax = {
 
 <p class="part"><span class="dimtag">1D in 2D</span><b>Example.</b> Maximize and minimize $f = xy$ on $x^2 + y^2 = 8$. The system $\langle y, x\rangle = \lambda\langle 2x, 2y\rangle$ gives $x^2 = y^2$, so $2x^2 = 8$ and $x = \pm 2$. The maximum is $f = 4$ at the same-sign points and the minimum is $-4$ at the opposite-sign ones. The figure shows the same idea with $\nabla f$ and $\nabla g$ turning together and lining up only where the level curve is tangent to the constraint.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What are the largest and smallest values of $f = 3x + 4y$ on the circle $x^2 + y^2 = 1$?</b></p>
-<ol>
-<li>Sketch the level lines $3x + 4y = k$ for several $k$. Which of them touch the circle without crossing it?</li>
-<li>At a touching point, how are the normals of the level line and of the circle related?</li>
-<li>Solve $\langle 3, 4\rangle = \lambda\langle 2x, 2y\rangle$ together with $x^2 + y^2 = 1$.</li>
-<li>Evaluate $f$ at both points.</li>
-<li>Check by parametrizing the circle as $x = \cos t$, $y = \sin t$.</li>
+<p><b>Let $f(x, y) = 1 - x^2 - y^2$ again, with $P = (\tfrac12, \tfrac12, \tfrac12)$ on the dome.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">2D</span>Find $\nabla f(\tfrac12, \tfrac12)$. Which way does it point, and why is that the steepest way up the dome?</li>
+<li><span class="pl">(b)</span> Find the directional derivative of $f$ at $(\tfrac12, \tfrac12)$ toward the origin, and along $\tfrac{1}{\sqrt2}\langle 1, 1\rangle$.</li>
+<li><span class="pl">(c)</span> Find a direction in which the directional derivative at $(\tfrac12, \tfrac12)$ is $0$. Which curve does a walker heading that way follow?</li>
+<li><span class="pl">(d)</span> Find and classify the critical points of $f$.</li>
+<li><span class="pl">(e)</span> Find the absolute maximum and minimum of $f$ on the square $0 \le x \le 1$, $0 \le y \le 1$.</li>
+<li><span class="pl">(f)</span> Use Lagrange multipliers to find the maximum and minimum of $g(x, y) = x + y$ on the level curve $f = \tfrac12$. Use (a) to explain why the maximum is at $(\tfrac12, \tfrac12)$.</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="lagrange"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="lagrangeEllipse"></canvas></div>

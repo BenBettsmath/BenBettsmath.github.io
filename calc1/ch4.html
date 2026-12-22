@@ -47,16 +47,6 @@ window.MathJax = {
 
 <p><b>Distance.</b> If an object moves with velocity $v(t) \ge 0$, on the $i$th of $n$ time intervals of length $\Delta t = \tfrac{b - a}{n}$ it travels about $v(t_i^*)\,\Delta t$, with $t_i^*$ a sample time in that interval (speed times time, treating the speed as constant). So the distance traveled from $t = a$ to $t = b$ is $\displaystyle\lim_{n \to \infty}\sum_{i = 1}^n v(t_i^*)\,\Delta t$, the area under the velocity graph.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Estimate the area under $y = 4 - x^2$ from $x = 0$ to $x = 2$ with $n = 4$ rectangles. Which estimates are too big?</b></p>
-<ol>
-<li>Let $f(x) = 4 - x^2$. Estimate the area with one rectangle on $[0, 2]$, first with height $f(0)$ and then with height $f(2)$.</li>
-<li>For $n = 4$, find $\Delta x$ and the endpoints $x_0, \ldots, x_4$.</li>
-<li>Compute $L_4$ and $R_4$.</li>
-<li>Which of $L_4$ and $R_4$ is too big? Why?</li>
-<li>Compute $M_4$.</li>
-<li>An object moves with velocity $v(t) = 4 - t^2$ m/s for $0 \le t \le 2$ s. What do $L_4$, $R_4$, and $M_4$ tell us about the distance it travels?</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>With $n$ rectangles there are $n + 1$ endpoints $x_0, \ldots, x_n$. The left sum uses $x_0, \ldots, x_{n - 1}$ and the right sum uses $x_1, \ldots, x_n$. Neither sum uses all $n + 1$. Always multiply by $\Delta x$.</p></div>
 </div>
@@ -72,28 +62,9 @@ window.MathJax = {
 
 <p><b>Evaluating with sums.</b> The formulas $\displaystyle\sum_{i = 1}^n i = \frac{n(n + 1)}{2}$ and $\displaystyle\sum_{i = 1}^n i^2 = \frac{n(n + 1)(2n + 1)}{6}$ evaluate simple cases. Example: $\displaystyle\int_0^3 x^2\,dx = \lim_{n \to \infty}\sum_{i = 1}^n\left(\frac{3i}{n}\right)^2\frac3n = \lim_{n \to \infty}\frac{27}{n^3}\cdot\frac{n(n + 1)(2n + 1)}{6} = \frac{27\cdot 2}{6} = 9.$</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Evaluate $\int_1^3 x^2\,dx$ as a limit of Riemann sums.</b></p>
-<ol>
-<li>Evaluate $\int_1^3 x\,dx$ using geometry.</li>
-<li>With $n$ subintervals of $[1, 3]$, find $\Delta x$ and the right endpoints $x_i$.</li>
-<li>Write $R_n$ for $\int_1^3 x\,dx$, evaluate it with $\sum i = \frac{n(n + 1)}{2}$, and let $n \to \infty$.</li>
-<li>For $\int_1^3 x^2\,dx$, expand $\left(1 + \frac{2i}{n}\right)^2$ and write $R_n$ as three sums.</li>
-<li>Check the formula from step 4 against $R_2$ computed directly.</li>
-<li>Evaluate the sums, using also $\sum_{i = 1}^n i^2 = \frac{n(n + 1)(2n + 1)}{6}$, and let $n \to \infty$.</li>
-</ol></div>
 
 <p><b>Evaluating with geometry.</b> If the region is made of rectangles, triangles, and circles, use their area formulas. $\displaystyle\int_{-2}^{2}\sqrt{4 - x^2}\,dx = 2\pi$ is the area of the upper half of the circle $x^2 + y^2 = 4$. And $\displaystyle\int_0^2\left(1 + \sqrt{4 - x^2}\right)dx = 2 + \pi$ is the area of a $2$ by $1$ rectangle plus a quarter circle of radius $2$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Evaluate $\int_0^4 (x - 1)\,dx$, and find the area of the region between $y = x - 1$ and the $x$-axis for $0 \le x \le 4$.</b></p>
-<ol>
-<li>Evaluate $\int_1^4 (x - 1)\,dx$ using geometry.</li>
-<li>What sign do the terms $(x_i^* - 1)\Delta x$ of a Riemann sum for $\int_0^1 (x - 1)\,dx$ have? Evaluate this integral.</li>
-<li>Find $\int_0^4 (x - 1)\,dx$.</li>
-<li>Find the area of the region.</li>
-<li>Find a number $b &gt; 1$ with $\int_0^b (x - 1)\,dx = 0$.</li>
-</ol></div>
 
 <p><b>Properties.</b> Let $f$ and $g$ be integrable and let $c$ be a constant. Then</p>
 <ul class="tight">
@@ -122,16 +93,6 @@ window.MathJax = {
 <p>For a variable lower limit, reverse the limits: $\int_{v(x)}^a f\,dt = -\int_a^{v(x)} f\,dt$. With both limits variable, split at a constant: $\dfrac{d}{dx}\displaystyle\int_{v(x)}^{u(x)} f(t)\,dt = f(u(x))\,u'(x) - f(v(x))\,v'(x)$.</p>
 <p><b>Examples.</b> $\dfrac{d}{dx}\displaystyle\int_1^x\sqrt{1 + t^3}\,dt = \sqrt{1 + x^3}$. $\ \dfrac{d}{dx}\displaystyle\int_1^{x^3}\frac{dt}{1 + t^2} = \frac{3x^2}{1 + x^6}$. $\ \dfrac{d}{dx}\displaystyle\int_x^{3}\sin(t^3)\,dt = -\sin(x^3)$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Find $\dfrac{d}{dx}\displaystyle\int_x^{x^2}\cos t\,dt$.</b></p>
-<ol>
-<li>Let $g(x) = \int_0^x 3\,dt$ for $x &gt; 0$. Find $g(x)$ from geometry, and then $g'(x)$.</li>
-<li>Let $g(x) = \int_0^x 2t\,dt$ for $x &gt; 0$. Find $g(x)$ and $g'(x)$.</li>
-<li>Find $\dfrac{d}{dx}\displaystyle\int_1^x\cos t\,dt$.</li>
-<li>Find $\dfrac{d}{dx}\displaystyle\int_1^{x^2}\cos t\,dt$. <details><summary>Hint</summary><div>Write the integral as $G(x^2)$, where $G(u) = \int_1^u\cos t\,dt$.</div></details></li>
-<li>Find $\dfrac{d}{dx}\displaystyle\int_x^1\cos t\,dt$.</li>
-<li>Split the target integral at $1$ and finish.</li>
-</ol></div>
 
 <div class="thm"><div class="thm-name">FTC, Part 2</div>If $f$ is continuous on $[a, b]$ and $F$ is any antiderivative of $f$ ($F' = f$), then
 $$\int_a^b f(x)\,dx = F(b) - F(a).$$</div>
@@ -139,14 +100,15 @@ $$\int_a^b f(x)\,dx = F(b) - F(a).$$</div>
 <p>We write $F(b) - F(a) = \big[F(x)\big]_a^b$. <b>Examples.</b> $\displaystyle\int_1^4\left(2x + \frac{1}{\sqrt x}\right)dx = \Big[x^2 + 2\sqrt x\Big]_1^4 = (16 + 4) - (1 + 2) = 17$. $\ \displaystyle\int_0^\pi\sin x\,dx = \Big[-\cos x\Big]_0^\pi = 1 - (-1) = 2$.</p>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Evaluate $\displaystyle\int_1^4\frac{x - 1}{\sqrt x}\,dx$.</b></p>
-<ol>
-<li>Evaluate $\int_0^2 x\,dx$ with FTC Part 2, and compare with the area of a triangle.</li>
-<li>Redo step 1 with the antiderivative $\frac{x^2}{2} + 7$. Does the answer change?</li>
-<li>Write the integrand $\frac{x - 1}{\sqrt x}$ as a sum of powers of $x$.</li>
-<li>Find an antiderivative of the integrand.</li>
-<li>Evaluate the integral.</li>
-<li>The integrand $\sqrt x - \frac{1}{\sqrt x}$ is increasing on $[1, 4]$. Use its smallest and largest values on $[1, 4]$ to bound the integral, and check that your answer lies between the bounds.</li>
+<p><b>Let $f(x) = 4 - x^2$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Estimate the area under $y = f(x)$ from $x = 0$ to $x = 2$ with $n = 4$ rectangles, using left endpoints and then right endpoints. Which estimate is too big, and why?</li>
+<li><span class="pl">(b)</span> Compute the midpoint estimate $M_4$ for the same area.</li>
+<li><span class="pl">(c)</span> Write $\displaystyle\int_0^2 f(x)\,dx$ as a limit of right endpoint Riemann sums, and evaluate the limit. <details><summary>Hint</summary><div>Use $\sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}$.</div></details></li>
+<li><span class="pl">(d)</span> Evaluate the same integral with the Fundamental Theorem of Calculus, and compare with (a), (b), and (c).</li>
+<li><span class="pl">(e)</span> Let $A(x) = \displaystyle\int_0^x f(t)\,dt$. Find $A'(x)$ without integrating. Then find $A(x)$ and check.</li>
+<li><span class="pl">(f)</span> Where on $[0, 3]$ is $A$ largest? Explain with the graph of $f$.</li>
+<li><span class="pl">(g)</span> Evaluate $\displaystyle\int_0^3 f(x)\,dx$, and find the total area between the graph of $f$ and the $x$-axis for $0 \le x \le 3$. Why are the two numbers different?</li>
 </ol></div>
 
 <div class="note"><div class="note-name">The two parts of the FTC</div><p>Part 1: the area function $g$ changes at the rate $f(x)$, the height at its moving edge. Part 2: adding up the small changes $F'(x)\,\Delta x$ of $F$ across $[a, b]$ gives its total change $F(b) - F(a)$.</p></div>
@@ -171,15 +133,6 @@ $$\int_a^b f(x)\,dx = F(b) - F(a).$$</div>
 <p><b>Example.</b> For $v(t) = (t - 1)(t - 4) = t^2 - 5t + 4$ on $[0, 5]$, split at the zeros $t = 1, 4$: $\int_0^1 v\,dt = \tfrac{11}{6}$, $\int_1^4 v\,dt = -\tfrac92$, $\int_4^5 v\,dt = \tfrac{11}{6}$. The displacement is $\tfrac{11}{6} - \tfrac92 + \tfrac{11}{6} = -\tfrac56$ m. The distance is $\tfrac{11}{6} + \tfrac92 + \tfrac{11}{6} = \tfrac{49}{6}$ m.</p>
 <p><b>Example (absolute value).</b> $\displaystyle\int_0^5|x - 2|\,dx = \int_0^2(2 - x)\,dx + \int_2^5(x - 2)\,dx = 2 + \tfrac92 = \tfrac{13}{2}.$ (These are the areas of two triangles.)</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>A particle moves on a line with velocity $v(t) = t^2 - 2t - 3$ m/s for $0 \le t \le 4$. Find its displacement and the distance it travels.</b></p>
-<ol>
-<li>First take $v(t) = -2$ m/s for $0 \le t \le 3$. Find the displacement and the distance.</li>
-<li>Where does $v$ change sign on $[0, 4]$?</li>
-<li>Compute $\int_0^3 v(t)\,dt$ and $\int_3^4 v(t)\,dt$.</li>
-<li>Find the displacement and the distance.</li>
-<li>If the particle starts at position $s(0) = 2$, where is it at $t = 4$? What is the leftmost position it reaches?</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>For distance, find where $v$ changes sign and split the integral there. Computing $\left|\int_a^b v\,dt\right|$ instead of $\int_a^b|v|\,dt$ gives $\tfrac56$ in the example above, not $\tfrac{49}{6}$.</p></div>
 </div>
@@ -199,30 +152,19 @@ $$\int f(g(x))\,g'(x)\,dx = \int f(u)\,du.$$</div>
   <li>$\displaystyle\int\frac{x + 1}{(x^2 + 2x + 5)^3}\,dx$. Let $u = x^2 + 2x + 5$, $du = 2(x + 1)\,dx$: $\displaystyle\int\tfrac12 u^{-3}\,du = -\frac{1}{4u^2} + C = -\frac{1}{4(x^2 + 2x + 5)^2} + C$.</li>
 </ul>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Evaluate $\int x\sqrt{x + 2}\,dx$.</b></p>
-<ol>
-<li>Differentiate $(x^2 + 1)^4$. Use the result to evaluate $\int x(x^2 + 1)^3\,dx$.</li>
-<li>Do the same integral with $u = x^2 + 1$.</li>
-<li>What would $u = x$ accomplish? What made $u = x^2 + 1$ a good choice?</li>
-<li>Evaluate $\int\sqrt{x + 2}\,dx$.</li>
-<li>In the target, $u = x + 2$ gives $du = dx$, but a factor $x$ is left over. Write $x$ in terms of $u$, and write the integral in terms of $u$.</li>
-<li>Finish, and check by differentiating.</li>
-</ol></div>
 
 <p><b>Definite integrals.</b> Change the limits with the substitution: $\displaystyle\int_a^b f(g(x))\,g'(x)\,dx = \int_{g(a)}^{g(b)}f(u)\,du$. Example: $\displaystyle\int_0^4\frac{x}{\sqrt{x^2 + 9}}\,dx$ with $u = x^2 + 9$ runs from $u = 9$ to $u = 25$, giving $\displaystyle\int_9^{25}\tfrac12 u^{-1/2}\,du = \Big[\sqrt u\Big]_9^{25} = 5 - 3 = 2$.</p>
 
 <div class="fig-inline-canvas"><canvas data-fig="substitution"></canvas><div class="fig-cap"><b>Substitution preserves net area.</b> With $u = x^2$, each colored strip of width $dx$ under $y = 2x\cos(x^2)$ (top) matches a strip of width $du = 2x\,dx$ under $y = \cos u$ (bottom) with the same net area. Both integrals equal $\sin(a^2)$.</div></div>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Evaluate $\int_0^2 x\sqrt{4 - x^2}\,dx$.</b></p>
-<ol>
-<li>With $u = 4 - x^2$, find $u$ at $x = 0$ and at $x = 2$.</li>
-<li>Find $du$, and write $x\,dx$ in terms of $du$.</li>
-<li>Write the integral in terms of $u$ with the new limits, then reverse the limits.</li>
-<li>Evaluate.</li>
-<li>Check by finding an antiderivative in $x$ and using the original limits.</li>
-<li>A student writes $\frac12\int_0^2\sqrt u\,du$. What does that give, and what went wrong?</li>
+<p><b>Let $f(x) = 4 - x^2$, as in the previous block.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Find $\dfrac{d}{dx}\displaystyle\int_x^{x^2} f(t)\,dt$.</li>
+<li><span class="pl">(b)</span> A particle has velocity $v(t) = f(t)$ m/s for $0 \le t \le 3$. Find its displacement and the distance it travels, and compare with the last part of the previous block.</li>
+<li><span class="pl">(c)</span> Evaluate $\displaystyle\int_0^2 x\sqrt{f(x)}\,dx$ with the substitution $u = f(x)$.</li>
+<li><span class="pl">(d)</span> Check (c) by differentiating the antiderivative you found.</li>
+<li><span class="pl">(e)</span> Evaluate $\displaystyle\int_{-2}^{2} x\,f(x)^5\,dx$ without expanding.</li>
 </ol></div>
 
 <p><b>Symmetry.</b> Let $f$ be continuous on $[-a, a]$. If $f$ is even, $\int_{-a}^a f\,dx = 2\int_0^a f\,dx$. If $f$ is odd, $\int_{-a}^a f\,dx = 0$ (the two halves cancel), e.g. $\int_{-2}^2 x^3\cos x\,dx = 0$.</p>

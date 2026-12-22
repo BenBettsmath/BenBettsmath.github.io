@@ -63,16 +63,6 @@ window.MathJax = {
 <p><em>Why.</em> The double integral adds the columns standing on the tiles, and the sum does not depend on the order of summation. In either order, every tile is counted exactly once.</p>
 
 <p><b>Average value.</b> $\bar f = \dfrac{1}{A(R)} \iint_R f\,dA.$</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the volume of the solid under $z = 16 - x^2 - 2y^2$ and above the square $R = [0, 2]\times[0, 2]$?</b></p>
-<ol>
-<li>One variable first. Estimate $\int_0^2 (4 - x^2)\,dx$ with two midpoint strips, then compute it exactly.</li>
-<li>Split $R$ into four unit squares and estimate the volume using the upper right corner of each square as its sample point.</li>
-<li>Estimate the volume with the Midpoint Rule on the same four squares.</li>
-<li>Compute the inner integral $\int_0^2 (16 - x^2 - 2y^2)\,dy$. What does it measure?</li>
-<li>Integrate the slice areas to get the volume, and check that the other order gives the same answer.</li>
-<li>What is the average height of the solid?</li>
-</ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="riemann"></canvas></div>
 </div>
@@ -92,25 +82,8 @@ window.MathJax = {
 </details>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Reversing the order is more than swapping $dy\,dx$ for $dx\,dy$. The limits change completely, so we have to redraw $D$ and read off new bounds. This is how integrals like $\displaystyle\int_0^1\!\int_x^1 e^{y^2}\,dy\,dx$ are computed, since the inner integral has no elementary antiderivative until the order is reversed.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we compute $\displaystyle\int_0^1\!\int_{\sqrt x}^1 \sqrt{y^3 + 1}\,dy\,dx$?</b></p>
-<ol>
-<li>Why is the inner integral hard as written?</li>
-<li>Sketch the region $D$ of integration.</li>
-<li>Describe $D$ with horizontal strips. For a fixed $y$, which $x$ lie in $D$?</li>
-<li>As a check, compute the area of $D$ both ways.</li>
-<li>Rewrite the integral in the order $dx\,dy$ and evaluate it.</li>
-</ol></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we integrate $f = x + 2y$ over the region $D$ between the parabolas $y = 2x^2$ and $y = 1 + x^2$?</b></p>
-<ol>
-<li>Where do the parabolas meet?</li>
-<li>Which curve is on top between the crossings?</li>
-<li>Set up the integral with $D$ as a type I region.</li>
-<li>Compute the inner integral.</li>
-<li>Compute the outer integral.</li>
-<li>Why is a type II description worse here?</li>
-</ol></div>
+
+
 </div>
 <div class="section"><h3>15.3 Double Integrals in Polar Coordinates</h3>
 
@@ -126,15 +99,7 @@ window.MathJax = {
 </details>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p><b>Never drop the factor $r$.</b> $dA=r\,dr\,d\theta$ (not $dr\,d\theta$). Leaving out the $r$ is the most common mistake with polar integrals.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the volume under $z = x^2 + y^2$ above the disk bounded by the circle $x^2 + y^2 = 2x$?</b></p>
-<ol>
-<li>Compute the area of the unit disk as $\int_0^{2\pi}\!\int_0^1 r\,dr\,d\theta$, and then without the factor $r$.</li>
-<li>Write the circle $x^2 + y^2 = 2x$ in polar coordinates.</li>
-<li>Which $\theta$ describe the disk, and for each such $\theta$, which $r$?</li>
-<li>Check the description by computing the area of the disk.</li>
-<li>Compute the volume.</li>
-</ol></div>
+
 </div>
 <div class="section"><h3>15.4 Applications of Double Integrals</h3>
 
@@ -151,13 +116,13 @@ Each mass contributes its position weighted by its mass. Chop the lamina into ti
 $$\bar x = \frac{\iint_D x\,dm}{\iint_D dm} = \frac{\iint_D x\,\rho\,dA}{\iint_D \rho\,dA}.$$
 The $x$ in the numerator is the tile position, its lever arm to the $y$-axis, and $\rho\,dA$ is the mass. Multiplying them gives mass times position, which is the limit of the discrete sum. The same reasoning gives $\bar y = \iint y\rho\,dA / m$ with $y$ the lever arm to the $x$-axis.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Where is the center of mass of the triangular plate with vertices $(0, 0)$, $(1, 0)$, $(0, 1)$, first with constant density and then with density $\rho = x$?</b></p>
-<ol>
-<li>Discrete first. Masses $1$ at $x = 0$ and $3$ at $x = 4$ sit on a number line. Where do they balance?</li>
-<li>Put equal masses at the three vertices. Where do they balance?</li>
-<li>With density $\rho = 1$, find $m$, $M_y$, and $\bar x$. Why is $\bar y = \bar x$?</li>
-<li>Now let $\rho = x$, so the plate is heavier on the right. Before computing, which way does the center of mass move? Then find $m$.</li>
-<li>Find $M_y$, $M_x$, and the center of mass.</li>
+<p><b>Let $D$ be the region bounded by $y = x^2$ and $y = 1$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>Find the area of $D$ as a single integral.</li>
+<li><span class="pl">(b)</span> <span class="dimtag">2D</span>Find the area again as $\displaystyle\iint_D 1\,dA$, in both orders of integration.</li>
+<li><span class="pl">(c)</span> Find the centroid of $D$.</li>
+<li><span class="pl">(d)</span> <span class="dimtag">2D in 3D</span>Find the volume of the solid above $D$ and below the plane $z = y$. Why is it equal to one of the integrals in (c)?</li>
+<li><span class="pl">(e)</span> A plate in the shape of $D$ has density $\rho(x, y) = y$. Find its center of mass, and explain why it is higher than the centroid.</li>
 </ol></div>
 
 <p><b>Average value.</b> $\bar f = \dfrac{1}{A(D)} \iint_D f\,dA.$</p>
@@ -178,15 +143,6 @@ The $x$ in the numerator is the tile position, its lever arm to the $y$-axis, an
 <div class="formula">$V = \int_0^1 \int_0^{1 - x} \int_0^{1 - x - y} dz\,dy\,dx = \int_0^1 \int_0^{1 - x} (1 - x - y)\,dy\,dx = \tfrac{1}{6}.$</div>
 
 <p><b>Strategy.</b> Integrate in one coordinate first (along a vertical strip), then integrate over the shadow of the solid in the plane of the other two coordinates.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the volume of the solid bounded by the parabolic cylinder $y = x^2$ and the planes $z = 0$ and $y + z = 1$?</b></p>
-<ol>
-<li>Double integral first. Find the area of the region $D$ given by $x^2 \le y \le 1$.</li>
-<li>For a point $(x, y)$ of $D$, which $z$ lie in the solid? Why is $D$ the shadow of the solid in the $xy$-plane?</li>
-<li>Write the volume as an iterated triple integral.</li>
-<li>Evaluate it.</li>
-<li>Redo it with $x$ innermost, using the shadow of the solid in the $yz$-plane. <details><summary>Hint</summary><div>For fixed $y$ and $z$, the solid runs in the $x$ direction from one side of the cylinder $y = x^2$ to the other.</div></details></li>
-</ol></div>
 
 <p><b>Applications.</b></p>
 <ul class="tight">
@@ -210,13 +166,14 @@ The $x$ in the numerator is the tile position, its lever arm to the $y$-axis, an
 
 <p><b>Volume element.</b> $dV = r\,dz\,dr\,d\theta$, which is the polar tile of area $r\,dr\,d\theta$ with height $dz$. The coordinate surfaces are cylinders $r = c$, half-planes $\theta = c$, and horizontal planes $z = c$, and the volume element is the small cell they cut out.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What are the volume and the centroid of the solid between the paraboloid $z = x^2 + y^2$ and the plane $z = 4$?</b></p>
-<ol>
-<li>What do $r = 1$ and $\theta = \frac\pi4$ describe in the plane, and in space? What does $z = r$ describe in space?</li>
-<li>Write the paraboloid in cylindrical coordinates, and find the shadow of the solid in the $xy$-plane.</li>
-<li>Set up and compute the volume.</li>
-<li>Check by subtracting the solid under the paraboloid from the cylinder $r \le 2$, $0 \le z \le 4$.</li>
-<li>With density $1$, symmetry gives $\bar x = \bar y = 0$. Find $\bar z$.</li>
+<p><b>Let $E$ be the solid between the paraboloid $z = x^2 + y^2$ and the plane $z = 4$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>Slice $E$ with the plane $y = 0$, and find the area of the slice.</li>
+<li><span class="pl">(b)</span> <span class="dimtag">2D</span>Describe the shadow of $E$ in the $xy$-plane in polar coordinates.</li>
+<li><span class="pl">(c)</span> <span class="dimtag">3D</span>Find the volume of $E$ with a double integral in polar coordinates.</li>
+<li><span class="pl">(d)</span> Find the volume again with a triple integral in cylindrical coordinates, and a third way with horizontal slices, each a disk.</li>
+<li><span class="pl">(e)</span> Find the centroid of $E$.</li>
+<li><span class="pl">(f)</span> Set up the volume of $E$ as a triple integral in rectangular coordinates, in the order $dz\,dy\,dx$. Do not evaluate it.</li>
 </ol></div>
 
 <details class="fig-fold"><summary>Figures, the cylindrical cell and the full coordinate grid</summary>
@@ -237,14 +194,13 @@ The $x$ in the numerator is the tile position, its lever arm to the $y$-axis, an
 
 <p><b>Relations to cylindrical coordinates.</b> $r = \rho\sin\phi$ (the cylindrical radius, the distance from the $z$-axis), $z = \rho\cos\phi$. The factor $\rho^2\sin\phi$ in $dV$ is the product of the three edge lengths divided by $d\rho\,d\phi\,d\theta$. The coordinate surfaces are spheres $\rho = c$, cones $\phi = c$, and half-planes $\theta = c$.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the volume of the region above the cone $z = \sqrt{x^2 + y^2}$ and inside the sphere $x^2 + y^2 + z^2 = 1$?</b></p>
-<ol>
-<li>What do $\rho = 1$, $\phi = \frac\pi4$, and $\theta = \frac\pi4$ describe in space?</li>
-<li>Write the sphere and the cone in spherical coordinates.</li>
-<li>Give the ranges of $\rho$, $\phi$, and $\theta$ for the region.</li>
-<li>Set up and compute the volume.</li>
-<li>Check the setup by changing the upper limit of $\phi$ to $\frac\pi2$ and then to $\pi$.</li>
-<li>Set up the same volume in cylindrical coordinates. Why is the spherical setup easier?</li>
+<p><b>Let $E$ be the solid above the cone $z = \sqrt{x^2 + y^2}$ and inside the sphere $x^2 + y^2 + z^2 = 1$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>Sketch the slice of $E$ in the $xz$-plane. What angle does the cone make with the $z$-axis?</li>
+<li><span class="pl">(b)</span> <span class="dimtag">3D</span>Describe $E$ in spherical coordinates.</li>
+<li><span class="pl">(c)</span> Find the volume of $E$.</li>
+<li><span class="pl">(d)</span> Find the volume again in cylindrical coordinates. <details><summary>Hint</summary><div>The cone and the sphere meet where $r = \tfrac{1}{\sqrt2}$.</div></details></li>
+<li><span class="pl">(e)</span> Find $\bar z$, the height of the centroid of $E$.</li>
 </ol></div>
 
 <details class="fig-fold"><summary>Figures, the spherical cell and the full coordinate grid</summary>

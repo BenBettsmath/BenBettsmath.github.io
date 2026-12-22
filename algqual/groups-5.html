@@ -30,19 +30,27 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 </div>
 
 <div class="thm-block ex">
-  <span class="thm-label">Example.</span> $S_n$ acts on $\{1, \ldots, n\}$ (one orbit, stabilizer of $i$ is $S_{n-1}$). $G$ acts on itself by left multiplication (one orbit, trivial stabilizer). And $G$ acts on itself by conjugation (orbits are conjugacy classes, and stabilizers are centralizers). <em>These three are the ones that come up the most.</em><br>
-  <span class="thm-label">Non-example.</span> The trivial action $g \cdot x = x$ is an action, but it gives no information. A common <em>mistake</em> is writing $g \cdot x = xg$ and calling it a left action. It isn't one, since $(gh) \cdot x = xgh$ but $g \cdot (h \cdot x) = xhg$. Using $g \cdot x = xg^{-1}$ fixes the order, and for $G$ acting on itself we use $gxg^{-1}$ for conjugation or $gx$ for left multiplication.
+  <span class="thm-label">Examples.</span> <strong>Orbits and stabilizers.</strong> <span class="cite">(D&amp;F &sect;4.1&ndash;4.3)</span>
+  <ul>
+    <li><b>Trivial action.</b> $g \cdot x = x$. Every orbit is a single point and every stabilizer is all of $G$.</li>
+    <li><b>$S_n$ on $\{1, \ldots, n\}$.</b> One orbit. The stabilizer of $n$ is the permutations of $\{1, \ldots, n-1\}$, a copy of $S_{n-1}$. Here $n \cdot (n-1)! = n!$.</li>
+    <li><b>$S_n$ on $2$-element subsets of $\{1, \ldots, n\}$.</b> One orbit, of size $\binom n2$. The stabilizer of $\{1,2\}$ is the permutations that preserve $\{1,2\}$ and hence $\{3, \ldots, n\}$, a copy of $S_2 \times S_{n-2}$ of order $2(n-2)!$. Here $\binom n2 \cdot 2(n-2)! = n!$.</li>
+    <li><b>One permutation.</b> Let $\sigma = (1\,2\,3)(4\,5) \in S_5$ and let $\langle \sigma \rangle$, of order $6$, act on $\{1, \ldots, 5\}$. The orbits are the cycles $\{1,2,3\}$ and $\{4,5\}$. The stabilizer of $1$ is $\langle \sigma^3 \rangle = \{1, (4\,5)\}$ and the stabilizer of $4$ is $\langle \sigma^2 \rangle = \{1, (1\,2\,3), (1\,3\,2)\}$. Here $3 \cdot 2 = 2 \cdot 3 = 6$. <em>So points in different orbits can have different stabilizers.</em></li>
+    <li><b>$D_8$ on the vertices of a square.</b> One orbit of size $4$. The stabilizer of a vertex is $\{1, s\}$, with $s$ the reflection through the diagonal at that vertex. Here $4 \cdot 2 = 8$.</li>
+    <li><b>$D_8$ on the two diagonals of a square.</b> One orbit of size $2$. The stabilizer of a diagonal is $\{1, r^2, s, s'\}$, with $r$ the rotation by $\pi/2$ and $s, s'$ the two diagonal reflections. Here $2 \cdot 4 = 8$. This stabilizer fixes both diagonals, so it is the kernel of $D_8 	o S_2$, and this action is not faithful (faithful meaning only $1$ fixes every point).</li>
+    <li><b>$G$ on itself by left multiplication.</b> One orbit, since $(yx^{-1}) \cdot x = y$. Every stabilizer is trivial, since $gx = x$ forces $g = 1$. This is the action behind Cayley's theorem $G \hookrightarrow \mathrm{Sym}(G)$.</li>
+    <li><b>$G$ on itself by conjugation, $g \cdot x = gxg^{-1}$.</b> The orbits are the conjugacy classes and the stabilizer of $x$ is the centralizer $C_G(x)$. In $S_3$ the classes are $\{1\}$, the three transpositions and the two $3$-cycles. We have $C_{S_3}((1\,2)) = \langle (1\,2) \rangle$ and $C_{S_3}((1\,2\,3)) = A_3$, and $3 \cdot 2 = 2 \cdot 3 = 6$.</li>
+    <li><b>$G$ on the cosets $G/H$, $g \cdot xH = gxH$.</b> One orbit, and the stabilizer of $xH$ is $xHx^{-1}$. For $H = \langle (1\,2) \rangle \le S_3$ there are three cosets, and their stabilizers are the three subgroups of order $2$.</li>
+    <li><b>$G$ on its subgroups by conjugation, $g \cdot H = gHg^{-1}$.</b> The orbit of $H$ is its set of conjugates and the stabilizer is the normalizer $N_G(H)$. In $S_3$, $\langle (1\,2) \rangle$ has three conjugates and normalizer $\langle (1\,2) \rangle$. $A_3$ is alone in its orbit and has normalizer $S_3$.</li>
+    <li><b>$GL_2(\mathbb{F}_p)$ on $\mathbb{F}_p^2$, $A \cdot v = Av$.</b> Two orbits, $\{0\}$ and the $p^2 - 1$ nonzero vectors. The stabilizer of $e_1 = (1,0)^T$ is the matrices with first column $e_1$, that is $\begin{pmatrix} 1 & b \\ 0 & d \end{pmatrix}$ with $d \neq 0$, and there are $p(p-1)$ of them. Here $(p^2 - 1) \cdot p(p-1) = |GL_2(\mathbb{F}_p)|$.</li>
+    <li><b>$\mathbb{F}_p^\times$ on $\mathbb{F}_p^2 \setminus \{0\}$ by scaling.</b> The orbits are the lines through $0$ with $0$ removed, each of size $p - 1$, and every stabilizer is trivial. So there are $(p^2 - 1)/(p - 1) = p + 1$ lines through $0$ in $\mathbb{F}_p^2$.</li>
+    <li><b>$\mathbb{Z}$ on $\mathbb{R}$, $n \cdot x = x + n$.</b> The orbit of $x$ is $x + \mathbb{Z}$, which is infinite, and every stabilizer is trivial. The orbits are in bijection with $[0,1)$.</li>
+  </ul>
+  <em>In every finite example the size of an orbit times the order of a stabilizer of one of its points is $|G|$. The next theorem says this always happens.</em>
 </div>
 
 <div class="thm-block ex">
-  <span class="thm-label">Examples.</span> <strong>Actions, by kind.</strong> <span class="cite">(D&amp;F &sect;4.1&ndash;4.3)</span>
-  <ul>
-    <li><b>On cosets.</b> $G$ acts on $G/H$ by $g \cdot xH = gxH$. There is one orbit, and the stabilizer of $xH$ is $xHx^{-1}$.</li>
-    <li><b>On subgroups.</b> $G$ acts on its subgroups by $g \cdot H = gHg^{-1}$. The orbit of $H$ is its set of conjugates and the stabilizer is the normalizer $N_G(H)$.</li>
-    <li><b>Geometric.</b> For $n \geq 3$, $D_{2n}$ acts on the $n$ vertices of the regular $n$-gon. Only the identity fixes every vertex, so this gives an injection $D_{2n} \hookrightarrow S_n$.</li>
-    <li><b>Linear.</b> $GL_n(F)$ acts on $F^n$ by $A \cdot v = Av$, with two orbits, $\{0\}$ and $F^n \setminus \{0\}$. The units $F^\times$ act on $F^n$ by scaling, and the orbits of nonzero vectors are the lines through $0$ with $0$ removed.</li>
-    <li><b>Infinite orbits.</b> $\mathbb{Z}$ acts on $\mathbb{R}$ by $n \cdot x = x + n$. The orbit of $x$ is $x + \mathbb{Z}$, so the orbits are in bijection with $[0,1)$.</li>
-  </ul>
+  <span class="thm-label">Non-example.</span> A common <em>mistake</em> is writing $g \cdot x = xg$ and calling it a left action. It isn't one, since $(gh) \cdot x = xgh$ but $g \cdot (h \cdot x) = xhg$. Using $g \cdot x = xg^{-1}$ fixes the order.
 </div>
 
 <div class="thm-block thm">

@@ -79,3 +79,5 @@ ul.tight { margin: 0.3em 0; } ul.tight li { margin-bottom: 0.15em; }
 .ladder details { margin: 0.15em 0 0.1em; }
 .ladder summary { cursor: pointer; color: #1f6b6b; font-size: 0.9em; }
 .ladder details > div { margin: 0.25em 0 0.3em; padding-left: 0.6em; color: #333; }
+.ladder ol.parts { list-style: none; margin-left: 0.2em; }
+.ladder ol.parts .pl { font-weight: bold; margin-right: 0.25em; }

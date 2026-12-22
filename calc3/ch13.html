@@ -48,15 +48,6 @@ window.MathJax = {
 <p><b>Example.</b> The helix $\vec r(t) = \langle \cos t,\ \sin t,\ t\rangle$ projects to a circle in the $xy$-plane while $z$ climbs linearly with $t$.</p>
 
 <p><b>Curves as intersections.</b> A space curve often arises as the intersection of two surfaces. Below, the cylinder $x^2 + y^2 = 1$ meets the plane $z = x + y$ in the ellipse $\vec r(t) = \langle\cos t, \sin t, \cos t + \sin t\rangle$.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What vector function traces the curve where the cylinder $x^2 + y^2 = 4$ meets the plane $y + z = 3$?</b></p>
-<ol>
-<li>Parametrize the circle $x^2 + y^2 = 4$ in the $xy$-plane.</li>
-<li>Every point of the curve lies on the cylinder. What does that say about its $x$ and $y$?</li>
-<li>Use the plane to find $z$, and write $\vec r(t)$.</li>
-<li>Find the highest and lowest points of the curve.</li>
-<li>Find a vector function for the curve where the paraboloid $z = 1 - x^2 - y^2$ meets the vertical plane $y = x$.</li>
-</ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="curveIntersect"></canvas></div>
 
@@ -77,16 +68,6 @@ window.MathJax = {
 </ul>
 
 <p><b>Theorem.</b> If $|\vec r(t)| = c$ for every $t$, where $c$ is a constant, then $\vec r\,'(t) \perp \vec r(t)$ for every $t$. <em>Proof.</em> Differentiate $\vec r \cdot \vec r = c^2$ to get $2\vec r\,' \cdot \vec r = 0$.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Which way is the curve $\vec r(t) = \langle t, t^2, t^3\rangle$ heading at $t = 1$, and what is its tangent line there?</b></p>
-<ol>
-<li>Differentiate the line $\vec r(t) = \langle 1, 2, 3\rangle + t\langle 4, 5, 6\rangle$.</li>
-<li>Differentiate the circle $\vec r(t) = \langle \cos t, \sin t, 0\rangle$ and evaluate at $t = \frac\pi2$.</li>
-<li>Differentiate $\vec r(t) = \langle t, t^2, t^3\rangle$ and evaluate at $t = 1$.</li>
-<li>Write the tangent line and the unit tangent vector at $t = 1$.</li>
-<li>For the circle of step 2, $\vec r\,'(t) \perp \vec r(t)$. Is $\vec r\,'(1) \perp \vec r(1)$ for $\vec r(t) = \langle t, t^2, t^3\rangle$? Why does the theorem not apply?</li>
-<li>The curve $\vec r(t) = \langle \frac35\cos t, \frac35\sin t, \frac45\rangle$ is a circle on the unit sphere. Check that $\vec r\,' \perp \vec r$, and say why the theorem predicts it.</li>
-</ol></div>
 
 <p><b>Integral.</b> $\displaystyle \int_a^b \vec r(t)\,dt = \langle \int_a^b f\,dt,\ \int_a^b g\,dt,\ \int_a^b h\,dt\rangle.$</p>
 
@@ -97,15 +78,6 @@ window.MathJax = {
 <div class="formula">$\displaystyle L = \int_a^b |\vec r\,'(t)|\,dt = \int_a^b \sqrt{(f')^2 + (g')^2 + (h')^2}\,dt.$</div>
 
 <p>The <b>arc-length function</b> is $s(t) = \int_a^t |\vec r\,'(u)|\,du$, so $ds/dt = |\vec r\,'(t)|$ is the speed.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How long is the curve $\vec r(t) = \langle 2t, t^2, \frac13 t^3\rangle$ from $t = 0$ to $t = 3$?</b></p>
-<ol>
-<li>Find the length of the segment $\vec r(t) = t\langle 1, 2, 2\rangle$, $0 \le t \le 1$, with the arc length integral.</li>
-<li>For $\vec r(t) = \langle 2t, t^2, \frac13 t^3\rangle$, find $\vec r\,'(t)$ and simplify the speed $|\vec r\,'(t)|$.</li>
-<li>Find the length from $t = 0$ to $t = 3$.</li>
-<li>Find the arc-length function $s(t)$ measured from $t = 0$. How far has the point traveled at $t = 1$?</li>
-<li>Compare $L$ with the straight-line distance from $\vec r(0)$ to $\vec r(3)$.</li>
-</ol></div>
 
 <p><b>Curvature.</b> The curvature $\kappa$ measures how fast the unit tangent direction turns per unit of arc length. A line has $\kappa = 0$, and a circle of radius $R$ has $\kappa = 1/R$, so $1/\kappa$ is the radius of the best-fitting circle.</p>
 <div class="formula">$\kappa = \left|\dfrac{d\vec T}{ds}\right| = \dfrac{|\vec T\,'(t)|}{|\vec r\,'(t)|} = \dfrac{|\vec r\,'(t) \times \vec r\,''(t)|}{|\vec r\,'(t)|^3}.$</div>
@@ -116,24 +88,7 @@ window.MathJax = {
 <p><b>Principal unit normal.</b> $\vec N(t) = \dfrac{\vec T\,'(t)}{|\vec T\,'(t)|}.$ It points toward the concave side of the curve, toward the center of the best-fitting circle.</p>
 
 <p><b>Radius of curvature.</b> $\rho = 1/\kappa$. The <em>osculating circle</em> has radius $\rho$ and center $\vec r(t) + \rho \vec N(t)$. It is the best-fitting circle, matching the curve's first and second derivatives at the point.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Where does the ellipse $\frac{x^2}{4} + y^2 = 1$ bend most sharply, and where least?</b></p>
-<ol>
-<li>What are the curvatures of a line, of a circle of radius $2$, and of a circle of radius $\frac12$?</li>
-<li>Before computing, guess where the ellipse bends most sharply.</li>
-<li>Write the ellipse as $\vec r(t) = \langle 2\cos t, \sin t, 0\rangle$ and compute $\vec r\,'$, $\vec r\,''$, and $\vec r\,'\times\vec r\,''$.</li>
-<li>Find $\kappa(t)$.</li>
-<li>Find the curvature, the radius of curvature, and the center of the osculating circle at $(2, 0)$ and at $(0, 1)$.</li>
-</ol></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How does the curvature of the helix $\vec r(t) = \langle a\cos t, a\sin t, bt\rangle$, with $a &gt; 0$, depend on its radius $a$ and its rate of climb $b$?</b></p>
-<ol>
-<li>What is the curvature when $b = 0$?</li>
-<li>Before computing, guess whether the curvature goes up or down as $b$ grows.</li>
-<li>Compute $\vec r\,'$, $\vec r\,''$, $\vec r\,'\times\vec r\,''$, and their lengths.</li>
-<li>Find $\kappa$.</li>
-<li>Compare the radius of curvature with the radius $a$ of the cylinder.</li>
-</ol></div>
+
 
 <div class="fig-inline-canvas"><canvas data-fig="osculating"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="osculatingEllipse"></canvas></div>
 <div class="fig-inline-canvas"><canvas data-fig="frenetHelix"></canvas></div>
@@ -149,15 +104,6 @@ window.MathJax = {
 <p><em>Where these come from.</em> The dot product keeps the part of $\vec a$ along the motion and the cross product keeps the part across it. The turning term $a_N = \kappa|\vec v|^2$ is the circular motion formula $v^2/R$ with $\kappa = 1/R$.</p>
 <div class="note"><div class="note-name">Shortcut</div><p>Because $\vec T\perp\vec N$, the two components satisfy $|\vec a|^2=a_T^2+a_N^2$. So once we have $a_T$ we can get $a_N=\sqrt{|\vec a|^2-a_T^2}$ without computing a cross product.</p></div>
 <p>The component $a_T$ changes the speed, and $a_N$ is the turning (centripetal) part.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>A car drives around a circular track of radius $1$ while speeding up, with position $\vec r(t) = \langle \cos(t^2), \sin(t^2), 0\rangle$ for $t &gt; 0$. Which part of its acceleration speeds it up, and which part turns it?</b></p>
-<ol>
-<li>Straight motion first. For $\vec r(t) = \langle t^2, 0, 0\rangle$ with $t &gt; 0$, find $\vec a$, $a_T$, and $a_N$.</li>
-<li>Steady motion around the circle, $\vec r(t) = \langle \cos t, \sin t, 0\rangle$. Find $\vec a$, $a_T$, and $a_N$.</li>
-<li>For the car, find $\vec v$ and the speed.</li>
-<li>Find $a_T$ as the rate of change of the speed, and $a_N$ from the curvature of the track and the speed.</li>
-<li>Compute $\vec a$ and check that $|\vec a|^2 = a_T^2 + a_N^2$.</li>
-</ol></div>
 
 <p><b>Projectile motion.</b> In the plane, with $g \approx 9.8$ m/s$^2$ the acceleration due to gravity, $\vec a = -g\hat\jmath$. Integrate twice, using the initial values $\vec r(0)$ and $\vec v(0)$.</p>
 <p>Fire from the origin at angle $\alpha$ with speed $v_0$, so $\vec v(0) = (v_0 \cos\alpha)\hat\imath + (v_0\sin\alpha)\hat\jmath$. Then</p>
@@ -166,14 +112,25 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p><b>The range formula assumes equal launch and landing height.</b> $R=v_0^2\sin 2\alpha/g$ holds only when the projectile returns to its starting height. If it lands higher or lower, don't use it. Instead solve $y(t)=y_{\text{land}}$, the landing height, for the flight time and substitute into $x(t)$.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>A ball is thrown from a height of $2$ m with speed $14$ m/s at angle $30^\circ$ above the horizontal. Where does it land? Take $g = 9.8$ m/s$^2$.</b></p>
-<ol>
-<li>One dimension first. A ball is thrown straight up at $7$ m/s from a height of $2$ m. Integrate $y'' = -9.8$ twice.</li>
-<li>Write the initial velocity vector of the thrown ball.</li>
-<li>Integrate $\vec a = \langle 0, -9.8\rangle$ twice, using $\vec v(0)$ and $\vec r(0) = \langle 0, 2\rangle$.</li>
-<li>Find the maximum height.</li>
-<li>Find when and where the ball lands.</li>
-<li>Compute the range formula $R = v_0^2\sin 2\alpha/g$ for this throw. Why does it give a different answer?</li>
+<p><b>Let $\vec r(t) = \langle\cos t, \sin t, t\rangle$, the helix.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>The shadow of the helix in the $xy$-plane is $\langle\cos t, \sin t\rangle$. Find its speed and its curvature.</li>
+<li><span class="pl">(b)</span> <span class="dimtag">1D in 3D</span>Find $\vec r\,'(t)$, the speed, and the unit tangent $\vec T(t)$.</li>
+<li><span class="pl">(c)</span> Find the tangent line at $t = \tfrac\pi2$.</li>
+<li><span class="pl">(d)</span> Find the length of one turn, $0 \le t \le 2\pi$, and reparametrize $\vec r$ by arc length.</li>
+<li><span class="pl">(e)</span> Find the curvature $\kappa$, and compare it with the curvature of the shadow. Why is it smaller?</li>
+<li><span class="pl">(f)</span> Find the unit normal $\vec N(t)$. Which way does it point?</li>
+<li><span class="pl">(g)</span> A particle has position $\vec r(t)$. Find the tangential and normal components of its acceleration.</li>
+</ol></div>
+
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Let $\vec R(t) = \langle t, t, 1 - 2t^2\rangle$, the curve where the dome $z = 1 - x^2 - y^2$ meets the plane $y = x$. At $t = \tfrac12$ it passes through $P = (\tfrac12, \tfrac12, \tfrac12)$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>In the plane $y = x$, measure distance along the diagonal by $u = \sqrt2\,t$. Show that the curve is $z = 1 - u^2$, and find its curvature at $u = 0$.</li>
+<li><span class="pl">(b)</span> <span class="dimtag">1D in 3D</span>Find $\vec R\,'(t)$, $\vec R\,''(t)$, and the tangent line at $P$.</li>
+<li><span class="pl">(c)</span> Find the curvature $\kappa(t)$. Check that $\kappa(0)$ agrees with (a).</li>
+<li><span class="pl">(d)</span> A particle has position $\vec R(t)$. Find the tangential and normal components of its acceleration at $P$.</li>
+<li><span class="pl">(e)</span> Write the degree $2$ Taylor approximation of $\vec R$ at $t = \tfrac12$, and explain why it equals $\vec R$ exactly.</li>
 </ol></div>
 <div class="fig-inline-canvas"><canvas data-fig="projectile"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="projectileTNa"></canvas></div>
 </div>

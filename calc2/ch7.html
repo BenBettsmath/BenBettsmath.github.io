@@ -50,16 +50,7 @@ window.MathJax = {
 <div class="note"><div class="note-name">Shortcut</div><p>For a polynomial times $e^{ax}$, $\sin ax$, or $\cos ax$, a table organizes repeated integration by parts. List the derivatives of the polynomial down to $0$ in one column and repeated antiderivatives of the other factor in the next, then add the diagonal products with alternating signs $+, -, +, \dots$</p></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The minus sign in $-\int v\,du$ applies to the whole integral, and with repeated parts the signs alternate. A bad choice of $u$ is easy to spot: in $\int xe^x\,dx$, taking $u = e^x$ gives $\int \tfrac12x^2e^x\,dx$, which is worse. Switch the choice when the new integral is harder.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we choose $u$ and $dv$ in $\int\sqrt x\,\ln x\,dx$?</b></p>
-<ol>
-<li>In $\int xe^x\,dx$, compare the choices $u = x$ and $u = e^x$. Which gives a simpler $\int v\,du$?</li>
-<li>In $\int\sqrt x\,\ln x\,dx$, try $u = \sqrt x$ and $dv = \ln x\,dx$. What must we compute to find $v$? Is $\int v\,du$ simpler than the integral we started with?</li>
-<li>Try $u = \ln x$ and $dv = \sqrt x\,dx$ instead. Find $du$ and $v$.</li>
-<li>Write $uv - \int v\,du$ and simplify the new integrand.</li>
-<li>Finish the integral.</li>
-<li>What property of $\ln x$ made it the right choice for $u$?</li>
-</ol></div>
+
 </div>
 <div class="section"><h3>7.2 Trigonometric Integrals</h3>
 
@@ -75,13 +66,14 @@ window.MathJax = {
 <p><b>Example.</b> Both powers even:</p>
 <div class="formula">$\displaystyle\int_0^\pi\sin^2x\,dx = \frac12\int_0^\pi(1 - \cos 2x)\,dx = \frac12\Bigl[x - \frac12\sin 2x\Bigr]_0^\pi = \frac{\pi}{2}.$</div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>For $\int\sin^m x\cos^n x\,dx$, why does the method depend on whether $m$ and $n$ are odd?</b></p>
-<ol>
-<li>Evaluate $\int\sin^4x\cos x\,dx$.</li>
-<li>Evaluate $\int\cos^3x\,dx$ by writing $\cos^3x = (1 - \sin^2x)\cos x$.</li>
-<li>Why does the same trick fail for $\int\cos^2x\,dx$?</li>
-<li>Evaluate $\int\cos^2x\,dx$ with the half-angle identity.</li>
-<li>For $\int\sin^5x\cos^2x\,dx$, which factor do we save, and what is $u$? Evaluate the integral.</li>
+<p><b>Let $I_n = \displaystyle\int_0^{\pi/2}\sin^n x\,dx$ for $n = 0, 1, 2, \ldots$</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Find $I_0$ and $I_1$.</li>
+<li><span class="pl">(b)</span> Find $I_2$ with the half-angle formula.</li>
+<li><span class="pl">(c)</span> Find $I_3$ by writing $\sin^3 x = (1 - \cos^2 x)\sin x$.</li>
+<li><span class="pl">(d)</span> Integrate by parts with $u = \sin^{n-1}x$ and $dv = \sin x\,dx$ to show $I_n = \dfrac{n-1}{n}I_{n-2}$ for $n \ge 2$. <details><summary>Hint</summary><div>After integrating by parts, write $\cos^2 x = 1 - \sin^2 x$ and solve for $I_n$.</div></details></li>
+<li><span class="pl">(e)</span> Check (d) against (b) and (c). Then find $I_4$ and $I_5$.</li>
+<li><span class="pl">(f)</span> Explain why $I_5 \le I_4 \le I_3$ without computing them.</li>
 </ol></div>
 
 <p><b>Powers of tangent and secant,</b> $\int\tan^m x\sec^n x\,dx$.</p>
@@ -120,16 +112,7 @@ window.MathJax = {
 <p><b>Completing the square.</b> A quadratic $x^2 + bx + c$ under a root becomes one of the three forms after completing the square. For example $\sqrt{x^2 + 2x + 5} = \sqrt{(x + 1)^2 + 4}$, and then $x + 1 = 2\tan\theta$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not stop with an answer in $\theta$. Convert back with the triangle, and if $\theta$ itself appears, use $\theta = \sin^{-1}(x/a)$ (or $\tan^{-1}$, $\sec^{-1}$). For a definite integral, either convert back or change the limits to $\theta$ values, but do not mix the two. Also check whether ordinary substitution works first: $\int\frac{x}{\sqrt{x^2 + 4}}\,dx$ only needs $u = x^2 + 4$.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What does the substitution $x = a\sin\theta$ do to $\int_0^a\sqrt{a^2 - x^2}\,dx$, and what do its pieces mean?</b> We start from an integral whose value we already know from geometry. Here $a &gt; 0$.</p>
-<ol>
-<li>The graph of $y = \sqrt{a^2 - x^2}$ for $0 \le x \le a$ is which curve? What should the integral equal?</li>
-<li>Let $x = a\sin\theta$ with $0 \le \theta \le \pi/2$. Write $\sqrt{a^2 - x^2}$ and $dx$ in terms of $\theta$.</li>
-<li>Which values of $\theta$ correspond to $x = 0$ and $x = a$?</li>
-<li>Write the integral in $\theta$ and evaluate it.</li>
-<li>Now find the indefinite integral $\int\sqrt{a^2 - x^2}\,dx$ and convert back to $x$ with the triangle. <details><summary>Hint</summary><div>Write $\sin 2\theta = 2\sin\theta\cos\theta$ before converting back.</div></details></li>
-<li>For $0 &lt; x &lt; a$, the area under the circle from $0$ to $x$ splits, along the segment from the origin to $(x, \sqrt{a^2 - x^2})$, into a triangle and a circular sector. Which term of the indefinite integral from the previous step is the area of the triangle, and which is the area of the sector?</li>
-</ol></div>
+
 </div>
 <div class="section"><h3>7.4 Integration of Rational Functions by Partial Fractions</h3>
 
@@ -149,15 +132,7 @@ window.MathJax = {
 <p><b>Rationalizing substitutions.</b> An integrand with $\sqrt[n]{g(x)}$ can sometimes be made rational by $u = \sqrt[n]{g(x)}$. Example: in $\int\frac{dx}{1 + \sqrt x}$, put $u = \sqrt x$, so $x = u^2$ and $dx = 2u\,du$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Three setup errors are common. The first is skipping long division when $\deg P \ge \deg Q$. The second is giving a repeated factor $(x - r)^2$ only the term $\frac{A}{(x - r)^2}$ and forgetting $\frac{B}{x - r}$. The third is giving a quadratic factor a constant numerator $A$ instead of $Ax + B$.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Why does each kind of factor of $Q$ get the partial fraction terms it does?</b> We read the decomposition backward first, by adding fractions.</p>
-<ol>
-<li>Combine $\dfrac{2}{x - 1} - \dfrac{1}{x + 2}$ into one fraction.</li>
-<li>Combine $\dfrac1x + \dfrac{1}{x^2}$. Could a single term $\dfrac{A}{x^2}$ with $A$ constant produce the same fraction?</li>
-<li>A proper fraction with denominator $x(x^2 + 1)$ has a numerator of degree at most $2$, so $3$ coefficients. Count the unknown constants in $\dfrac Ax + \dfrac{B}{x^2 + 1}$ and in $\dfrac Ax + \dfrac{Bx + C}{x^2 + 1}$. Which form can match every such numerator?</li>
-<li>Write the form of the decomposition of $\dfrac{x + 4}{x^2(x + 2)}$, using constants $A_1$, $A_2$, $B$, and find them.</li>
-<li>Integrate $\dfrac{x + 4}{x^2(x + 2)}$.</li>
-</ol></div>
+
 </div>
 <div class="section"><h3>7.5 Strategy for Integration</h3>
 
@@ -169,16 +144,7 @@ window.MathJax = {
   <li><b>Try again.</b> Try a different substitution, multiply by a suitable form of $1$, or combine methods (a substitution followed by parts is common: $\int e^{\sqrt x}\,dx$ with $u = \sqrt x$ becomes $\int 2ue^u\,du$).</li>
 </ol>
 <p><b>Not every integral has an elementary answer.</b> A function is <em>elementary</em> if it is built from polynomials, roots, exponentials, logarithms, trig and inverse trig functions by arithmetic and composition. The antiderivatives of $e^{x^2}$, $\sin(x^2)$, $\frac{\sin x}{x}$, $\frac{1}{\ln x}$, and $\sqrt{1 + x^3}$ exist (the integrands are continuous on their domains) but are not elementary. For definite integrals of these we approximate.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How does the method change when the integrand changes only a little?</b> We ask the same question about five integrals built from $x^2 \pm 4$.</p>
-<ol>
-<li>Evaluate $\displaystyle\int\frac{x}{x^2 + 4}\,dx$.</li>
-<li>Evaluate $\displaystyle\int\frac{dx}{x^2 + 4}$.</li>
-<li>Evaluate $\displaystyle\int\frac{dx}{x^2 - 4}$.</li>
-<li>Evaluate $\displaystyle\int\frac{dx}{\sqrt{x^2 + 4}}$.</li>
-<li>Evaluate $\displaystyle\int\frac{x}{\sqrt{x^2 + 4}}\,dx$.</li>
-<li>Which features of the integrand decided the method in the steps above?</li>
-</ol></div>
+
 </div>
 <div class="section"><h3>7.7 Approximate Integration</h3>
 
@@ -209,14 +175,14 @@ S_n &amp;= \tfrac{\Delta x}{3}\,[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \cdots +
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>$K$ must bound $|f''|$ (or $|f^{(4)}|$) on the <em>whole</em> interval, so take the largest value of $|f''|$, not its value at one point. Simpson's rule with odd $n$ is undefined. The error bound gives an $n$ that is guaranteed to work, which need not be the smallest such $n$.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we tell whether $T_n$ or $M_n$ overestimates, and how do we choose $n$ for a given accuracy?</b></p>
-<ol>
-<li>Let $f(x) = x^2$ on $[0, 2]$ with $n = 2$. Compute $T_2$ and $M_2$, and compare with the exact value $\int_0^2x^2\,dx = \tfrac83$.</li>
-<li>Explain the result of the first step with concavity.</li>
-<li>Compute the errors $E_T$ and $E_M$ from the first step and compare them with the error bounds, using $K = 2$.</li>
-<li>Predict $E_T$ for $n = 4$ without computing $T_4$, then check.</li>
-<li>Now let $f(x) = e^{-x^2}$ on $[0, 1]$. Then $f''(x) = (4x^2 - 2)e^{-x^2}$, which increases on $[0, 1]$ from $-2$ to $2/e$. Find a number $K$ with $|f''(x)| \le K$ on $[0, 1]$.</li>
-<li>How large must $n$ be for the error bound for $M_n$ to guarantee $|E_M| \le 0.0001$?</li>
+<p><b>Let $A = \displaystyle\int_0^1\sqrt{1 - x^2}\,dx$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Which region has area $A$? Find $A$ by geometry.</li>
+<li><span class="pl">(b)</span> Evaluate $A$ with the substitution $x = \sin\theta$. What do $\theta$, $dx$, and the new limits mean in the picture?</li>
+<li><span class="pl">(c)</span> Compute $T_2$ and $M_2$ for $A$. Which is too big and which is too small? Explain with the shape of the graph.</li>
+<li><span class="pl">(d)</span> Multiply by $4$ to get two estimates of $\pi$.</li>
+<li><span class="pl">(e)</span> Why can't we use the error bound for $T_n$ here? <details><summary>Hint</summary><div>Look at $f''(x)$ near $x = 1$, where $f(x) = \sqrt{1 - x^2}$.</div></details></li>
+<li><span class="pl">(f)</span> Evaluate $\displaystyle\int_0^1 x\sqrt{1 - x^2}\,dx$. Why is the substitution $x = \sin\theta$ not needed here?</li>
 </ol></div>
 </div>
 <div class="section"><h3>7.8 Improper Integrals</h3>
@@ -251,14 +217,13 @@ S_n &amp;= \tfrac{\Delta x}{3}\,[f(x_0) + 4f(x_1) + 2f(x_2) + 4f(x_3) + \cdots +
 <p>Also $\int_{-\infty}^\infty x\,dx$ diverges, even though $\int_{-t}^t x\,dx = 0$ for every $t$. The two halves must converge separately.</p>
 <p>In the comparison theorem, being smaller than a divergent integral, or bigger than a convergent one, tells us nothing.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we decide whether $\displaystyle\int_1^\infty\frac{x}{x^3 + 1}\,dx$ converges, and in which direction should a comparison go?</b></p>
-<ol>
-<li>Which of $\int_1^\infty x^{-1/2}\,dx$, $\int_1^\infty x^{-1}\,dx$, $\int_1^\infty x^{-2}\,dx$ converge?</li>
-<li>For large $x$, $\dfrac{x}{x^3 + 1}$ behaves like which power of $x$? Do we expect convergence?</li>
-<li>Show that $\dfrac{x}{x^3 + 1} \le \dfrac{1}{x^2}$ for $x \ge 1$, and conclude.</li>
-<li>Ask the same question about $\displaystyle\int_1^\infty\frac{x^2}{x^3 + 1}\,dx$. Which power does the integrand behave like, and which direction of inequality do we need?</li>
-<li>Find such a lower bound for $x \ge 1$ and conclude.</li>
-<li>The inequality $\dfrac{x^2}{x^3 + 1} \le \dfrac1x$ is also true. Why does it not help?</li>
+<p><b>Let $f(x) = \dfrac{1}{x^2 + x}$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Write $f$ in partial fractions.</li>
+<li><span class="pl">(b)</span> Find $\displaystyle\int f(x)\,dx$.</li>
+<li><span class="pl">(c)</span> Does $\displaystyle\int_1^\infty f(x)\,dx$ converge? If so, find its value.</li>
+<li><span class="pl">(d)</span> Decide (c) a second way, by comparing $f$ with $\dfrac{1}{x^2}$ on $[1, \infty)$, without integrating.</li>
+<li><span class="pl">(e)</span> Does $\displaystyle\int_0^1 f(x)\,dx$ converge? Which comparison decides this?</li>
 </ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>

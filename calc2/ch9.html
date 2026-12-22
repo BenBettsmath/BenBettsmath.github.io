@@ -46,30 +46,13 @@ window.MathJax = {
 <p><b>Example.</b> Show $y = Ce^{x^2}$ solves $y' = 2xy$ for every constant $C$, and solve the IVP with $y(0) = 3$. Differentiating, $y' = 2xCe^{x^2} = 2xy$. The condition gives $C = 3$, so $y = 3e^{x^2}$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Checking a solution means substituting it into <em>both</em> sides of the equation and simplifying until they agree, and separately checking the initial condition. A function can satisfy the equation and miss the initial condition, or the reverse.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we turn a sentence about rates into a differential equation, and read its behavior without solving it?</b></p>
-<ol>
-<li>The amount $y(t)$ of a drug in the bloodstream (in mg, with $t$ in hours) decreases at a rate proportional to $y$. Write the equation with a constant $k &gt; 0$.</li>
-<li>The drug is also infused at a constant rate of $5$ mg/h. How does the equation change?</li>
-<li>Take $k = 0.5$. Find the equilibrium solution.</li>
-<li>If $y(0) = 4$, is $y$ increasing or decreasing at $t = 0$? What if $y(0) = 12$?</li>
-<li>What do you expect $y(t)$ to do as $t \to \infty$, from either starting value?</li>
-</ol></div>
+
 </div>
 <div class="section"><h3>9.2 Direction Fields and Euler's Method</h3>
 
 <p class="part"><b>Direction field.</b> A first order equation $y' = F(x, y)$ says that at the point $(x, y)$, a solution curve through that point has slope $F(x, y)$. Draw a short segment of that slope at each point of a grid. The result is a <b>direction field</b> (or slope field). A solution curve is tangent to the field everywhere, so we can sketch solutions by following the segments.</p>
 
 <p><b>Autonomous equations.</b> If the right side depends only on $y$, $y' = f(y)$, the equation is <b>autonomous</b>. Its field is the same along every horizontal line, and each root $c$ of $f(c) = 0$ gives a horizontal equilibrium solution $y = c$.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we sketch the solutions of $y' = y^2 - 1$ from its direction field?</b></p>
-<ol>
-<li>Compute the slope $y'$ at the points $(0, 0)$, $(0, 2)$, $(0, -2)$, and $(3, 2)$.</li>
-<li>Why is the field the same along every horizontal line?</li>
-<li>Find the equilibrium solutions.</li>
-<li>On which intervals of $y$ do solutions increase, and on which do they decrease?</li>
-<li>Describe the solution with $y(0) = 0$ and the solution with $y(0) = 2$ as $x$ increases. Which equilibrium do nearby solutions approach, and which do they move away from?</li>
-</ol></div>
 
 <p><b>Euler's method.</b> Start at $(x_0, y_0)$ and choose a <b>step size</b> $h$. Follow the tangent line for one step, then recompute the slope and repeat.</p>
 <div class="formula">$x_n = x_{n-1} + h, \qquad y_n = y_{n-1} + h\,F(x_{n-1}, y_{n-1}).$</div>
@@ -82,16 +65,7 @@ window.MathJax = {
 <p><b>Example.</b> $y' = x + y$, $y(0) = 1$, with $h = 0.5$. Then $y_1 = 1 + 0.5(0 + 1) = 1.5$ at $x = 0.5$, and $y_2 = 1.5 + 0.5(0.5 + 1.5) = 2.5$ at $x = 1$. The exact solution is $y = 2e^x - x - 1$, with $y(1) = 2e - 2 \approx 3.44$. The estimate is low because this solution is concave up.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Each step uses the slope at the <em>previous</em> point $(x_{n-1}, y_{n-1})$, not at the new one. Keep a table with columns $n$, $x_n$, $y_n$, $F(x_n, y_n)$ so the slope used for the next step is always in the row above.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How large is the error in Euler's method, and what does halving $h$ do?</b> We test the method on an equation whose solution we know, $y' = y$ with $y(0) = 1$, whose solution is $y = e^x$.</p>
-<ol>
-<li>Estimate $y(1)$ with one step of size $h = 1$.</li>
-<li>Estimate $y(1)$ with two steps of size $h = 0.5$.</li>
-<li>Estimate $y(1)$ with four steps of size $h = 0.25$.</li>
-<li>With $n$ steps of size $h = 1/n$, what is the estimate of $y(1)$? What is its limit as $n \to \infty$?</li>
-<li>The error is $e - y_n$, the exact value minus the estimate. Compute the errors for $h = 1$, $0.5$, $0.25$. What happens to the error each time $h$ is halved?</li>
-<li>Why are all the estimates too small?</li>
-</ol></div>
+
 </div>
 <div class="section"><h3>9.3 Separable Equations</h3>
 
@@ -115,14 +89,13 @@ window.MathJax = {
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Dividing by $f(y)$ assumes $f(y) \ne 0$. Each root $c$ of $f$ gives a constant solution $y = c$ that the separated formula may miss (for $y' = xy^2$ this is $y = 0$).</p>
 <p>One constant is enough. Write $+C$ on one side only. For $y' = ky$, after exponentiating, $\ln|y| = kt + C$ becomes $y = Ae^{kt}$ with $A = \pm e^C$, and $A = 0$ recovers the missing equilibrium solution.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we solve the initial value problem $\dfrac{dy}{dx} = e^{x - y}$, $y(0) = 1$?</b> We start from two separable equations we can already solve.</p>
-<ol>
-<li>Solve $\dfrac{dy}{dx} = 3x^2$ with $y(0) = 1$. This is separable with $f(y) = 1$.</li>
-<li>Solve $\dfrac{dy}{dx} = y$ with $y(0) = 2$ by separating.</li>
-<li>Is $\dfrac{dy}{dx} = e^{x - y}$ separable? Write the right side as $g(x)f(y)$.</li>
-<li>Separate and integrate.</li>
-<li>Use $y(0) = 1$ to find $C$, then solve for $y$.</li>
-<li>Check your solution by substituting it into both sides of the equation.</li>
+<p><b>A cup of coffee at $90^\circ$C is put in a room at $20^\circ$C. It cools at a rate proportional to the difference between its temperature $T(t)$ and the temperature of the room, and after $10$ minutes it is at $60^\circ$C.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Write a differential equation for $T(t)$. Which constant solution does it have?</li>
+<li><span class="pl">(b)</span> Without solving, describe how $T(t)$ behaves for large $t$, and decide whether its graph is concave up or concave down.</li>
+<li><span class="pl">(c)</span> Solve the equation by separating variables.</li>
+<li><span class="pl">(d)</span> Find the constant of proportionality.</li>
+<li><span class="pl">(e)</span> When does the coffee reach $30^\circ$C?</li>
 </ol></div>
 </div>
 <div class="section"><h3>9.4 Models for Population Growth</h3>
@@ -145,13 +118,14 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>In the logistic model $k$ is the growth rate only for small $P$. The actual relative growth rate $\frac{1}{P}\frac{dP}{dt} = k(1 - P/M)$ decreases linearly in $P$. Also, a solution starting below $M$ never reaches or crosses $M$, since two solutions of the equation cannot cross.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Why is the logistic solution concave up below $M/2$ and concave down above it?</b> Here $P(t)$ solves $\dfrac{dP}{dt} = kP\bigl(1 - \frac PM\bigr)$ with $k, M &gt; 0$.</p>
-<ol>
-<li>Let $F(P) = kP\bigl(1 - \frac PM\bigr)$. For which $P$ is $F$ largest, and what is its largest value?</li>
-<li>Differentiate $\dfrac{dP}{dt} = F(P)$ with respect to $t$ to find $\dfrac{d^2P}{dt^2}$.</li>
-<li>For $0 &lt; P &lt; M$, which factor decides the sign of $\dfrac{d^2P}{dt^2}$?</li>
-<li>What is the concavity of a solution with $P &gt; M$?</li>
-<li>In the example above ($M = 1000$, $k = 0.4$), how fast is the population growing when it reaches $500$?</li>
+<p><b>Let $P(t)$ solve $\dfrac{dP}{dt} = 0.5P\left(1 - \dfrac{P}{1000}\right)$ with $P(0) = 200$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Find the equilibrium solutions. Which of them do nearby solutions approach?</li>
+<li><span class="pl">(b)</span> Without solving, find the values of $P$ where solutions are concave up. <details><summary>Hint</summary><div>Differentiate the equation with respect to $t$.</div></details></li>
+<li><span class="pl">(c)</span> Use Euler's method with step $h = 1$ to estimate $P(2)$. Is the estimate too big or too small?</li>
+<li><span class="pl">(d)</span> Solve the equation by separating variables.</li>
+<li><span class="pl">(e)</span> Compute $P(2)$ from (d), and compare with (c).</li>
+<li><span class="pl">(f)</span> When does $P$ reach $500$? Check that this is where the concavity found in (b) changes.</li>
 </ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>

@@ -54,17 +54,7 @@ window.MathJax = {
 <p><b>Example.</b> Let $f(x) = x^5 + 2x + 1$. Since $f'(x) = 5x^4 + 2 &gt; 0$ for every $x$, $f$ is one-to-one. To find $(f^{-1})'(4)$, first find $f^{-1}(4)$: we need $x$ with $x^5 + 2x + 1 = 4$, and $x = 1$ works. So $(f^{-1})'(4) = 1/f'(1) = 1/7$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Evaluate $f'$ at $f^{-1}(a)$, not at $a$. In the example, $1/f'(4)$ is wrong. The input $4$ is a <em>height</em> on the graph of $f$, and we need the slope of $f$ at the point with that height.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we find $(f^{-1})'(a)$ when we cannot solve for $f^{-1}$?</b> We first check the slope rule on functions whose inverses we can write down.</p>
-<ol>
-<li>Let $f(x) = 3x - 2$, so $f^{-1}(x) = (x + 2)/3$. What are the slopes of $f$ and of $f^{-1}$?</li>
-<li>Let $f(x) = x^2$ for $x \ge 0$, so $f^{-1}(x) = \sqrt x$. The point $(3, 9)$ is on the graph of $f$. Which point on the graph of $f^{-1}$ corresponds to it?</li>
-<li>For the same $f$, compute $f'(3)$ and $(f^{-1})'(9)$ from the formulas. How are they related?</li>
-<li>Which of the two numbers $9$ and $3$ is a height on the graph of $f$? Write $3$ in terms of $f^{-1}$ and $9$, and use this to write $(f^{-1})'(9)$ in terms of $f'$ and $f^{-1}$.</li>
-<li>Now let $f(x) = x^3 + x$. We cannot easily solve $y = x^3 + x$ for $x$. Why is $f$ still one-to-one?</li>
-<li>Find the number $b$ with $f(b) = 2$ by trying small integers.</li>
-<li>Find $(f^{-1})'(2)$ with the formula from the earlier steps.</li>
-</ol></div>
+
 </div>
 <div class="section"><h3>6.2–6.4 Exponential and Logarithmic Functions</h3>
 
@@ -89,12 +79,14 @@ window.MathJax = {
 <div class="formula">$\dfrac{d}{dx}\,b^x = b^x \ln b, \qquad \dfrac{d}{dx}\log_b x = \dfrac{1}{x\ln b}, \qquad \displaystyle\int b^x\,dx = \frac{b^x}{\ln b} + C, \qquad \frac{d}{dx}\ln g(x) = \frac{g'(x)}{g(x)}.$</div>
 <p>The last rule gives $\int \tan x\,dx = -\ln|\cos x| + C = \ln|\sec x| + C$, with $u = \cos x$.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Why does $\int \frac{dx}{x}$ equal $\ln|x| + C$, with an absolute value?</b></p>
-<ol>
-<li>What is the domain of $\ln x$? What is the domain of $1/x$? On which part of the domain of $1/x$ is $\ln x$ an antiderivative?</li>
-<li>For $x &lt; 0$, let $g(x) = \ln(-x)$. Find $g'(x)$ with the chain rule.</li>
-<li>Which single formula equals $\ln x$ for $x &gt; 0$ and $\ln(-x)$ for $x &lt; 0$? What is its derivative for $x \ne 0$?</li>
-<li>Evaluate $\displaystyle\int_{-e}^{-1}\frac{dx}{x}$. Does the sign of the answer agree with the graph of $1/x$ on $[-e, -1]$?</li>
+<p><b>Let $f(x) = x + e^x$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Show that $f$ is one-to-one. What are the domain and range of $f$ and of $f^{-1}$?</li>
+<li><span class="pl">(b)</span> Find $f(0)$, and use it to find $(f^{-1})'(1)$.</li>
+<li><span class="pl">(c)</span> Write the tangent line to the graph of $f^{-1}$ at $x = 1$.</li>
+<li><span class="pl">(d)</span> Check (c) a second way. Write the tangent line to the graph of $f$ at $(0, 1)$, and reflect it in the line $y = x$.</li>
+<li><span class="pl">(e)</span> Find $\displaystyle\int\frac{1 + e^x}{x + e^x}\,dx$. Where is your antiderivative defined?</li>
+<li><span class="pl">(f)</span> Find $\displaystyle\int_0^1 f(x)\,dx$, and use it to find $\displaystyle\int_1^{1 + e} f^{-1}(y)\,dy$. <details><summary>Hint</summary><div>Reflect the region under the graph of $f^{-1}$ in the line $y = x$. Together with the region under $f$, it fills a rectangle.</div></details></li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="expBase"></canvas><div class="fig-cap"><b>The slope of $b^x$ at $0$ is $\ln b$.</b>Slide $b$. The tangent at $(0, 1)$ has slope exactly $1$ only when $b = e$. The orange curve is the reflection of the blue one across $y = x$.</div></div>
@@ -106,16 +98,6 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>There are three different rules, and the choice depends on where the variable is. For a variable base and a constant exponent, $\frac{d}{dx}x^n = n x^{n-1}$. For a constant base and a variable exponent, $\frac{d}{dx}b^x = b^x\ln b$. When the variable is in both, use logarithmic differentiation. Applying the power rule to $2^x$ or to $x^x$ is wrong.</p>
 <p>Also $\ln(a + b) \ne \ln a + \ln b$. The logarithm of a sum does not simplify.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we differentiate $x^x$?</b> The variable is in both the base and the exponent, so neither rule we know applies directly.</p>
-<ol>
-<li>Differentiate $x^3$ and $3^x$. Where is the variable in each?</li>
-<li>Write $3^x$ as a power of $e$ and differentiate it with the chain rule. <details><summary>Hint</summary><div>Use $a = e^{\ln a}$ for $a &gt; 0$.</div></details></li>
-<li>For $x &gt; 0$, write $x^x$ as a power of $e$ in the same way.</li>
-<li>Differentiate $e^{x\ln x}$ with the chain rule.</li>
-<li>Now take $\ln$ of $y = x^x$ and differentiate implicitly. Do we get the same answer?</li>
-<li>The power rule would give $x\cdot x^{x-1} = x^x$ and the exponential rule would give $x^x\ln x$. How do these compare with the correct answer?</li>
-</ol></div>
 
 <p><b>$e$ as a limit.</b></p>
 <div class="formula">$\displaystyle e = \lim_{x \to 0}(1 + x)^{1/x} = \lim_{n\to\infty}\Bigl(1 + \frac1n\Bigr)^n.$</div>
@@ -140,13 +122,13 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Find $k$ from data with logarithms and keep it exact ($k = \tfrac{1}{t}\ln\tfrac{y(t)}{y(0)}$) until the last step. Rounding $k$ early compounds error through the exponential. For decay, $k$ comes out negative, so do not insert another minus sign.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Given two measurements of a decaying quantity, how do we find its half-life?</b></p>
-<ol>
-<li>A quantity starts at $100$ and doubles every $5$ hours. How much is there after $5$, $10$, and $15$ hours?</li>
-<li>Write the amount after $t$ hours as $100\cdot 2^{t/5}$ and check it at $t = 10$. Then write $2^{t/5}$ as $e^{kt}$. What is $k$?</li>
-<li>A sample decays from $80$ mg to $60$ mg in $3$ days. Write $y(t) = 80e^{kt}$ with $t$ in days, and use $y(3) = 60$ to find $k$ exactly.</li>
-<li>Why must $k$ be negative here? Check that the formula agrees.</li>
-<li>Find the half-life $T$ from $e^{kT} = \tfrac12$.</li>
+<p><b>A radioactive sample has mass $100$ mg at $t = 0$ and $80$ mg at $t = 3$ years, and it decays at a rate proportional to its mass.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Write a differential equation for the mass $m(t)$, and its general solution.</li>
+<li><span class="pl">(b)</span> Find the rate constant $k$.</li>
+<li><span class="pl">(c)</span> Find the half-life.</li>
+<li><span class="pl">(d)</span> When will $10$ mg remain?</li>
+<li><span class="pl">(e)</span> How long does it take for the mass to go from $80$ mg to $64$ mg? Answer without computing $m(t)$.</li>
 </ol></div>
 </div>
 <div class="section"><h3>6.6 Inverse Trigonometric Functions</h3>
@@ -174,13 +156,13 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>$\sin^{-1}(\sin\tfrac{3\pi}{4})$ is $\tfrac{\pi}{4}$, not $\tfrac{3\pi}{4}$. The output of $\sin^{-1}$ must lie in $[-\pi/2, \pi/2]$, so we look for the angle in that range with the same sine, $\tfrac{\sqrt2}{2}$.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we simplify $\tan(\cos^{-1}x)$, with the correct sign?</b> We work a number first, then the same steps with $x$.</p>
-<ol>
-<li>Let $\theta = \cos^{-1}\tfrac35$. What is $\cos\theta$? The range of $\cos^{-1}$ is $[0, \pi]$. Which half of it contains $\theta$?</li>
-<li>Draw a right triangle with angle $\theta$, adjacent side $3$, and hypotenuse $5$. Find the opposite side and $\tan\theta$.</li>
-<li>Now let $\theta = \cos^{-1}(-\tfrac35)$. In which quadrant is $\theta$, and what is $\tan\theta$?</li>
-<li>For $0 &lt; x \le 1$, let $\theta = \cos^{-1}x$ and repeat the triangle step with adjacent side $x$ and hypotenuse $1$ to find $\tan\theta$.</li>
-<li>Does the formula $\dfrac{\sqrt{1 - x^2}}{x}$ also give the right sign for $-1 \le x &lt; 0$? Test it at $x = -\tfrac35$.</li>
+<p><b>Let $\theta = \cos^{-1}x$, for $-1 \le x \le 1$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Take $x = \tfrac13$. Draw a right triangle with angle $\theta$, and find $\sin\theta$ and $\tan\theta$.</li>
+<li><span class="pl">(b)</span> For $0 &lt; x \le 1$, write $\sin(\cos^{-1}x)$ and $\tan(\cos^{-1}x)$ as algebraic functions of $x$.</li>
+<li><span class="pl">(c)</span> For $-1 \le x &lt; 0$ the angle $\theta$ does not fit in a right triangle. Do the formulas from (b) still hold? <details><summary>Hint</summary><div>Which quadrant is $\theta$ in, and what are the signs of $\sin\theta$ and $\tan\theta$ there?</div></details></li>
+<li><span class="pl">(d)</span> Differentiate $\cos\theta = x$ implicitly, and use (b) to find $\dfrac{d}{dx}\cos^{-1}x$.</li>
+<li><span class="pl">(e)</span> Evaluate $\displaystyle\int_0^{1/2}\frac{dx}{\sqrt{1 - x^2}}$ once with $\sin^{-1}$ and once with $\cos^{-1}$, and check that the answers agree.</li>
 </ol></div>
 </div>
 <div class="section"><h3>6.7 Hyperbolic Functions</h3>
@@ -209,15 +191,6 @@ window.MathJax = {
 <div class="formula">$\sinh^{-1}x = \ln\bigl(x + \sqrt{x^2 + 1}\bigr), \qquad \cosh^{-1}x = \ln\bigl(x + \sqrt{x^2 - 1}\bigr)\ (x \ge 1), \qquad \tanh^{-1}x = \tfrac12\ln\dfrac{1 + x}{1 - x}\ (|x| &lt; 1).$</div>
 <p><em>Why, for $\sinh^{-1}$.</em> $y = \sinh^{-1}x$ means $x = (e^y - e^{-y})/2$. Multiply by $2e^y$: $(e^y)^2 - 2x\,e^y - 1 = 0$, a quadratic in $e^y$. Its positive root is $e^y = x + \sqrt{x^2 + 1}$.</p>
 <div class="formula">$\dfrac{d}{dx}\sinh^{-1}x = \dfrac{1}{\sqrt{1 + x^2}}, \qquad \dfrac{d}{dx}\cosh^{-1}x = \dfrac{1}{\sqrt{x^2 - 1}}, \qquad \dfrac{d}{dx}\tanh^{-1}x = \dfrac{1}{1 - x^2}.$</div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we find a formula for $\cosh^{-1}x$?</b> We solve $\cosh y = x$ for $y$, as was done above for $\sinh^{-1}$.</p>
-<ol>
-<li>Solve $e^{2y} - 5e^y + 6 = 0$ for $y$ by writing it as a quadratic in $u = e^y$.</li>
-<li>Let $x \ge 1$ and $y \ge 0$ with $\cosh y = x$. Multiply $x = (e^y + e^{-y})/2$ by $2e^y$ and write the result as a quadratic in $u = e^y$.</li>
-<li>Solve for $u$.</li>
-<li>The two roots multiply to $1$. Which one satisfies $u \ge 1$, as $y \ge 0$ requires? Write $\cosh^{-1}x$ as a logarithm.</li>
-<li>Write $\ln\bigl(x - \sqrt{x^2 - 1}\bigr)$ in terms of $\cosh^{-1}x$. Why did this second root appear?</li>
-</ol></div>
 
 <p><b>Example.</b> $\sinh(\ln x) = \dfrac{e^{\ln x} - e^{-\ln x}}{2} = \dfrac{x - 1/x}{2} = \dfrac{x^2 - 1}{2x}$ for $x &gt; 0$. And $\frac{d}{dx}\tanh(3x) = 3\operatorname{sech}^2(3x)$ by the chain rule.</p>
 
@@ -248,13 +221,14 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>L'Hôpital's rule can lead back to the original limit. For $\displaystyle\lim_{x\to\infty}\frac{\sqrt{x^2 + 1}}{x}$ it produces $\frac{x}{\sqrt{x^2 + 1}}$, then the original quotient again. Algebra settles it: divide top and bottom by $x$ to get $\sqrt{1 + 1/x^2} \to 1$.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How do we evaluate a limit of type $1^\infty$, such as $\displaystyle\lim_{x\to 0^+}(1 + 2x)^{1/x}$?</b></p>
-<ol>
-<li>Evaluate $(1 + 2x)^{1/x}$ at $x = 0.1$ and $x = 0.01$ with a calculator.</li>
-<li>The base tends to $1$. Why is the limit not simply $1$?</li>
-<li>Let $y = (1 + 2x)^{1/x}$. Write $\ln y$ as a quotient. Which indeterminate form is it as $x \to 0^+$?</li>
-<li>Find $\displaystyle\lim_{x\to0^+}\ln y$ with L'Hôpital's rule.</li>
-<li>The limit $2$ is the limit of which quantity? Find $\lim y$ and compare with the first step.</li>
+<p><b>Let $g(x) = x^x$ for $x &gt; 0$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Why does neither the power rule nor the rule for $\dfrac{d}{dx}a^x$ give $g'(x)$?</li>
+<li><span class="pl">(b)</span> Write $g(x) = e^{x\ln x}$, and differentiate.</li>
+<li><span class="pl">(c)</span> Find $g'(x)$ a second way, by logarithmic differentiation.</li>
+<li><span class="pl">(d)</span> Find the critical number of $g$ and the minimum value of $g$.</li>
+<li><span class="pl">(e)</span> Find $\displaystyle\lim_{x \to 0^+} x^x$. <details><summary>Hint</summary><div>First find the limit of $\ln g(x) = \dfrac{\ln x}{1/x}$.</div></details></li>
+<li><span class="pl">(f)</span> Find $\displaystyle\lim_{x \to \infty} x^{1/x}$ the same way.</li>
 </ol></div>
 </div>
 <div class="section"><h3>Practice problems</h3>

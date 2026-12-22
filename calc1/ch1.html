@@ -46,16 +46,7 @@ window.MathJax = {
 
 <p><b>Velocity.</b> If $s(t)$ is the position of an object at time $t$, its <b>average velocity</b> over $[a, a + h]$ is $\dfrac{s(a + h) - s(a)}{h}$, the slope of a secant line on the graph of $s$. Its <b>instantaneous velocity</b> at time $a$ is the value these average velocities approach as $h \to 0$, the slope of the tangent line. Tangent slope and velocity are the same limit.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the slope of the tangent line to $y = x^2$ at $P = (1, 1)$?</b> A second point equal to $P$ gives no slope, so we approach $P$ with secant lines.</p>
-<ol>
-<li>Find the slope of the secant line through $P = (1, 1)$ and $Q = (3, 9)$, and then through $P$ and $Q = (2, 4)$.</li>
-<li>Find the slope through $P$ and $Q = (1.1, 1.21)$, and through $P$ and $Q = (0.9, 0.81)$. Which number do the slopes seem to approach?</li>
-<li>Let $Q = (1 + h, (1 + h)^2)$ with $h \neq 0$. Write the slope $m_{PQ}$ of the secant line through $P$ and $Q$, and simplify it.</li>
-<li>What value does $m_{PQ}$ approach as $h \to 0$? What do we get if we substitute $h = 0$ into $\frac{(1 + h)^2 - 1}{h}$ before simplifying?</li>
-<li>Write the equation of the tangent line at $P$.</li>
-<li>A ball is at position $s(t) = t^2$ meters at time $t$ seconds. Find its average velocity over $[1, 1 + h]$ and its instantaneous velocity at $t = 1$.</li>
-</ol></div>
+
 </div>
 
 <div class="section"><h3>1.2 The Limit of a Function</h3>
@@ -70,15 +61,6 @@ window.MathJax = {
 
 <div class="fig-inline-canvas"><canvas data-fig="oneSided"></canvas><div class="fig-cap"><b>A jump.</b> $f(x) = x + 1$ for $x &lt; 1$, $f(x) = \tfrac12 + (x - 1)^2$ for $x &gt; 1$, and $f(1) = 3$. The left limit is $2$, the right limit is $\tfrac12$, so the two-sided limit does not exist. The value $f(1) = 3$ plays no role.</div></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Does $\displaystyle\lim_{x \to 0}\frac{|x|}{x}$ exist?</b></p>
-<ol>
-<li>Evaluate $\frac{|x|}{x}$ at $x = 2$, $x = 0.01$, $x = -2$, and $x = -0.01$.</li>
-<li>Simplify $\frac{|x|}{x}$ for $x &gt; 0$ and for $x &lt; 0$.</li>
-<li>Find $\displaystyle\lim_{x \to 0^+}\frac{|x|}{x}$ and $\displaystyle\lim_{x \to 0^-}\frac{|x|}{x}$.</li>
-<li>Does the two-sided limit exist?</li>
-<li>Let $f(x) = \frac{|x|}{x}$ for $x \neq 0$ and $f(0) = 1$. Does $\lim_{x \to 0} f(x)$ exist now?</li>
-</ol></div>
 
 <p><b>Infinite limits.</b> $\displaystyle\lim_{x \to a} f(x) = \infty$ means $f(x)$ becomes arbitrarily large (and positive) as $x$ approaches $a$, $x \neq a$. The limit $-\infty$ and the one-sided versions are defined similarly. In this case the limit does not exist as a number, and the symbol $\infty$ records how it fails to exist.</p>
 
@@ -88,15 +70,6 @@ window.MathJax = {
 
 <div class="fig-inline-canvas"><canvas data-fig="vertAsym"></canvas><div class="fig-cap"><b>Vertical asymptote at $x = 2$.</b> $f(x) = \dfrac{1}{x - 2}$. From the left the denominator is small and negative, so $f \to -\infty$. From the right it is small and positive, so $f \to \infty$.</div></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is $\displaystyle\lim_{x \to 3^-}\frac{x + 1}{x - 3}$?</b></p>
-<ol>
-<li>Compute $\frac{1}{0.1}$, $\frac{1}{0.001}$, and $\frac{1}{-0.001}$. What happens to $\frac1d$ as a number $d$ approaches $0$?</li>
-<li>As $x \to 3^-$, what does $x + 1$ approach? What is the sign of $x - 3$ when $x &lt; 3$?</li>
-<li>Find the limit. Check the sign with $x = 2.99$.</li>
-<li>Find $\displaystyle\lim_{x \to 3^+}\frac{x + 1}{x - 3}$. Is $x = 3$ a vertical asymptote?</li>
-<li>Find $\displaystyle\lim_{x \to 3}\frac{x + 1}{(x - 3)^2}$.</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>A table of values or a calculator can mislead. $\sin(\pi/x)$ equals $0$ at every $x = 1, \tfrac12, \tfrac13, \ldots$, yet $\lim_{x \to 0}\sin(\pi/x)$ does not exist since $\sin(\pi/x)$ also equals $1$ at $x = \tfrac{2}{5}, \tfrac{2}{9}, \ldots$. A few sample points do not determine a limit. Use algebra and theorems.</p></div>
 </div>
@@ -122,15 +95,6 @@ window.MathJax = {
   <li><em>Expand.</em> $\displaystyle\lim_{h \to 0}\frac{(h - 3)^2 - 9}{h} = \lim_{h \to 0}\frac{h^2 - 6h}{h} = \lim_{h \to 0}(h - 6) = -6.$</li>
 </ul>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Evaluate $\displaystyle\lim_{x \to 1}\frac{x^2 + x - 2}{x^2 - 1}$.</b></p>
-<ol>
-<li>What does direct substitution give? Does it tell us the limit?</li>
-<li>Find $\displaystyle\lim_{x \to 1}\frac{x - 1}{x - 1}$ and $\displaystyle\lim_{x \to 1}\frac{2(x - 1)}{x - 1}$.</li>
-<li>Factor the numerator and the denominator of $\frac{x^2 + x - 2}{x^2 - 1}$.</li>
-<li>Simplify the quotient for $x \neq 1$ and find the limit.</li>
-<li>Evaluate $\displaystyle\lim_{x \to 1}\frac{\sqrt x - 1}{x - 1}$. <details><summary>Hint</summary><div>Multiply the numerator and the denominator by $\sqrt x + 1$.</div></details></li>
-</ol></div>
 
 <p><b>Piecewise functions.</b> At a break point, compute each one-sided limit with the formula that applies on that side, then compare.</p>
 
@@ -141,15 +105,6 @@ window.MathJax = {
 
 <div class="fig-inline-canvas"><canvas data-fig="squeeze"></canvas><div class="fig-cap"><b>A Squeeze Theorem example.</b> $y = x^2\sin(1/x)$ oscillates infinitely often near $0$ but stays between $y = -x^2$ and $y = x^2$. Zoom in and both bounds flatten onto the $x$-axis.</div></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Find $\displaystyle\lim_{x \to 0} x\cos(1/x)$.</b></p>
-<ol>
-<li>Between which two numbers does $\cos(1/x)$ lie for every $x \neq 0$? Does $\lim_{x \to 0}\cos(1/x)$ exist?</li>
-<li>Why can we not split the limit as $\lim_{x \to 0} x \cdot \lim_{x \to 0}\cos(1/x)$?</li>
-<li>For $x &gt; 0$, multiply $-1 \le \cos(1/x) \le 1$ by $x$. Do the same for $x &lt; 0$.</li>
-<li>Write both cases as one inequality using $|x|$.</li>
-<li>Finish with the Squeeze Theorem.</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The laws apply only when the individual limits exist. $\lim_{x \to 0} x \cdot \tfrac{1}{x} = 1$, but splitting it as $\lim x \cdot \lim \tfrac1x$ is meaningless since $\lim_{x \to 0}\tfrac1x$ does not exist. Likewise $\dfrac{\lim f}{\lim g}$ needs $\lim g \neq 0$.</p></div>
 </div>
@@ -161,15 +116,7 @@ window.MathJax = {
 <p><em>Picture.</em> Draw the horizontal band $L - \varepsilon &lt; y &lt; L + \varepsilon$. The limit is $L$ if, however thin this band is, there is a vertical band $a - \delta &lt; x &lt; a + \delta$ (with $x = a$ removed) over which the graph stays inside the horizontal band. The condition $0 &lt; |x - a|$ is the "$x \neq a$" of 1.2.</p>
 <p><b>Example.</b> $\lim_{x \to 3}(2x + 1) = 7$. Given $\varepsilon &gt; 0$, we need $|(2x + 1) - 7| = 2|x - 3| &lt; \varepsilon$. Choosing $\delta = \varepsilon/2$ works: $|x - 3| &lt; \varepsilon/2$ gives $2|x - 3| &lt; \varepsilon$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>For $\lim_{x \to 2}(3x - 1) = 5$, how small must $\delta$ be for a given $\varepsilon$?</b></p>
-<ol>
-<li>For which $x$ is $|(3x - 1) - 5| &lt; 0.3$?</li>
-<li>For which $x$ is $|(3x - 1) - 5| &lt; 0.03$?</li>
-<li>For a general $\varepsilon &gt; 0$, find a $\delta &gt; 0$ such that $0 &lt; |x - 2| &lt; \delta$ implies $|(3x - 1) - 5| &lt; \varepsilon$.</li>
-<li>Does $\delta = \varepsilon/6$ also work? Does $\delta = \varepsilon$?</li>
-<li>Sketch $y = 3x - 1$ with the horizontal band $5 - \varepsilon &lt; y &lt; 5 + \varepsilon$ and the vertical band $2 - \delta &lt; x &lt; 2 + \delta$. Explain why $\delta = \varepsilon/3$ is the largest $\delta$ that works.</li>
-</ol></div>
+
 </div>
 
 <div class="section"><h3>1.5 Continuity</h3>
@@ -185,15 +132,6 @@ window.MathJax = {
 
 <p><b>Example.</b> Choose $c$ so that $f(x) = cx + 1$ for $x \le 2$ and $f(x) = x^2 - 1$ for $x &gt; 2$ is continuous everywhere. Each piece is a polynomial, so only $x = 2$ matters. The left limit and $f(2)$ are $2c + 1$, and the right limit is $3$. Setting $2c + 1 = 3$ gives $c = 1$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>For which $c$ is $f$ continuous everywhere, where $f(x) = x^2 - c$ for $x &lt; 2$ and $f(x) = cx$ for $x \ge 2$?</b></p>
-<ol>
-<li>Take $c = 1$. Is $f$ continuous at $x = 0$? At $x = 3$?</li>
-<li>At which number can $f$ fail to be continuous, whatever $c$ is?</li>
-<li>With $c = 1$, find $\lim_{x \to 2^-} f(x)$, $\lim_{x \to 2^+} f(x)$, and $f(2)$. Is $f$ continuous at $2$?</li>
-<li>For a general $c$, find $\lim_{x \to 2^-} f(x)$, $\lim_{x \to 2^+} f(x)$, and $f(2)$ in terms of $c$.</li>
-<li>Find the value of $c$ that makes $f$ continuous at $2$.</li>
-</ol></div>
 
 <div class="thm"><div class="thm-name">Intermediate Value Theorem (IVT)</div>Suppose $f$ is continuous on the closed interval $[a, b]$ and $N$ is any number between $f(a)$ and $f(b)$, with $f(a) \neq f(b)$. Then there is at least one number $c$ in $(a, b)$ with $f(c) = N$.</div>
 <p><em>Why.</em> A graph drawn without lifting the pencil from height $f(a)$ to height $f(b)$ must cross every horizontal line $y = N$ in between.</p>
@@ -202,13 +140,26 @@ window.MathJax = {
 <div class="fig-inline-canvas"><canvas data-fig="ivt"></canvas><div class="fig-cap"><b>The Intermediate Value Theorem.</b> $f(x) = x^3 - 3x + 1$ on $[-2, 2]$. Each $N$ between $f(-2) = -1$ and $f(2) = 3$ is attained at least once (here three times when $-1 &lt; N &lt; 3$). The theorem gives existence. It does not say how many such $c$ there are.</div></div>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Does the equation $\cos x = x$ have a solution?</b></p>
-<ol>
-<li>A hiker is at elevation $1000$ m at 8 am and $3000$ m at noon. Was she at elevation $2000$ m at some time in between? What are we assuming?</li>
-<li>Let $f(x) = \cos x - x$. Write the equation $\cos x = x$ in terms of $f$.</li>
-<li>Is $f$ continuous on $[0, \pi/2]$? Find $f(0)$ and $f(\pi/2)$.</li>
-<li>What does the Intermediate Value Theorem say about $f$ on $[0, \pi/2]$? Answer the question.</li>
-<li>Let $g(x) = \frac{1}{x - 1}$, so $g(0) = -1$ and $g(2) = 1$. Does $g$ have a root in $(0, 2)$? Why does this not contradict the Intermediate Value Theorem?</li>
+<p><b>Let $f(x) = x^3$ and $P = (1, 1)$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Find the slope of the secant line through $P$ and $Q = (x, x^3)$ for $x = 2, 1.5, 1.1, 0.9$. Then simplify the slope for a general $x \neq 1$.</li>
+<li><span class="pl">(b)</span> Find the slope of the tangent line at $P$ as a limit, and write the tangent line.</li>
+<li><span class="pl">(c)</span> Where else does the tangent line from (b) meet the curve $y = x^3$?</li>
+<li><span class="pl">(d)</span> If $f(t) = t^3$ is the position in meters of a particle at time $t$ seconds, what is its average velocity over $[1, 1.1]$, and what is its velocity at $t = 1$?</li>
+<li><span class="pl">(e)</span> Use the Squeeze Theorem to find $\displaystyle\lim_{x \to 0} x^3\cos(1/x)$.</li>
+<li><span class="pl">(f)</span> Show that the equation $x^3 = x + 1$ has a solution between $1$ and $2$. Then find an interval of length $\tfrac14$ that contains one.</li>
+</ol></div>
+
+<div class="ladder"><div class="ladder-name">Build it up</div>
+<p><b>Let $g(x) = \dfrac{x^2 + x - 2}{x^2 - 1}$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> What is the domain of $g$? Simplify $g(x)$ for $x$ in the domain.</li>
+<li><span class="pl">(b)</span> Compute $g(x)$ for $x = 0.9, 0.99, 1.01, 1.1$, and guess $\displaystyle\lim_{x \to 1} g(x)$.</li>
+<li><span class="pl">(c)</span> Find $\displaystyle\lim_{x \to 1} g(x)$ with the limit laws, and say which law each step uses.</li>
+<li><span class="pl">(d)</span> Find the one-sided limits of $g$ at $-1$. Does $\displaystyle\lim_{x \to -1} g(x)$ exist? What does the graph of $g$ do near $x = -1$?</li>
+<li><span class="pl">(e)</span> Where is $g$ continuous? At each number where it is not, can the discontinuity be removed?</li>
+<li><span class="pl">(f)</span> Which value should $g$ have at $1$ to make it continuous there? Can we do the same at $-1$?</li>
+<li><span class="pl">(g)</span> Use the precise definition of a limit to prove your answer to (c). <details><summary>Hint</summary><div>First require $|x - 1| &lt; 1$, and use it to bound $|x + 1|$ from below.</div></details></li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The IVT needs continuity on the whole closed interval. $f(x) = 1/x$ has $f(-1) = -1$ and $f(1) = 1$ but never equals $0$, because of the discontinuity at $x = 0$. Also, the IVT says a $c$ exists. It does not find $c$.</p></div>

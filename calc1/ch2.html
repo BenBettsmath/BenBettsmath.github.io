@@ -43,15 +43,7 @@ window.MathJax = {
 
 <p><b>Example.</b> $f(x) = \dfrac{x + 2}{x - 1}$ at $a = 3$. $\displaystyle f'(3) = \lim_{h \to 0}\frac{\frac{5 + h}{2 + h} - \frac52}{h} = \lim_{h \to 0}\frac{2(5 + h) - 5(2 + h)}{2h(2 + h)} = \lim_{h \to 0}\frac{-3}{2(2 + h)} = -\frac34.$ The tangent line is $y - \tfrac52 = -\tfrac34(x - 3)$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is $f'(1)$ for $f(x) = x^2 - 3x$, and what does it mean when $f$ is a position?</b></p>
-<ol>
-<li>Find the average rate of change of $f$ over $[1, 3]$ and over $[1, 1.5]$.</li>
-<li>Simplify $f(1 + h) - f(1)$.</li>
-<li>Find $f'(1)$ from the definition of the derivative.</li>
-<li>Write the tangent line at $(1, f(1))$.</li>
-<li>Suppose $f(t)$ is the position in meters of an object on a line at time $t$ seconds. What does $f'(1) = -1$ say, with units?</li>
-</ol></div>
+
 </div>
 
 <div class="section"><h3>2.2 The Derivative as a Function</h3>
@@ -82,16 +74,6 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Continuity at $a$ does not imply differentiability at $a$. $|x|$ is continuous at $0$ but not differentiable there. Only the converse is true: a function differentiable at $a$ is continuous at $a$.</p></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Is $f(x) = x|x|$ differentiable at $0$?</b></p>
-<ol>
-<li>Write $f$ without absolute values, separately for $x \ge 0$ and $x &lt; 0$.</li>
-<li>For $h &gt; 0$, simplify $\frac{f(0 + h) - f(0)}{h}$ and find its limit as $h \to 0^+$.</li>
-<li>Do the same for $h &lt; 0$ and $h \to 0^-$.</li>
-<li>Is $f$ differentiable at $0$? Do the same computation for $|x|$ at $0$. What is different?</li>
-<li>Find $f'(x)$ for $x \neq 0$, and write $f'$ as one formula valid for all $x$.</li>
-<li>Is $f'$ differentiable at $0$?</li>
-</ol></div>
 
 <p><b>Higher derivatives.</b> $f'' = (f')'$ is the <b>second derivative</b>, also written $\dfrac{d^2y}{dx^2}$. If $s(t)$ is position, $v(t) = s'(t)$ is velocity and $a(t) = v'(t) = s''(t)$ is acceleration.</p>
 </div>
@@ -112,24 +94,7 @@ window.MathJax = {
 
 <p><b>Example.</b> $\dfrac{d}{dx}\left(4x^3 - \dfrac{2}{\sqrt x} + 5\cos x\right) = 12x^2 + x^{-3/2} - 5\sin x.$ Limits like $\displaystyle\lim_{x \to 0}\frac{\sin 5x}{x} = \lim_{x \to 0} 5\cdot\frac{\sin 5x}{5x} = 5$ come from the first trig limit with $\theta = 5x$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Find $\displaystyle\lim_{x \to 0}\frac{\sin 3x}{\sin 5x}$.</b></p>
-<ol>
-<li>With $\theta = 3x$, find $\displaystyle\lim_{x \to 0}\frac{\sin 3x}{3x}$.</li>
-<li>Find $\displaystyle\lim_{x \to 0}\frac{\sin 3x}{x}$.</li>
-<li>Find $\displaystyle\lim_{x \to 0}\frac{x}{\sin 5x}$.</li>
-<li>Write $\frac{\sin 3x}{\sin 5x}$ as a product of the quotients in steps 2 and 3, and find the limit.</li>
-<li>Evaluate $\frac{\sin 3x}{\sin 5x}$ at $x = 0.01$ and compare with your answer.</li>
-</ol></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Differentiate $y = \dfrac{(x + 1)^2}{\sqrt x}$ with the rules of this section.</b></p>
-<ol>
-<li>Write $\sqrt x$, $\frac{1}{\sqrt x}$, and $\frac{x}{\sqrt x}$ as powers of $x$.</li>
-<li>Expand $(x + 1)^2$ and divide each term by $\sqrt x$.</li>
-<li>Differentiate term by term.</li>
-<li>A student differentiates the numerator and the denominator separately and gets $\frac{2(x + 1)}{\frac12 x^{-1/2}}$. Compare the two answers at $x = 1$.</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>The power rule needs a constant exponent on the variable. It does not apply to $2^x$ (variable exponent), and $\dfrac{d}{dx}\pi^2 = 0$ since $\pi^2$ is a constant. Rewrite roots and reciprocals as powers first: $\dfrac{1}{x^4} = x^{-4}$, $\sqrt[3]{x^2} = x^{2/3}$.</p></div>
 </div>
@@ -141,16 +106,6 @@ window.MathJax = {
 <p><em>Why the product rule.</em> Think of $f g$ as the area of an $f$ by $g$ rectangle. Changing $x$ by $h$ changes the sides by $\Delta f$ and $\Delta g$. The area gains two strips, $\Delta f\cdot g$ and $f\cdot\Delta g$, plus a corner $\Delta f\,\Delta g$. Dividing by $h$ and letting $h \to 0$, the strips give $f'g + fg'$ and the corner gives $f'\cdot\Delta g \to 0$.</p>
 <p>The quotient rule follows by applying the product rule to $f = \dfrac{f}{g}\cdot g$ and solving for $\left(\dfrac{f}{g}\right)'$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>If $f(2) = 3$, $f'(2) = -1$, $g(2) = 4$, and $g'(2) = 5$, what are $(fg)'(2)$ and $(f/g)'(2)$?</b></p>
-<ol>
-<li>A rectangle has width $w$ and height $\ell$ (in meters), both changing with time $t$ (in seconds). At one instant $w = 3$ and $\ell = 4$, $w$ grows at $2$ m/s, and $\ell$ grows at $1$ m/s. About what are the width and height $0.01$ s later?</li>
-<li>Find the change in area over those $0.01$ s. Draw the old and the new rectangle, split the change into two strips and a small corner rectangle, and find the area of each.</li>
-<li>Divide each piece by $0.01$. Which piece becomes negligible as the time step shrinks? At what rate does the area grow at that instant?</li>
-<li>Why is the rate not $w'\ell' = 2$?</li>
-<li>Find $(fg)'(2)$.</li>
-<li>Find $(f/g)'(2)$.</li>
-</ol></div>
 
 <p><b>The other trigonometric derivatives</b> follow from the quotient rule:</p>
 <div class="formula">$\dfrac{d}{dx}\tan x = \sec^2 x, \quad \dfrac{d}{dx}\sec x = \sec x\tan x, \quad \dfrac{d}{dx}\csc x = -\csc x\cot x, \quad \dfrac{d}{dx}\cot x = -\csc^2 x.$</div>
@@ -173,15 +128,6 @@ window.MathJax = {
 <p><b>Examples.</b> $\dfrac{d}{dx}(x^2 - 4x)^3 = 3(x^2 - 4x)^2(2x - 4)$. $\dfrac{d}{dx}\sin(x^2) = \cos(x^2)\cdot 2x$, while $\dfrac{d}{dx}\sin^2 x = 2\sin x\cos x$. Longer chains multiply more factors: $\dfrac{d}{dx}\sin^3(2x) = 3\sin^2(2x)\cdot\cos(2x)\cdot 2$.</p>
 <p><b>Where $f'$ is evaluated.</b> With $f(u) = \sqrt u$ and $g(x) = x^2 + 1$, $f'(u) = \dfrac{1}{2\sqrt u}$ must be evaluated at $u = g(x)$: $\dfrac{d}{dx}\sqrt{x^2 + 1} = \dfrac{1}{2\sqrt{x^2 + 1}}\cdot 2x = \dfrac{x}{\sqrt{x^2 + 1}}$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>If $F(x) = f(g(x))$ with $g(1) = 2$, $g'(1) = 3$, $f'(1) = 7$, and $f'(2) = 4$, what is $F'(1)$?</b></p>
-<ol>
-<li>Let $g(x) = 3x - 1$ and $f(u) = 4u$. Write $F(x) = f(g(x))$ and find $F'(x)$.</li>
-<li>In the target, which value of $f'$ belongs in the chain rule at $x = 1$, $f'(1)$ or $f'(2)$?</li>
-<li>Find $F'(1)$.</li>
-<li>Check with $g(x) = x^2 + x$ and $f(u) = u^2$, which satisfy $g(1) = 2$, $g'(1) = 3$, and $f'(2) = 4$. Expand $F(x)$, differentiate, and evaluate at $1$.</li>
-<li>Differentiate $y = \cos^2(3x)$ by writing it as a composition of three functions.</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not forget the inner derivative: $\dfrac{d}{dx}\sin(4x) = 4\cos(4x)$, not $\cos(4x)$. Evaluate the outer derivative at the inside function: $f'(g(x))$, not $f'(x)$.</p></div>
 </div>
@@ -202,16 +148,6 @@ window.MathJax = {
 
 <div class="fig-inline-canvas"><canvas data-fig="implicitTangent"></canvas><div class="fig-cap"><b>Tangents to an implicit curve.</b> The folium $x^3 + y^3 = 9xy$ fails the vertical line test, yet $\dfrac{dy}{dx} = \dfrac{3y - x^2}{y^2 - 3x}$ gives the tangent slope at each point. At the origin the formula is $0/0$: the curve crosses itself there.</div></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Find the tangent line to $x^2 + xy + y^2 = 7$ at $(1, 2)$.</b></p>
-<ol>
-<li>The upper half of the circle $x^2 + y^2 = 25$ is $y = \sqrt{25 - x^2}$. Differentiate this to find the slope at $(3, 4)$.</li>
-<li>Find the same slope by implicit differentiation.</li>
-<li>Differentiate $xy$ with respect to $x$, treating $y$ as a function of $x$.</li>
-<li>Differentiate both sides of $x^2 + xy + y^2 = 7$ and solve for $y'$.</li>
-<li>Check that $(1, 2)$ is on the curve, then find the slope and the tangent line there.</li>
-<li>At which points of the curve is the tangent line horizontal? <details><summary>Hint</summary><div>Where is the numerator of $y'$ equal to $0$? Combine that condition with the equation of the curve.</div></details></li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not drop the factor $y'$: $\dfrac{d}{dx}y^3 = 3y^2y'$, not $3y^2$. A product such as $xy$ needs the product rule: $\dfrac{d}{dx}(xy) = y + xy'$.</p></div>
 </div>
@@ -234,14 +170,14 @@ window.MathJax = {
 <p><b>Example.</b> A circular ripple's radius $r$ grows at $2$ cm/s. With $A = \pi r^2$, $\dfrac{dA}{dt} = 2\pi r\dfrac{dr}{dt}$, so at $r = 5$ the area grows at $2\pi(5)(2) = 20\pi$ cm²/s.</p>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Water flows at $2$ m³/min into a conical tank with vertex down, height $6$ m, and top radius $3$ m. How fast is the water level rising when the water is $4$ m deep?</b></p>
-<ol>
-<li>First a cylinder of radius $3$ m with the same inflow. With water depth $h$ the volume is $V = 9\pi h$. Find $\frac{dh}{dt}$.</li>
-<li>In the cone, let $h$ be the depth of the water and $r$ the radius of its surface. Why does $r$ change with $h$? Find an equation relating them. <details><summary>Hint</summary><div>Draw a vertical cross-section through the axis of the cone and look for similar triangles.</div></details></li>
-<li>Write $V$ as a function of $h$ alone.</li>
-<li>Differentiate both sides of your formula for $V$ with respect to $t$.</li>
-<li>Substitute $\frac{dV}{dt} = 2$ and $h = 4$, and solve for $\frac{dh}{dt}$.</li>
-<li>Does the level rise faster when $h = 2$ m or when $h = 4$ m? Why, physically?</li>
+<p><b>Let $C$ be the curve $x^2 + xy + y^2 = 7$, and let $P = (1, 2)$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Check that $P$ lies on $C$, and find $\dfrac{dy}{dx}$ by implicit differentiation.</li>
+<li><span class="pl">(b)</span> Find the tangent line to $C$ at $P$.</li>
+<li><span class="pl">(c)</span> Solve the equation of $C$ for $y$ near $P$, and use it to check $\dfrac{dy}{dx}$ at $P$. <details><summary>Hint</summary><div>Treat the equation as a quadratic in $y$.</div></details></li>
+<li><span class="pl">(d)</span> Find the points of $C$ where the tangent line is horizontal.</li>
+<li><span class="pl">(e)</span> A particle moves along $C$. As it passes $P$, its $x$-coordinate is increasing at $3$ units/s. How fast is $y$ changing, and is it increasing or decreasing?</li>
+<li><span class="pl">(f)</span> At the same moment, how fast is the particle's distance from the origin changing?</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not substitute the values at the given instant before differentiating. If we set $x = 5$ first, $x$ becomes a constant and $\dfrac{dx}{dt}$ disappears. Fixed quantities (the ladder's length $13$ ft) may be substituted early, but changing quantities may not.</p></div>
@@ -262,14 +198,15 @@ window.MathJax = {
 <p>Here $\Delta y$ is the actual change in $y$. <b>Example.</b> A cube's side is measured as $10$ cm with possible error $0.1$ cm. With $V = s^3$, $dV = 3s^2\,ds = 3(100)(0.1) = 30$ cm³, so the computed volume $1000$ cm³ may be off by about $30$ cm³. The <b>relative error</b> is $\dfrac{dV}{V} = \dfrac{30}{1000} = 3\%$.</p>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Estimate $\sqrt[3]{27.54}$, and decide whether the estimate is too big or too small.</b></p>
-<ol>
-<li>Find the linearization of $f(x) = 2x + 1$ at $a = 3$. How good is it?</li>
-<li>Which number near $27.54$ has a cube root we know exactly?</li>
-<li>With $f(x) = x^{1/3}$ and $a = 27$, find $f(a)$, $f'(a)$, and $L(x)$.</li>
-<li>Estimate $\sqrt[3]{27.54}$.</li>
-<li>Is the estimate too big or too small? Cube it to decide.</li>
-<li>Redo the estimate with differentials, taking $x = 27$ and $dx = 0.54$.</li>
+<p><b>Let $f(x) = \sqrt x$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Use the definition of the derivative to find $f'(4)$. <details><summary>Hint</summary><div>Multiply the numerator and denominator by $\sqrt{4 + h} + 2$.</div></details></li>
+<li><span class="pl">(b)</span> Use the definition again to find $f'(x)$ for $x &gt; 0$. Why does $f'(0)$ not exist, and what does the graph of $f$ do at $0$?</li>
+<li><span class="pl">(c)</span> Find $f'(x)$ a second way, with the power rule.</li>
+<li><span class="pl">(d)</span> Differentiate $x\sqrt x$ with the product rule, and again by writing it as a power of $x$. Check that the answers agree.</li>
+<li><span class="pl">(e)</span> Let $g(x) = \sqrt{x^2 + 9}$. Find $g'(4)$ with the chain rule, using $f'(25)$.</li>
+<li><span class="pl">(f)</span> Find the tangent line to $y = \sqrt x$ at $x = 4$, and use it to estimate $\sqrt{4.4}$. Is the estimate too big or too small? Sketch the graph and the tangent line to explain.</li>
+<li><span class="pl">(g)</span> The area of a square is measured as $4$ m², with a possible error of $0.1$ m². Use the differential of $f$ to estimate the possible error in its side length.</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Choose $a$ so that $f(a)$ and $f'(a)$ are easy to compute exactly and $a$ is close to the target. For $\sqrt{26}$ use $a = 25$, not $a = 26$.</p></div>

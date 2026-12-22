@@ -63,15 +63,7 @@ window.MathJax = {
 
 <div class="fig-inline-canvas"><canvas data-fig="closedInterval"></canvas><div class="fig-cap"><b>The absolute maximum depends on the interval.</b> $f(x) = x^3 - 3x^2 + 1$ on $[-1, b]$. For small $b$ the absolute maximum is at the critical number $0$. Once $b &gt; 3$ it is at the right endpoint. The critical number $2$ is a candidate only when it lies inside the interval.</div></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Find the absolute maximum and minimum values of $f(x) = x - 3x^{1/3}$ on $[-1, 8]$.</b></p>
-<ol>
-<li>Find the absolute maximum and minimum values of $f(x) = 2x + 1$ on $[0, 3]$.</li>
-<li>Find the absolute maximum and minimum values of $f(x) = x^2$ on $[-1, 2]$.</li>
-<li>For the target, find $f'(x)$.</li>
-<li>Find the critical numbers of $f$ in $(-1, 8)$, including numbers where $f'$ is undefined.</li>
-<li>Evaluate $f$ at the critical numbers and the endpoints, and conclude.</li>
-</ol></div>
+
 </div>
 
 <div class="section"><h3>3.2 The Mean Value Theorem</h3>
@@ -94,15 +86,6 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$</div>
   <li>Bounds: if $f(0) = 1$ and $f'(x) \le 4$ for all $x$, then the MVT applied to $f$ on $[0, 3]$ gives $f(3) - f(0) = 3f'(c) \le 12$ for some $c$ in $(0, 3)$, so $f(3) \le 13$.</li>
 </ul>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>If $f(1) = 5$ and $2 \le f'(x) \le 4$ for all $x$, which values can $f(4)$ have?</b></p>
-<ol>
-<li>Suppose $f(1) = 5$ and $f'(x) = 3$ for all $x$. Find $f(4)$.</li>
-<li>A car drives for $3$ hours at speeds always between $50$ and $70$ mph. What can we say about the distance it covers?</li>
-<li>What does the Mean Value Theorem say about $f$ on $[1, 4]$?</li>
-<li>Use $2 \le f'(x) \le 4$ to find bounds on $f(4)$.</li>
-<li>Can $f(4)$ equal $11$? Can it equal $17$?</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Check the hypotheses. $f(x) = |x|$ on $[-1, 1]$ has $f(-1) = f(1)$ but $f'(c) = 0$ nowhere, since $f$ is not differentiable at $0$. The theorems guarantee a $c$ only when $f$ is continuous on the closed interval and differentiable on the open one.</p></div>
 </div>
@@ -129,16 +112,6 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$</div>
 
 <p><b>Example.</b> $f(x) = x^4 - 4x^3$. $f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3)$, so the critical numbers are $0$ and $3$. Since $4x^2 \ge 0$, the sign of $f'$ is the sign of $x - 3$: $f$ is decreasing on $(-\infty, 3)$ and increasing on $(3, \infty)$. So $f(3) = -27$ is a local (in fact absolute) minimum and there is no extremum at $0$. $f''(x) = 12x^2 - 24x = 12x(x - 2)$, so $f$ is concave upward on $(-\infty, 0)$ and $(2, \infty)$ and concave downward on $(0, 2)$, with inflection points $(0, 0)$ and $(2, -16)$. Since $f''(0) = 0$, the Second Derivative Test is inconclusive at $0$, but the First Derivative Test applies.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Where does $f(x) = 3x^5 - 5x^3$ have local maxima and minima?</b></p>
-<ol>
-<li>For $f(x) = x^2$, find the sign of $f'$ on each side of $0$ and classify $0$.</li>
-<li>For $f(x) = x^3$ we have $f'(0) = 0$. Is there an extremum at $0$?</li>
-<li>For the target, find $f'$, factor it completely, and list the critical numbers.</li>
-<li>Make a sign chart for $f'$.</li>
-<li>Classify each critical number with the First Derivative Test.</li>
-<li>Apply the Second Derivative Test at each critical number. At which critical numbers does it give an answer?</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>$f''(c) = 0$ does not make $(c, f(c))$ an inflection point. $f(x) = x^4$ has $f''(0) = 0$ but is concave upward on both sides. Check that $f''$ changes sign. Also, increasing/decreasing and concavity are properties of intervals of $x$, so answer with intervals, not points.</p></div>
 </div>
@@ -157,29 +130,12 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$</div>
 
 <p><b>Roots.</b> Use $\sqrt{x^2} = |x|$, which is $x$ for $x &gt; 0$ and $-x$ for $x &lt; 0$. Example: for $x &lt; 0$, $\dfrac{\sqrt{4x^2 + 1}}{x + 3} = \dfrac{|x|\sqrt{4 + 1/x^2}}{x(1 + 3/x)} = \dfrac{-\sqrt{4 + 1/x^2}}{1 + 3/x}$, so $\displaystyle\lim_{x \to -\infty}\frac{\sqrt{4x^2 + 1}}{x + 3} = -2$, while the limit as $x \to \infty$ is $2$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Find the horizontal asymptotes of $f(x) = \dfrac{3x - 2}{\sqrt{x^2 + 1}}$.</b></p>
-<ol>
-<li>Find $\displaystyle\lim_{x \to \infty}\frac{3x - 2}{x + 1}$ and $\displaystyle\lim_{x \to -\infty}\frac{3x - 2}{x + 1}$.</li>
-<li>Find $\sqrt{x^2}$ at $x = 5$ and at $x = -5$. Write $\sqrt{x^2}$ in terms of $|x|$.</li>
-<li>For $x \neq 0$, $\sqrt{x^2 + 1} = |x|\sqrt{1 + 1/x^2}$. Use this to rewrite $f(x)$ without absolute values, separately for $x &gt; 0$ and for $x &lt; 0$.</li>
-<li>Find $\lim_{x \to \infty} f(x)$ and $\lim_{x \to -\infty} f(x)$, and name the asymptotes.</li>
-<li>Check at $x = -1000$.</li>
-</ol></div>
 
 <p><b>Oscillation.</b> $\lim_{x \to \infty}\sin x$ does not exist. But $\dfrac{\sin x}{x}$ is squeezed between $-\dfrac1x$ and $\dfrac1x$, so it approaches $0$.</p>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>A graph may cross a horizontal asymptote, as in the figure. An asymptote describes the behavior for large $|x|$ only. And $\infty - \infty$ is not $0$: rewrite first, e.g. $\sqrt{x^2 + x} - x = \dfrac{x}{\sqrt{x^2 + x} + x} \to \tfrac12$ as $x \to \infty$.</p></div>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Find $\displaystyle\lim_{x \to \infty}\left(\sqrt{x^2 + 4x} - x\right)$.</b></p>
-<ol>
-<li>Evaluate $\sqrt{x^2 + 4x} - x$ at $x = 100$ and at $x = 10000$.</li>
-<li>Both $\sqrt{x^2 + 4x}$ and $x$ approach $\infty$. Why does that not make the limit $0$?</li>
-<li>Multiply and divide $\sqrt{x^2 + 4x} - x$ by $\sqrt{x^2 + 4x} + x$, and simplify the numerator.</li>
-<li>Divide top and bottom by $x$ (with $x &gt; 0$) and find the limit.</li>
-<li>What is $\displaystyle\lim_{x \to -\infty}\left(\sqrt{x^2 + 4x} - x\right)$?</li>
-</ol></div>
+
 </div>
 
 <div class="section"><h3>3.5 Curve Sketching</h3>
@@ -206,14 +162,17 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$</div>
 <div class="note"><div class="note-name">Sign charts</div><p>To find the sign of $f'$ (or $f''$), factor it, mark its zeros and undefined points on a number line, and test one number in each of the resulting intervals. The sign is constant on each interval because $f'$ can only change sign where it is $0$ or undefined: if $f'$ is continuous on an interval and takes both signs there, the IVT gives a number in that interval where $f'$ is $0$.</p></div>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What does the graph of $f(x) = \dfrac{x}{x^2 + 1}$ look like?</b></p>
-<ol>
-<li>Find the domain, the intercepts, and any symmetry.</li>
-<li>Find the asymptotes.</li>
-<li>Find $f'$, the intervals where $f$ increases and decreases, and the local extrema.</li>
-<li>Given $f''(x) = \frac{2x(x^2 - 3)}{(x^2 + 1)^3}$, find the concavity and the inflection points.</li>
-<li>Describe the graph from left to right.</li>
-<li>Which of the computations in steps 3 and 4 could we have done for $x \ge 0$ only? Why?</li>
+<p><b>Let $f(x) = x - 3x^{1/3}$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Where is $f(x) = 0$? Is $f$ even, odd, or neither?</li>
+<li><span class="pl">(b)</span> Find $f'(x)$. At which numbers is $f'(x) = 0$, and at which is $f'(x)$ undefined?</li>
+<li><span class="pl">(c)</span> Find the absolute maximum and minimum values of $f$ on $[-1, 8]$.</li>
+<li><span class="pl">(d)</span> Find every number $c$ in $(0, 8)$ that the Mean Value Theorem gives for $f$ on $[0, 8]$.</li>
+<li><span class="pl">(e)</span> On which intervals is $f$ increasing, and on which is it decreasing? Which critical numbers give local maxima or minima? Is $0$ one of them?</li>
+<li><span class="pl">(f)</span> Find $f''(x)$. Where is $f$ concave up, where is it concave down, and where are the inflection points? What does the tangent line at the origin look like?</li>
+<li><span class="pl">(g)</span> Find $\displaystyle\lim_{x \to \infty} f(x)$ and $\displaystyle\lim_{x \to \infty} f'(x)$. Does the graph have a horizontal asymptote?</li>
+<li><span class="pl">(h)</span> For large $x$ the slope of the graph is close to $1$. Is the graph close to a line of slope $1$? <details><summary>Hint</summary><div>Look at $f(x) - x$.</div></details></li>
+<li><span class="pl">(i)</span> Sketch the graph of $f$, marking the points found in the earlier parts.</li>
 </ol></div>
 </div>
 
@@ -233,27 +192,18 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$</div>
 <div class="fig-inline-canvas"><canvas data-fig="optBox"></canvas><div class="fig-cap"><b>Open box volume.</b> Small $x$ gives a flat box, large $x$ a tall thin one. The volume $V(x) = x(12 - 2x)^2$ peaks in between, at $x = 2$.</div></div>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>A farmer has $600$ m of fence for a rectangular field along a straight river, with no fence on the river side. Which dimensions give the largest area?</b></p>
-<ol>
-<li>Try sides perpendicular to the river of $100$ m, $200$ m, and $150$ m. What is the area each time?</li>
-<li>Let $x$ be the length of each side perpendicular to the river and $y$ the length of the side along it. Write the area $A$ in terms of $x$ and $y$, and write an equation that says all $600$ m of fence is used.</li>
-<li>Write $A$ as a function of $x$ alone, and give its domain.</li>
-<li>Find the absolute maximum of $A$.</li>
-<li>Answer the question.</li>
-<li>Answer the same question when all four sides must be fenced, still with $600$ m of fence.</li>
+<p><b>A rectangular field lies along a straight river. A farmer fences the three sides away from the river with $600$ m of fence.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Let $y$ be the length of each side perpendicular to the river. Write the area $A(y)$ of the field, and give the domain of $A$.</li>
+<li><span class="pl">(b)</span> Which dimensions give the largest area? Check with the Closed Interval Method that this is the absolute maximum.</li>
+<li><span class="pl">(c)</span> Check (b) a second way, by completing the square in $A(y)$.</li>
+<li><span class="pl">(d)</span> The farmer now uses part of the same $600$ m for a fence perpendicular to the river that splits the field into two pens. Which dimensions give the largest area now?</li>
+<li><span class="pl">(e)</span> In (b) and (d) the side along the river has the same length. Explain why. <details><summary>Hint</summary><div>With $k$ fences perpendicular to the river, write the area in terms of the side along the river.</div></details></li>
+<li><span class="pl">(f)</span> Turn the question around. The field, with no divider, must have area $45{,}000$ m². Which dimensions use the least fence? Compare with (b).</li>
 </ol></div>
 
 <p><b>Example (a product).</b> Find nonnegative numbers $x$ and $y$ with $x + y = 12$ that make $P = x y^2$ as large as possible. The constraint gives $x = 12 - y$, so $P(y) = (12 - y)y^2 = 12y^2 - y^3$ for $0 \le y \le 12$. $P'(y) = 24y - 3y^2 = 3y(8 - y)$ is $0$ at $y = 0$ and $y = 8$. The values are $P(0) = 0$, $P(8) = 256$, $P(12) = 0$. The maximum is $256$, at $y = 8$, $x = 4$.</p>
 
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Which point on the curve $y = \sqrt x$ is closest to $(3, 0)$?</b></p>
-<ol>
-<li>Find the distance from $(3, 0)$ to the points $(1, 1)$ and $(4, 2)$ on the curve.</li>
-<li>Write the distance $D$ from $(3, 0)$ to the point $(x, \sqrt x)$, for $x \ge 0$.</li>
-<li>Why can we minimize $D^2$ instead of $D$?</li>
-<li>Find the critical number of $D^2 = (x - 3)^2 + x$.</li>
-<li>Check that it gives the absolute minimum on $[0, \infty)$, and answer the question.</li>
-</ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>A critical number is not automatically the answer. Verify that it gives a maximum (or minimum), by comparing with endpoints or by a derivative test, and make sure it is in the domain the picture allows.</p></div>
 </div>
@@ -276,14 +226,16 @@ $$f'(c) = \frac{f(b) - f(a)}{b - a}.$$</div>
 <p><b>Motion.</b> Let $s$ be position, $v = s'$ velocity, and $a = v'$ acceleration. Then velocity is an antiderivative of acceleration and position is an antiderivative of velocity. A ball thrown up at $20$ m/s from height $5$ m, with $a = -10$ m/s², has $v(t) = -10t + 20$ and $s(t) = -5t^2 + 20t + 5$.</p>
 
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>A car traveling at $24$ m/s brakes with constant deceleration $8$ m/s². How far does it travel before it stops?</b></p>
-<ol>
-<li>First, how far does a car going a constant $24$ m/s travel in $2$ s?</li>
-<li>Let $t$ be the time in seconds after braking starts, so $a(t) = -8$. Find $v(t)$ using $v(0) = 24$.</li>
-<li>When does the car stop?</li>
-<li>Find $s(t)$, the distance traveled since braking started, using $s(0) = 0$.</li>
-<li>How far does the car travel before it stops?</li>
-<li>Repeat with initial speed $48$ m/s and the same deceleration. Compare.</li>
+<p><b>A stone is thrown upward at $16$ ft/s from the edge of a cliff $32$ ft high, and its acceleration is $-32$ ft/s².</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Find all functions $v(t)$ with $v'(t) = -32$. Which one has $v(0) = 16$?</li>
+<li><span class="pl">(b)</span> Find the height $s(t)$ of the stone above the ground, with $s(0) = 32$.</li>
+<li><span class="pl">(c)</span> When does the stone hit the ground?</li>
+<li><span class="pl">(d)</span> Find the absolute maximum value of $s$ on the time interval from the throw to the landing.</li>
+<li><span class="pl">(e)</span> Check (d) a second way, by completing the square in $s(t)$.</li>
+<li><span class="pl">(f)</span> How fast is the stone moving when it lands?</li>
+<li><span class="pl">(g)</span> Find the average velocity of the stone over its flight, and a time at which its velocity equals that average.</li>
+<li><span class="pl">(h)</span> From the same cliff, with which initial upward speed does the stone land at $t = 4$?</li>
 </ol></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p>Do not forget $+ C$, and do not antidifferentiate a product or quotient factor by factor. There is no product rule for antiderivatives: an antiderivative of $(x^2 + 1)^2$ is not $\tfrac13(x^2 + 1)^3$ (differentiate that to see the extra factor $2x$). Expand first, $x^4 + 2x^2 + 1$, giving $\tfrac{x^5}{5} + \tfrac{2x^3}{3} + x + C$.</p></div>

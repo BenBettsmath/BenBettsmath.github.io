@@ -48,15 +48,6 @@ window.MathJax = {
 <p><b>Sphere</b> of radius $r$ centered at $(h, k, \ell)$.</p>
 <div class="formula">$(x - h)^2 + (y - k)^2 + (z - \ell)^2 = r^2.$</div>
 <p>A sphere is the set of points at distance $r$ from the center, so this is the distance formula squared.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What surface is $x^2 + y^2 + z^2 - 4x + 6y + 2z + 5 = 0$, and where does it meet the $xy$-plane?</b></p>
-<ol>
-<li>What does the equation $x = 2$ describe on a number line, in the plane, and in space?</li>
-<li>What does $x^2 + y^2 = 9$ describe in the plane, and in space?</li>
-<li>Complete the square in $x^2 - 4x$, in $y^2 + 6y$, and in $z^2 + 2z$.</li>
-<li>Rewrite the equation and identify the surface.</li>
-<li>Where does the sphere meet the $xy$-plane?</li>
-</ol></div>
 
 </div>
 <div class="section"><h3>12.2 Vectors</h3>
@@ -70,15 +61,6 @@ window.MathJax = {
 <p><b>Unit vector.</b> If $\vec a \ne \vec 0$, then $\hat{\vec a} = \vec a / |\vec a|$ has length 1.</p>
 
 <p><b>Standard basis.</b> $\hat\imath = \langle 1, 0, 0\rangle,\ \hat\jmath = \langle 0, 1, 0\rangle,\ \hat k = \langle 0, 0, 1\rangle$, and $\vec a = a_1\hat\imath + a_2\hat\jmath + a_3\hat k$.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the vector of length $6$ pointing from $P = (1, 2, 0)$ toward $Q = (3, 1, 2)$?</b></p>
-<ol>
-<li>On a number line, what is the displacement from $2$ to $7$, and from $7$ to $2$?</li>
-<li>Find $\overrightarrow{PQ}$.</li>
-<li>Find $|\overrightarrow{PQ}|$ and the unit vector in the direction of $\overrightarrow{PQ}$.</li>
-<li>Stretch the unit vector to length $6$.</li>
-<li>Which point is two thirds of the way from $P$ to $Q$?</li>
-</ol></div>
 
 </div>
 <div class="section"><h3>12.3 The Dot Product</h3>
@@ -96,15 +78,6 @@ window.MathJax = {
 <p><b>Vector projection.</b> $\;\mathrm{proj}_{\vec a}\vec b = \dfrac{\vec a \cdot \vec b}{|\vec a|^2}\,\vec a.$ The part of $\vec b$ perpendicular to $\vec a$ is $\mathrm{orth}_{\vec a}\vec b = \vec b - \mathrm{proj}_{\vec a}\vec b$.</p>
 
 <p><b>Work.</b> If a constant force $\vec F$ moves an object through displacement $\vec D$, the work done is $W = \vec F \cdot \vec D = |\vec F||\vec D|\cos\theta$, with $\theta$ the angle between $\vec F$ and $\vec D$.</p>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>How much of $\vec b = \langle 3, 1, 2\rangle$ points along $\vec a = \langle 1, 2, 2\rangle$, and what is left over?</b></p>
-<ol>
-<li>In the plane, take $\vec a = \langle 1, 0\rangle$ and $\vec b = \langle 3, 4\rangle$. Split $\vec b$ into a part along $\vec a$ and a part perpendicular to $\vec a$.</li>
-<li>Replace $\vec a$ by $\langle 2, 0\rangle$, keeping $\vec b = \langle 3, 4\rangle$. Compute $\vec a\cdot\vec b$ and $\dfrac{\vec a\cdot\vec b}{|\vec a|}$. Why do we divide by $|\vec a|$?</li>
-<li>Back in space, with $\vec a = \langle 1, 2, 2\rangle$ and $\vec b = \langle 3, 1, 2\rangle$, find $\mathrm{comp}_{\vec a}\vec b$.</li>
-<li>Find $\mathrm{proj}_{\vec a}\vec b$ and $\mathrm{orth}_{\vec a}\vec b$, and check that the second is perpendicular to $\vec a$.</li>
-<li>Check that $|\mathrm{proj}_{\vec a}\vec b|^2 + |\mathrm{orth}_{\vec a}\vec b|^2 = |\vec b|^2$, and find the angle $\theta$ between $\vec a$ and $\vec b$.</li>
-</ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="dotProjection"></canvas></div><div class="fig-inline-canvas"><canvas data-fig="projShadow"></canvas></div>
 </div>
@@ -130,14 +103,15 @@ window.MathJax = {
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p><b>Scalar versus vector.</b> $\vec a\cdot\vec b$ is a number and $\vec a\times\vec b$ is a vector. In the triple product $\vec a\cdot(\vec b\times\vec c)$ the cross product must be evaluated first, so the parentheses are essential. The grouping $(\vec a\cdot\vec b)\times\vec c$ is meaningless, since the cross product of a number with a vector is not defined.</p></div>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>What is the area of the triangle with vertices $P = (1, 0, 0)$, $Q = (0, 2, 0)$, $R = (0, 0, 3)$, and which direction is perpendicular to it?</b></p>
-<ol>
-<li>In the $xy$-plane, take $\vec a = \langle 3, 0, 0\rangle$ and $\vec b = \langle 1, 2, 0\rangle$. Find the area of the parallelogram they span from its base and height, and compute $\vec a\times\vec b$.</li>
-<li>Compute $\vec b\times\vec a$.</li>
-<li>Find $\overrightarrow{PQ}$, $\overrightarrow{PR}$, and $\overrightarrow{PQ}\times\overrightarrow{PR}$.</li>
-<li>Check that $\langle 6, 3, 2\rangle$ is perpendicular to both edges.</li>
-<li>Find the area of the triangle.</li>
-<li>The shadows of the triangle on the $yz$-, $xz$-, and $xy$-planes are right triangles. Find their areas and compare them with the components of $\langle 6, 3, 2\rangle$.</li>
+<p><b>Let $P = (1, 0, 0)$, $Q = (0, 2, 0)$, $R = (0, 0, 3)$, and let $O$ be the origin.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">2D</span>The points $O$, $P$, $Q$ lie in the $xy$-plane. Find $|PQ|$ and the area of the triangle $OPQ$.</li>
+<li><span class="pl">(b)</span> <span class="dimtag">3D</span>Find the lengths of the sides of the triangle $PQR$.</li>
+<li><span class="pl">(c)</span> Find the angle of the triangle $PQR$ at $P$ with the dot product.</li>
+<li><span class="pl">(d)</span> Find the vector projection of $\overrightarrow{PR}$ onto $\overrightarrow{PQ}$.</li>
+<li><span class="pl">(e)</span> Find $\overrightarrow{PQ}\times\overrightarrow{PR}$ and the area of the triangle $PQR$.</li>
+<li><span class="pl">(f)</span> Check the area a second way, from (c) and $\tfrac12|\overrightarrow{PQ}|\,|\overrightarrow{PR}|\sin\angle P$.</li>
+<li><span class="pl">(g)</span> Find the volume of the tetrahedron $OPQR$ with the triple product, and again as $\tfrac13$(base area)(height) with base $OPQ$.</li>
 </ol></div>
 <p><b>Torque.</b> A force $\vec F$ applied at the tip of the position vector $\vec r$ (from the pivot) has torque $\vec\tau = \vec r \times \vec F$. Its magnitude is $|\vec r||\vec F|\sin\theta$, with $\theta$ the angle between $\vec r$ and $\vec F$, which is force times moment arm.</p>
 
@@ -159,15 +133,7 @@ Symmetric form. $\dfrac{x - x_0}{a} = \dfrac{y - y_0}{b} = \dfrac{z - z_0}{c}.$
 <div class="fig-inline-canvas"><canvas data-fig="skewLines"></canvas></div>
 
 <div class="pitfall"><div class="pitfall-name">Warning</div><p><b>Parallel, intersecting, or skew.</b> Two lines are parallel exactly when their direction vectors are scalar multiples. If the directions are not parallel, set the two parametrizations equal and solve. A consistent system gives the intersection point, and an inconsistent system means the lines are skew. Parallel directions together with a shared point mean the lines coincide.</p></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Are the lines $L_1\colon x = 1 + t,\ y = -2 + 3t,\ z = 4 - t$ and $L_2\colon x = 2s,\ y = 3 + s,\ z = -3 + 4s$ parallel, intersecting, or skew?</b></p>
-<ol>
-<li>In the plane, how do the lines $y = 2x + 1$ and $y = 2x + 3$ meet? And $y = 2x + 1$ and $y = -x + 4$?</li>
-<li>Are $L_1$ and $L_2$ parallel?</li>
-<li>Set the coordinates equal. Why do we use two different parameters $t$ and $s$?</li>
-<li>Solve the first two equations and test the third.</li>
-<li>What do we conclude? What would it have meant if the third equation held?</li>
-</ol></div>
+
 <p><span class="dimtag">2D in 3D</span><b>Plane</b> through $P_0$ with normal $\vec n = \langle a, b, c\rangle$.</p>
 <div class="formula">$\vec n \cdot (\vec r - \vec r_0) = 0,\qquad a(x - x_0) + b(y - y_0) + c(z - z_0) = 0.$</div>
 <p><em>Why.</em> A point $\vec r$ lies in the plane exactly when the displacement from $\vec r_0$ to it is perpendicular to the normal, and the dot product tests this. The coordinate version is the same dot product expanded.</p>
@@ -178,25 +144,16 @@ Symmetric form. $\dfrac{x - x_0}{a} = \dfrac{y - y_0}{b} = \dfrac{z - z_0}{c}.$
 <div class="fig-inline-canvas"><canvas data-fig="planeDist"></canvas></div>
 
 <p><b>Angle between planes.</b> The angle between two planes equals the angle between their normals, because turning a plane turns its normal by the same amount.</p>
+
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>For the plane $6x + 3y + 2z = 6$, what are a normal vector, the intercepts, the distance from the origin, and the angle with the $xy$-plane?</b></p>
-<ol>
-<li>Which points $(x, y, z)$ satisfy $\langle 0, 0, 1\rangle\cdot\langle x - 1, y - 2, z - 3\rangle = 0$?</li>
-<li>Expand $\vec n\cdot(\vec r - \vec r_0) = 0$ with $\vec n = \langle a, b, c\rangle$. What does this say about the coefficients of $6x + 3y + 2z = 6$?</li>
-<li>Find where the plane crosses the three axes.</li>
-<li>Use the intercepts to find two vectors that lie in the plane, and check that $\vec n$ is perpendicular to both.</li>
-<li>Find the distance from the origin to the plane.</li>
-<li>Find the angle between the plane and the $xy$-plane.</li>
-</ol></div>
-<div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Along which line do the planes $x + y + z = 1$ and $x - 2y + 3z = 1$ meet, and at what angle?</b></p>
-<ol>
-<li>In the plane, two lines that are not parallel meet in a point. In space, what do two planes that are not parallel meet in?</li>
-<li>Why is a direction vector of that line perpendicular to both normals $\vec n_1 = \langle 1, 1, 1\rangle$ and $\vec n_2 = \langle 1, -2, 3\rangle$?</li>
-<li>Find a direction vector of the line.</li>
-<li>Find one point on both planes by setting $z = 0$.</li>
-<li>Write the line and check that it lies in both planes.</li>
-<li>Find the angle between the planes.</li>
+<p><b>Let $\Pi$ be the plane through $P = (1, 0, 0)$, $Q = (0, 2, 0)$, and $R = (0, 0, 3)$ from the previous block.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> Find an equation for $\Pi$, using $\overrightarrow{PQ}\times\overrightarrow{PR}$ as a normal vector. Check it against $x + \tfrac y2 + \tfrac z3 = 1$.</li>
+<li><span class="pl">(b)</span> Find the distance from the origin $O$ to $\Pi$ with the distance formula.</li>
+<li><span class="pl">(c)</span> Find the distance a second way, from the volume of the tetrahedron $OPQR$ and the area of the triangle $PQR$. <details><summary>Hint</summary><div>Use the triangle $PQR$ as the base of the tetrahedron.</div></details></li>
+<li><span class="pl">(d)</span> Find the point of $\Pi$ closest to $O$, using the line through $O$ perpendicular to $\Pi$.</li>
+<li><span class="pl">(e)</span> Find the angle between $\Pi$ and the $xy$-plane.</li>
+<li><span class="pl">(f)</span> Find the line where $\Pi$ meets the plane $x + y + z = 1$. Which of $P$, $Q$, $R$ lies on it?</li>
 </ol></div>
 
 <div class="fig-inline-canvas"><canvas data-fig="planeIntersect"></canvas></div>
@@ -235,13 +192,14 @@ The trace $z = k$ gives $\tfrac{x^2}{a^2} + \tfrac{y^2}{b^2} = \tfrac{k^2}{c^2} 
 
 <p><b>Identifying a quadric.</b> Compute traces at $z = 0, 1, -1$ and at $x = 0$, $y = 0$. If every trace is an ellipse, the surface is an ellipsoid. If one family of traces is empty for small $|k|$ but present for large $|k|$, it is a hyperboloid of two sheets. If one family shrinks to a point and then becomes crossing lines, it is a cone. If the traces in two coordinate planes are parabolas, it is a paraboloid, elliptic if both open the same way and hyperbolic (a saddle) if they open in opposite ways.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>
-<p><b>Which quadric surface is $4x^2 - y^2 + 2z^2 + 4 = 0$?</b></p>
-<ol>
-<li>In the plane, compare $\frac{x^2}{4} - y^2 = 1$ with $\frac{x^2}{4} - y^2 = -1$.</li>
-<li>Rewrite the equation with $-1$ on the right side.</li>
-<li>Find the traces $y = k$.</li>
-<li>Find the traces $x = k$ and $z = k$.</li>
-<li>Name the surface and its axis.</li>
+<p><b>Let $S$ be the surface $x^2 + y^2 - z^2 = 1$.</b></p>
+<ol class="parts">
+<li><span class="pl">(a)</span> <span class="dimtag">1D in 2D</span>Find the traces of $S$ in the planes $z = 0$, $z = 1$, and $z = 2$.</li>
+<li><span class="pl">(b)</span> Find the trace of $S$ in the plane $x = 0$.</li>
+<li><span class="pl">(c)</span> <span class="dimtag">2D in 3D</span>Identify $S$, and sketch it.</li>
+<li><span class="pl">(d)</span> Show that the line $x = 1$, $y = t$, $z = t$ lies on $S$.</li>
+<li><span class="pl">(e)</span> Find the traces in the plane $z = 0$ of $x^2 + y^2 - z^2 = 0$ and of $x^2 + y^2 - z^2 = -1$, and identify these two surfaces.</li>
+<li><span class="pl">(f)</span> Use (e) to identify the surface $4x^2 - y^2 + 2z^2 + 4 = 0$.</li>
 </ol></div>
 
 <p><b>Cylinders.</b> A cylinder is a surface made of all lines (called <em>rulings</em>) parallel to a given line and passing through a given plane curve.</p>
