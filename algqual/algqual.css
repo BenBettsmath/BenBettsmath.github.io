@@ -48,3 +48,5 @@ p, li { line-height: 1.65; }
 
 .q-seq { margin: 0.5em 0 0 1.3em; padding: 0; color: #5b625c; font-size: 0.95em; line-height: 1.45; }
 .q-seq li { margin: 0.2em 0; }
+/* phones: wide formulas scroll inside their own block */
+@media (max-width: 600px) { .page-content p, .thm-block, .formula, .thm, .defn, .page-content td, mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; } .page-content li { overflow-x: auto; overflow-y: hidden; list-style-position: inside; } }

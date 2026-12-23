@@ -29,6 +29,12 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   Let $R$ be a PID and $M$ a finitely generated (f.g.) $R$-module. Then there exist an integer $r \geq 0$ and elements $a_1, \ldots, a_m$ of $R$ with
   $$M \cong R^r \oplus R/(a_1) \oplus \cdots \oplus R/(a_m), \qquad a_1 \mid a_2 \mid \cdots \mid a_m, \quad a_i \neq 0, \quad a_i \notin R^\times.$$
   The $a_i$ are the <strong>invariant factors</strong> and $r$ is the <strong>free rank</strong>.
+  <em>Choose generators of $M$ and write the relations between them as a matrix. Over a PID we can diagonalize this matrix with row and column operations. A diagonal matrix of relations says that each new generator satisfies its own relation and has nothing to do with the others, so $M$ is a direct sum of cyclic modules.</em>
+</div>
+
+<div class="thm-block ex">
+  <span class="thm-label">Non-examples.</span> <strong>The theorem needs a PID and finite generation.</strong> <span class="cite">(D&amp;F &sect;12.1)</span>
+  Over a PID, a finitely generated module with no torsion is free. Over $R = k[x, y]$ with $k$ a field, the ideal $(x, y)$ is finitely generated and has no torsion, but it is not free. Any two elements $f, g$ of it satisfy the relation $g \cdot f - f \cdot g = 0$, so a basis could have only one element, but $(x, y)$ is not principal. Over $\mathbb{Z}$, which is a PID, $\mathbb{Q}$ has no torsion and is not free. This is possible only because it is not finitely generated.
 </div>
 
 <div class="thm-block thm">
@@ -44,7 +50,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 <div class="thm-block note">
   <span class="thm-label">How to read a quotient as a cokernel.</span>
   To find $\mathbb{Z}^n/H$ for $H = \langle v_1, \ldots, v_m \rangle$, write the generators as the <strong>columns</strong> of an $n \times m$ matrix $M$. Then $M : \mathbb{Z}^m \to \mathbb{Z}^n$ has image $H$, and the quotient sits in the exact sequence
-  $$0 \to \mathbb{Z}^m \xrightarrow{\ M\ } \mathbb{Z}^n \to \mathbb{Z}^n/H \to 0.$$
+  $$\mathbb{Z}^m \xrightarrow{\ M\ } \mathbb{Z}^n \to \mathbb{Z}^n/H \to 0.$$
   The generators must be the columns and not the rows. Row operations change the basis of the target $\mathbb{Z}^n$, and column operations change the basis of the source $\mathbb{Z}^m$. Each nonzero diagonal entry $d_i$ of the Smith normal form of $M$ gives a cyclic summand $\mathbb{Z}/d_i$. Each coordinate of $\mathbb{Z}^n$ where the Smith normal form has no nonzero entry gives a free $\mathbb{Z}$ summand.
 </div>
 

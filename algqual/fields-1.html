@@ -56,6 +56,11 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   Let $E/F$ be a finite separable extension. Then $E/F$ is simple, i.e., there exists $\gamma \in E$ with $E = F(\gamma)$ (a "primitive element"). <em>Separability means the conjugates of the generators are all distinct. Then for generators $\alpha, \beta$ of $E$ over $F$, a generic combination like $\alpha + c\beta$ with $c \in F$ differs from all of its conjugates, so it generates $E$ over $F$.</em> For example $\mathbb{Q}(\sqrt 2, \sqrt 3) = \mathbb{Q}(\sqrt 2 + \sqrt 3)$. In characteristic $0$, all finite extensions are separable, so all have primitive elements.
 </div>
 
+<div class="thm-block ex">
+  <span class="thm-label">Non-example.</span> <strong>A finite extension with no primitive element.</strong>
+  Let $E = \mathbb{F}_p(s, t)$ and $F = \mathbb{F}_p(s^p, t^p)$, with $s$ and $t$ independent variables. Then $[E:F] = p^2$. In characteristic $p$ we have $(a + b)^p = a^p + b^p$, so $\gamma^p \in F$ for every $\gamma \in E$. So $\gamma$ is a root of $x^p - \gamma^p \in F[x]$, and $[F(\gamma):F] \leq p$. No single $\gamma$ generates $E$. The extension is not separable, since $x^p - s^p = (x - s)^p$.
+</div>
+
 <div class="part-nav"><a href="linalg.html">&larr; Previous part: Linear Algebra</a><a href="fields.html">Field Theory contents</a><a href="fields-2.html">Splitting fields, normal and separable extensions &rarr;</a></div>
 </div>
 

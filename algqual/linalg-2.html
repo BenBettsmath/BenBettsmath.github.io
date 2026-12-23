@@ -72,7 +72,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <br>If $A^n = I$ then $m_A \mid x^n - 1$. Steps to enumerate similarity classes:
   <ol>
     <li>Factor $x^n - 1$ over $\mathbb{F}_q$ into irreducibles. These correspond to Frobenius orbits of $n$th roots of unity under $\zeta \mapsto \zeta^q$. An orbit's length is the degree of its irreducible factor. Roots of order $d$ have orbit size equal to the multiplicative order of $q \pmod{d}$.</li>
-    <li>If $p = \mathrm{char}(\mathbb{F}_q)$ and $p \nmid n$, then $x^n - 1$ is squarefree. Every divisor is too, so all matrices with $A^n = I$ are diagonalizable. Similarity classes correspond to multisets of irreducible factors whose degrees add up to the size of the matrix.</li>
+    <li>If $p = \mathrm{char}(\mathbb{F}_q)$ and $p \nmid n$, then $x^n - 1$ is squarefree. Every divisor is too, so all matrices with $A^n = I$ are diagonalizable over $\overline{\mathbb{F}_q}$. Similarity classes correspond to multisets of irreducible factors whose degrees add up to the size of the matrix.</li>
     <li>If $p \mid n$, write $n = p^s n'$ with $p \nmid n'$. Then $x^n - 1 = (x^{n'}-1)^{p^s}$. Irreducible factors now repeat, so the matrices don't have to be diagonalizable anymore, and we have to keep track of the invariant factor chains $a_1 \mid \cdots \mid a_r$, which record the Jordan blocks.</li>
     <li>Count by partition type: split the size of the matrix into parts matching degrees of available irreducibles, then count multisets of factors by repetition pattern for each partition.</li>
   </ol>

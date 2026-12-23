@@ -28,7 +28,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Prop.</span> <strong>Nilpotent matrices.</strong> <span class="cite">(D&amp;F &sect;12.3)</span>
   Let $A$ be an $n \times n$ matrix over a field.
   <ul>
-    <li>$A$ is nilpotent $\Leftrightarrow$ all eigenvalues are $0$ $\Leftrightarrow$ $\chi_A(x) = x^n$.</li>
+    <li>$A$ is nilpotent $\Leftrightarrow$ all eigenvalues in an algebraic closure are $0$ $\Leftrightarrow$ $\chi_A(x) = x^n$.</li>
     <li>If $A$ is nilpotent, the nilpotency index $\nu(A) = \min\{k : A^k = 0\}$ satisfies $\nu(A) \leq n$, since Cayley-Hamilton gives $A^n = \chi_A(A) = 0$.</li>
     <li>$\nu(A)$ equals the size of the largest Jordan block in the Jordan form of $A$. So the index depends on the block structure of $A$ and not only on the size of the matrix.</li>
   </ul>
@@ -49,6 +49,16 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 
 
 <div class="qual-section">
+
+<div class="thm-block ex">
+  <span class="thm-label">Examples.</span> <strong>Matrices, by kind.</strong> <span class="cite">(D&amp;F &sect;12.2, &sect;12.3)</span>
+  <ul>
+    <li><b>Diagonalizable over $\mathbb{C}$, not over $\mathbb{R}$.</b> $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$, with $m = x^2 + 1$. Its eigenvalues $\pm i$ are not in $\mathbb{R}$, so it has no Jordan form over $\mathbb{R}$ either.</li>
+    <li><b>Finite order, not diagonalizable over any extension.</b> $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ over $\mathbb{F}_p$. Here $A^p = I$, but $m_A = (x - 1)^2$. This cannot happen in characteristic $0$, where $x^n - 1$ has distinct roots.</li>
+    <li><b>Same characteristic polynomial, not similar.</b> The $2 \times 2$ zero matrix and $J_2(0)$ both have $\chi = x^2$, but $m = x$ for the first and $m = x^2$ for the second.</li>
+    <li><b>Same characteristic and minimal polynomials, not similar.</b> $J_2(0) \oplus J_2(0)$ and $J_2(0) \oplus 0 \oplus 0$, of size $4 \times 4$. Both have $\chi = x^4$ and $m = x^2$, but their ranks are $2$ and $1$. No smaller example exists, since for $n \leq 3$ the two polynomials determine the invariant factors.</li>
+  </ul>
+</div>
 
 <div class="part-nav"><a href="linalg-2.html">&larr; Rational canonical form</a><a href="linalg.html">Linear Algebra contents</a><a href="linalg-4.html">Qual problems &middot; Linear Algebra &rarr;</a></div>
 </div>

@@ -44,6 +44,11 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <br><strong>Examples.</strong> Over $\mathbb{F}_7$: $\mathrm{ord}_9(7) = 3$, so $\Phi_9$ (degree $6$) splits into $6/3 = 2$ irreducible cubics. Over $\mathbb{F}_{11}$: $\mathrm{ord}_{20}(11) = 2$ (check: $11^2 = 121 = 6 \cdot 20 + 1$), so $\Phi_{20}$ (degree $8$) splits into $4$ irreducible quadratics.
 </div>
 
+<div class="thm-block ex">
+  <span class="thm-label">Example.</span> <strong>Irreducible over $\mathbb{Q}$, reducible mod every prime.</strong> <span class="cite">(D&amp;F &sect;14.3)</span>
+  $\Phi_8 = x^4 + 1$ is irreducible over $\mathbb{Q}$. Mod $2$ it is $(x + 1)^4$. For an odd prime $p$ we have $p^2 \equiv 1 \pmod 8$, so $\mathrm{ord}_8(p)$ is $1$ or $2$, and $x^4 + 1$ splits mod $p$ into factors of degree $1$ or $2$. So the reduction test cannot prove that every irreducible polynomial is irreducible.
+</div>
+
 <div class="thm-block comp">
   <span class="thm-label">Computation.</span> <strong>Subfields of $\mathbb{Q}(\zeta_8)$.</strong> We have $[\mathbb{Q}(\zeta_8):\mathbb{Q}] = \varphi(8) = 4$ and $\mathrm{Gal}(\mathbb{Q}(\zeta_8)/\mathbb{Q}) \cong (\mathbb{Z}/8\mathbb{Z})^\times = \{1, 3, 5, 7\} \cong \mathbb{Z}/2 \times \mathbb{Z}/2$ (the Klein four group). The three subgroups of order $2$ correspond to three degree-2 subfields. Since $\zeta_8 = e^{2\pi i/8}$, we have $\zeta_8 + \zeta_8^{-1} = 2\cos(\pi/4) = \sqrt{2}$. Also $\zeta_8^2 = e^{\pi i/2} = i$, and $\zeta_8 - \zeta_8^{-1} = i\sqrt 2$. The three quadratic subfields are $\mathbb{Q}(\sqrt{2}), \mathbb{Q}(i), \mathbb{Q}(i\sqrt{2})$. Thus $\mathbb{Q}(\zeta_8) = \mathbb{Q}(i, \sqrt{2})$.
 </div>

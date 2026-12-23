@@ -115,6 +115,29 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 
 <div class="qual-section">
 
+<div class="thm-block defn">
+  <span class="thm-label">Def.</span> <strong>Noetherian and Artinian rings.</strong> <span class="cite">(D&amp;F &sect;15.1, &sect;16.1)</span>
+  A commutative ring $R$ with $1$ is <strong>Noetherian</strong> if every increasing chain of ideals $I_1 \subseteq I_2 \subseteq \cdots$ is eventually constant, equivalently if every ideal of $R$ is finitely generated. It is <strong>Artinian</strong> if every decreasing chain of ideals $I_1 \supseteq I_2 \supseteq \cdots$ is eventually constant. Every Artinian ring is Noetherian.
+  <em>In a Noetherian ring we cannot keep making an ideal bigger by adding new generators forever. In an Artinian ring we cannot keep making an ideal smaller forever, which is much more restrictive. An Artinian domain is already a field, since $(a) \supseteq (a^2) \supseteq \cdots$ stops at some $(a^n) = (a^{n+1})$, so $a^n = ba^{n+1}$ for some $b$, and cancelling gives $1 = ba$ when $a \neq 0$.</em>
+</div>
+
+<div class="thm-block ex">
+  <span class="thm-label">Examples.</span> <strong>Rings, by kind.</strong> <span class="cite">(D&amp;F Ch. 7&ndash;9, 15, 16)</span>
+  <ul>
+    <li><b>Euclidean domain, not a field.</b> $\mathbb{Z}$, $\mathbb{Z}[i]$, and $F[x]$ for a field $F$.</li>
+    <li><b>PID, not a Euclidean domain.</b> $\mathbb{Z}[(1 + \sqrt{-19})/2]$.</li>
+    <li><b>UFD, not a PID.</b> $\mathbb{Z}[x]$, where $(2, x)$ is not principal, and $F[x, y]$ for a field $F$, where $(x, y)$ is not.</li>
+    <li><b>Integrally closed domain, not a UFD.</b> $\mathbb{Z}[\sqrt{-5}]$.</li>
+    <li><b>Domain, not integrally closed.</b> $\mathbb{C}[x^2, x^3]$, and $\mathbb{Z}[\sqrt{-3}]$, which is missing $(1 + \sqrt{-3})/2$.</li>
+    <li><b>Reduced, not a domain.</b> $\mathbb{Z}/6$. Here $2 \cdot 3 = 0$, but $6 \mid a^n$ forces $6 \mid a$, so no nonzero element is nilpotent.</li>
+    <li><b>Local, not reduced.</b> $\mathbb{Z}/4$, with maximal ideal $(2)$ and $2^2 = 0$, and $F[x]/(x^2)$ for a field $F$.</li>
+    <li><b>Localization map not injective.</b> For $R = \mathbb{Z}/6$ and $S = \{1, 2, 4\}$, the element $3$ goes to $0$ in $S^{-1}R$, since $2 \cdot 3 = 0$.</li>
+    <li><b>Artinian.</b> Every field, every finite ring, and $F[x]/(x^n)$ for a field $F$, whose only ideals are $(1) \supseteq (x) \supseteq \cdots \supseteq (x^n) = 0$.</li>
+    <li><b>Noetherian, not Artinian.</b> $\mathbb{Z}$. Every ideal is principal, but $(2) \supsetneq (4) \supsetneq (8) \supsetneq \cdots$ never stops.</li>
+    <li><b>Not Noetherian.</b> $F[x_1, x_2, x_3, \ldots]$ for a field $F$, where $(x_1) \subsetneq (x_1, x_2) \subsetneq \cdots$ never stops. It is still a UFD, since any one polynomial uses finitely many variables.</li>
+  </ul>
+</div>
+
 <div class="part-nav"><a href="rings-3.html">&larr; Localization</a><a href="rings.html">Ring Theory contents</a><a href="rings-5.html">Qual problems &middot; Ring Theory &rarr;</a></div>
 </div>
 

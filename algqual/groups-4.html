@@ -68,7 +68,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 <div class="thm-block prop">
   <span class="thm-label">Prop.</span> <strong>Computing $\mathbb{Z}^n/H$ via Smith normal form.</strong> <span class="cite">(D&amp;F &sect;12.1)</span>
   Write the generators of $H \leq \mathbb{Z}^n$ as the <strong>columns</strong> of an $n \times m$ integer matrix $M$, so $M : \mathbb{Z}^m \to \mathbb{Z}^n$ has image $H$ and the quotient is its cokernel,
-  $$0 \to \mathbb{Z}^m \xrightarrow{\ M\ } \mathbb{Z}^n \to \mathbb{Z}^n/H \to 0.$$
+  $$\mathbb{Z}^m \xrightarrow{\ M\ } \mathbb{Z}^n \to \mathbb{Z}^n/H \to 0.$$
   Reduce $M$ by integer row and column operations to Smith normal form $\mathrm{diag}(d_1, \ldots, d_r, 0, \ldots, 0)$ with $d_1 \mid d_2 \mid \cdots \mid d_r$. Then
   $$\mathbb{Z}^n/H \cong \mathbb{Z}/d_1 \oplus \cdots \oplus \mathbb{Z}/d_r \oplus \mathbb{Z}^{n-r}.$$
   Allowed operations are to swap two rows or columns, multiply a row or column by $\pm 1$, and add an integer multiple of one row or column to another. <em>This works because row and column operations are changes of basis of $\mathbb{Z}^n$ and $\mathbb{Z}^m$, so they don't change the quotient. Once $M$ is diagonal, $d_i$ times the $i$-th basis vector becomes zero in the quotient, and each basis vector that $M$ never hits gives a free $\mathbb{Z}$.</em>

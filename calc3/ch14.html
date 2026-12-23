@@ -170,6 +170,8 @@ window.MathJax = {
   <li>$D = 0$ is inconclusive.</li>
 </ul>
 
+<div class="pitfall"><div class="pitfall-name">Warning</div><p>When $D = 0$ anything can happen. The functions $x^4 + y^4$, $-x^4 - y^4$, and $x^4 - y^4$ all have a critical point at the origin with $D = 0$. The first has a minimum there, the second a maximum, and the third a saddle, since it goes up along the $x$-axis and down along the $y$-axis. When $D = 0$, look at the function itself along different lines.</p></div>
+
 <p class="part"><span class="dimtag">2D in 3D</span><b>The second derivative test by shape.</b> The downward elliptic paraboloid $z = 1 - 3x^2 - y^2$ drops fastest along $x$ and slowest along $y$. These are two perpendicular special directions, here aligned with the axes. Rotated by $45^\circ$ it becomes $z = 1 - 2x^2 - 2xy - 2y^2$. The shape is unchanged, the special directions have rotated, and the cross term $-2xy$ records the rotation. The test depends only on the signs of the curvatures along the two special directions. If both curve downward the point is a maximum, if both curve upward it is a minimum, and if there is one of each it is a saddle. The dome $z = 1 - x^2 - y^2$ is the round case with no special direction.</p>
 
 <div class="fig-inline-canvas"><canvas data-fig="paraboloidTurn"></canvas></div>
@@ -218,6 +220,8 @@ window.MathJax = {
 <p class="part"><span class="dimtag">1D in 2D</span><b>Intro.</b> Suppose we want to optimize $f(x, y)$ along a constraint curve $g(x, y) = k$. At a constrained max or min, the level curve of $f$ touches the constraint curve without crossing it, since if it crossed we could move along the constraint and make $f$ bigger or smaller. So, when $\nabla g \ne \vec 0$, their normals line up and $\nabla f \parallel \nabla g$.</p>
 <div class="formula">$\nabla f = \lambda\,\nabla g,\qquad g(x, y) = k.$</div>
 <p>Then we solve the system, plug every candidate into $f$, and compare. With two constraints $g = k$ and $h = c$ in $\mathbb R^3$, $\nabla f$ has to lie in the plane spanned by the two normals, so $\nabla f = \lambda\nabla g + \mu\nabla h$ for some scalars $\lambda$, $\mu$.</p>
+
+<div class="pitfall"><div class="pitfall-name">Warning</div><p>Also check the points of the constraint curve where $\nabla g = \vec 0$. Minimize $f = x$ on $y^2 = x^3$. Since $x^3 = y^2 \ge 0$, the minimum is $f = 0$ at the origin. With $g = y^2 - x^3$, $\nabla g = \langle -3x^2, 2y\rangle = \vec 0$ at the origin while $\nabla f = \langle 1, 0\rangle$, so $\nabla f = \lambda\nabla g$ misses it. The curve has a sharp point there, the one traced by $\langle t^2, t^3\rangle$ in 13.2, and the level curve $x = 0$ touches it at that point without being tangent to it.</p></div>
 
 <p class="part"><span class="dimtag">1D in 2D</span><b>Example.</b> Maximize and minimize $f = xy$ on $x^2 + y^2 = 8$. The system $\langle y, x\rangle = \lambda\langle 2x, 2y\rangle$ gives $x^2 = y^2$, so $2x^2 = 8$ and $x = \pm 2$. The maximum is $f = 4$ at the same-sign points and the minimum is $-4$ at the opposite-sign ones. The figure shows the same idea with $\nabla f$ and $\nabla g$ turning together and lining up only where the level curve is tangent to the constraint.</p>
 <div class="ladder"><div class="ladder-name">Build it up</div>

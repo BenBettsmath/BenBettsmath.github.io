@@ -28,9 +28,9 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   <span class="thm-label">Def.</span> <strong>Projective, injective, flat.</strong> <span class="cite">(D&amp;F &sect;10.5)</span>
   <em>These are three conditions on a module. Projective and injective are dual to each other, and flat is the one that works well with tensor products.</em>
   <ul>
-    <li>An $R$-module $P$ is <strong>projective</strong> if for every surjection $M \twoheadrightarrow N$ of $R$-modules and every map $P \to N$ there exists a lift $P \to M$. Equivalently, $P$ is a direct summand of a free module. Over a PID, projective is the same as free, since submodules of free modules over a PID are free.</li>
-    <li>An $R$-module $I$ is <strong>injective</strong> if for every injection $N \hookrightarrow M$ of $R$-modules, every map $N \to I$ extends to a map $M \to I$. Over $\mathbb{Z}$, injective is the same as divisible (every element is divisible by every nonzero integer).</li>
-    <li>An $R$-module $M$ is <strong>flat</strong> if $- \otimes_R M$ preserves short exact sequences of $R$-modules. Projective implies flat, since free modules are flat ($N \otimes R^n \cong N^n$) and a direct summand of a flat module is flat.</li>
+    <li>An $R$-module $P$ is <strong>projective</strong> if for every surjection $M \twoheadrightarrow N$ of $R$-modules and every map $P \to N$ there exists a lift $P \to M$. Equivalently, $P$ is a direct summand of a free module. Over a PID, projective is the same as free, since submodules of free modules over a PID are free. <em>A map out of a free module is given by choosing where each basis element goes, so to lift it we pick a preimage of each choice. A projective module lifts maps in the same way, even when it has no basis.</em></li>
+    <li>An $R$-module $I$ is <strong>injective</strong> if for every injection $N \hookrightarrow M$ of $R$-modules, every map $N \to I$ extends to a map $M \to I$. Over $\mathbb{Z}$, injective is the same as divisible (every element is divisible by every nonzero integer). <em>So a map into $I$ that is defined on part of a module never gets stuck. It always extends to the whole module.</em></li>
+    <li>An $R$-module $M$ is <strong>flat</strong> if $- \otimes_R M$ preserves short exact sequences of $R$-modules. Projective implies flat, since free modules are flat ($N \otimes R^n \cong N^n$) and a direct summand of a flat module is flat. <em>Tensoring always preserves surjections, so the only thing that can go wrong is that an injection stops being injective. For a flat module this never happens.</em></li>
   </ul>
 </div>
 
@@ -42,6 +42,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 <div class="thm-block thm">
   <span class="thm-label">Thm (Baer's Criterion).</span> <span class="cite">(D&amp;F &sect;10.5 Prop. 36)</span>
   An $R$-module $Q$ is injective iff for every left ideal $I \subseteq R$ and every $R$-linear map $\varphi: I \to Q$, $\varphi$ extends to $R \to Q$.
+  <em>We only have to test ideals because we can extend a map one element at a time. If a map $N \to Q$ is defined on a submodule $N \subseteq M$ and we want to add an element $m \in M$, the only conditions on where $m$ goes come from the ideal $\{r \in R : rm \in N\}$.</em>
 </div>
 
 <div class="thm-block prop">

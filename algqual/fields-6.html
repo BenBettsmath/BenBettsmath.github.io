@@ -26,7 +26,7 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 
 <div class="thm-block defn">
   <span class="thm-label">Def.</span> <strong>Discriminant of a polynomial.</strong> <span class="cite">(D&amp;F &sect;14.6)</span>
-  For monic $f \in F[x]$ with roots $\alpha_1, \ldots, \alpha_n$ in a splitting field, the <strong>discriminant</strong> is $\Delta(f) = \prod_{i < j} (\alpha_i - \alpha_j)^2$. <em>The discriminant is in $F$ even when the roots are not. It is symmetric in the roots, so every automorphism of the splitting field over $F$ fixes it.</em> $\Delta \neq 0$ iff all roots are distinct, i.e., $f$ is separable. The square root $\sqrt{\Delta} = \prod_{i<j}(\alpha_i - \alpha_j)$ is fixed by $\mathrm{Gal}(f)$, the Galois group of the splitting field of $f$ over $F$ acting on the $n$ roots, iff the Galois group is contained in $A_n$ (the alternating group), since swapping two roots flips its sign. So $\sqrt{\Delta} \in F$ detects whether $\mathrm{Gal}(f) \subseteq A_n$.
+  For monic $f \in F[x]$ with roots $\alpha_1, \ldots, \alpha_n$ in a splitting field, the <strong>discriminant</strong> is $\Delta(f) = \prod_{i \lt j} (\alpha_i - \alpha_j)^2$. <em>The discriminant is in $F$ even when the roots are not. It is symmetric in the roots, so every automorphism of the splitting field over $F$ fixes it.</em> $\Delta \neq 0$ iff all roots are distinct, i.e., $f$ is separable. The square root $\sqrt{\Delta} = \prod_{i \lt j}(\alpha_i - \alpha_j)$ is fixed by $\mathrm{Gal}(f)$, the Galois group of the splitting field of $f$ over $F$ acting on the $n$ roots, iff the Galois group is contained in $A_n$ (the alternating group), since swapping two roots flips its sign. So when $\mathrm{char}(F) \neq 2$, $\sqrt{\Delta} \in F$ detects whether $\mathrm{Gal}(f) \subseteq A_n$.
 </div>
 
 <div class="thm-block prop">
@@ -67,6 +67,24 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 </div>
 
 <div class="qual-section">
+
+<div class="thm-block comp">
+  <span class="thm-label">Computation.</span> <strong>$x^5 - 6x + 3$ is not solvable by radicals.</strong> <span class="cite">(D&amp;F &sect;14.7)</span>
+  The polynomial $f = x^5 - 6x + 3$ is irreducible over $\mathbb{Q}$ by Eisenstein at $3$, so $5$ divides $|\mathrm{Gal}(f)|$ and $\mathrm{Gal}(f) \leq S_5$ contains a $5$-cycle by Cauchy. Since $f(-2) = -17$, $f(0) = 3$, $f(1) = -2$ and $f(2) = 23$, $f$ has at least three real roots, and since $f' = 5x^4 - 6$ has only two real roots, $f$ has exactly three. So complex conjugation swaps the other two roots and fixes the real ones, which makes it a transposition in $\mathrm{Gal}(f)$. A $5$-cycle and a transposition generate $S_5$, so $\mathrm{Gal}(f) \cong S_5$, which is not solvable.
+</div>
+
+<div class="thm-block ex">
+  <span class="thm-label">Examples.</span> <strong>Field extensions, by kind.</strong> <span class="cite">(D&amp;F Ch. 13&ndash;14)</span>
+  <ul>
+    <li><b>Algebraic, not finite.</b> $\overline{\mathbb{Q}}/\mathbb{Q}$, which contains $\sqrt[n]{2}$ of degree $n$ for every $n \geq 1$. In characteristic $p$, $\overline{\mathbb{F}_p}/\mathbb{F}_p$.</li>
+    <li><b>Infinite field of characteristic $p$.</b> $\overline{\mathbb{F}_p}$, which is algebraic over $\mathbb{F}_p$ and perfect, and $\mathbb{F}_p(t)$, which is neither.</li>
+    <li><b>Finite, not normal.</b> $\mathbb{Q}(\sqrt[3]{2})/\mathbb{Q}$.</li>
+    <li><b>Finite, not separable.</b> $\mathbb{F}_p(t, \sqrt[p]{t})/\mathbb{F}_p(t)$. It is normal, since $x^p - t = (x - \sqrt[p]{t})^p$ splits in it.</li>
+    <li><b>Two elements of degree $3$ that generate degree $6$.</b> $\sqrt[3]{2}$ and $\zeta_3\sqrt[3]{2}$ over $\mathbb{Q}$. The degrees are not coprime, so they need not multiply.</li>
+    <li><b>Galois, nonabelian.</b> $\mathbb{Q}(\sqrt[3]{2}, \zeta_3)/\mathbb{Q}$, with group $S_3$. The intermediate field $\mathbb{Q}(\sqrt[3]{2})$ is not Galois over $\mathbb{Q}$.</li>
+    <li><b>Galois, not solvable.</b> The splitting field of $x^5 - 6x + 3$ over $\mathbb{Q}$, with group $S_5$.</li>
+  </ul>
+</div>
 
 <div class="part-nav"><a href="fields-5.html">&larr; Galois theory</a><a href="fields.html">Field Theory contents</a><a href="fields-7.html">Qual problems &middot; Field Theory &rarr;</a></div>
 </div>

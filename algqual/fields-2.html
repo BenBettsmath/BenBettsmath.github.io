@@ -43,6 +43,11 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
   A field extension $E/F$ is <strong>normal</strong> if $E$ is the splitting field of some family of polynomials over $F$. <em>Equivalently, every $f \in F[x]$ that is irreducible over $F$ and has one root in $E$ has all its roots in $E$.</em> This condition ensures that an automorphism of $E$ fixing $F$ always has somewhere to send each root, since all the conjugates of the root (the other roots of its minimal polynomial over $F$) are already in $E$.
 </div>
 
+<div class="thm-block ex">
+  <span class="thm-label">Non-example.</span> <strong>Normal on top of normal need not be normal.</strong>
+  In $\mathbb{Q} \subset \mathbb{Q}(\sqrt 2) \subset \mathbb{Q}(\sqrt[4]{2})$ each step has degree $2$, so each step is normal: if one root of a quadratic is in the field, so is the other. But $\mathbb{Q}(\sqrt[4]{2})/\mathbb{Q}$ is not normal. The polynomial $x^4 - 2$ is irreducible over $\mathbb{Q}$ by Eisenstein at $2$, and its root $i\sqrt[4]{2}$ is not real, while $\mathbb{Q}(\sqrt[4]{2}) \subset \mathbb{R}$. This is the same behavior as normal subgroups, where $H \trianglelefteq K \trianglelefteq G$ does not give $H \trianglelefteq G$.
+</div>
+
 <div class="thm-block defn">
   <span class="thm-label">Def.</span> <strong>Separability.</strong> <span class="cite">(D&amp;F &sect;13.5)</span>
   A polynomial $f \in F[x]$ is <strong>separable</strong> if it has no repeated roots in an algebraic closure of $F$. <em>To check this we can use $\gcd(f, f') = 1$, since a repeated root of $f$ is also a root of $f'$.</em> An element $\alpha$ algebraic over $F$ is separable over $F$ if its minimal polynomial over $F$ is separable. An algebraic extension $E/F$ is separable if every element of $E$ is separable over $F$. A field $F$ is <strong>perfect</strong> if every irreducible in $F[x]$ is separable. Every field of characteristic $0$ is perfect, and so is every finite field (since the Frobenius map $a \mapsto a^p$ is surjective on a finite field of characteristic $p$).

@@ -40,6 +40,11 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 </div>
 
 <div class="thm-block ex">
+  <span class="thm-label">Non-example.</span> <strong>The CRT needs $I + J = R$.</strong>
+  Take $R = \mathbb{Z}$ and $I = J = (2)$. Then $I + J = (2) \neq \mathbb{Z}$, and $IJ = (4)$ is not $I \cap J = (2)$. Also $\mathbb{Z}/4 \not\cong \mathbb{Z}/2 \times \mathbb{Z}/2$, since $1$ has additive order $4$ on the left and every element on the right is killed by $2$.
+</div>
+
+<div class="thm-block ex">
   <span class="thm-label">Remark.</span> <strong>CRT recovers $\mathbb{Z}/n\mathbb{Z}$ from prime powers.</strong> <span class="cite">(D&amp;F &sect;7.6)</span>
   In $\mathbb{Z}$ we have $(a) + (b) = (\gcd(a,b))$, so $I + J = R$ is the ring version of two numbers being coprime. Powers of different primes are coprime, so the CRT splits $\mathbb{Z}/n$ up according to the prime factorization of $n$. This is the same as saying that a system of congruences with coprime moduli has exactly one solution mod the product.
 </div>
