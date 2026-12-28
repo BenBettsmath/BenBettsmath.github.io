@@ -120,5 +120,46 @@ const HELPERS = {
         s := S#k#j; t := S#(k-1)#i;
         if isSubset(t, s) then (-1)^(position(s, a -> not member(a, t))) * (m s // m t) else 0_R))))`,
   grade: String.raw`grade = I -> (
-    R := ring I; M := comodule I; if M == 0 then return infinity; n := 0; while Ext^n(M, R^1) == 0 do n = n+1; n)`
+    R := ring I; M := comodule I; if M == 0 then return infinity; n := 0; while Ext^n(M, R^1) == 0 do n = n+1; n)`,
+  primePicture: String.raw`primePicture = (R, L, E) -> (
+    q := R =!= ZZ and isQuotientRing R; P := if q then ambient R else R; B := if q then ideal R else ideal(0_P);
+    down := J -> if q then trim(B + ideal lift(generators J, P)) else J; one := ideal(1_P); n := if R === ZZ then 1 else numgens P;
+    over := primesOver;
+    new' := (A, N) -> (for p in N do if not any(A, a -> a == p) then A = append(A, p); A);
+    C := apply(L, down); S := new'({}, over B); scan(C | {null}, J -> if J =!= null then S = new'(S, over J)); S = new'(S, select(apply(E, down), p -> isSubset(B, p)));
+    if R =!= ZZ and n <= 3 and #S < 9 then for s in subsets(S, 2) do if not isSubset(s#0, s#1) and not isSubset(s#1, s#0) then S = new'(S, over(s#0 + s#1));
+    if #S > 24 then error "there are too many primes to draw";
+    qs := X -> "[" | demark(",", X) | "]"; str := X -> qs apply(X, x -> format toString x); num := J -> rsort flatten entries generators J;
+    co := J -> (f := (flatten entries generators gb J)#0; x := first support f; str apply(1 + degree(x, f), i -> coefficient(x^i, f)));
+    el := p -> if R === ZZ or coefficientRing P =!= QQ or codim p < n or n > 3 then "[]" else if n == 1 then qs {co p} else qs apply(n, i -> co eliminate(drop(gens P, {i,i}), p));
+    "{\"b\":" | str num B | ",\"c\":" | qs apply(C, J -> str num J) | ",\"p\":" | qs apply(S, p -> (t := num trim p; "{\"s\":" | str t | ",\"x\":" | qs apply(t, f -> format texMath f) | ",\"h\":" | toString(if R === ZZ then (if p == 0 then 0 else 1) else codim p)
+        | ",\"d\":" | toString number(C, J -> isSubset(J, p)) | ",\"e\":" | el p | ",\"w\":" | toString(#C == 1 and isSubset(p, C#0)) | ",\"up\":" | qs apply(select(#S, i -> S#i != p and isSubset(p, S#i)), toString) | "}")) | "}")`,
+  fiberIdeals: String.raw`fiberIdeals = M -> (A := presentation M; n := numRows A; if n > 8 or numColumns A > 12 then error "this presentation is too large to draw its fibers"; apply(n, j -> if n-j > numColumns A then ideal(0_(ring M)) else minors(n-j, A)))`,
+  idealFacts: String.raw`idealFacts = I -> (
+    if I == ideal(1_(ring I)) then return {"one"}; p := isPrime I; r := p or radical I == I;
+    {if p then "prime" else "no", if r then "radical" else "no", toString isHomogeneous I, toString dim I, toString codim I} | (if p then {} else zeroDivisorPair I) | (if r then {} else nilpotentElement I))`,
+  isContained: String.raw`isContained = (A, B) -> if instance(A, Ideal) then isSubset(A, B) else ambient A === ambient B and isSubset(image(generators A | relations A), image(generators B | relations B))`,
+  primesOver: String.raw`primesOver = J -> (
+    R := ring J; if J == ideal(1_R) then {} else if R =!= ZZ then minimalPrimes J else if J == 0 then {ideal(0_ZZ)} else (
+    g := abs (generators gb J)_(0,0); apply(toList factor g, a -> ideal(a#0))))`,
+  primeChain: String.raw`primeChain = I -> (
+    R := ring I; Q := select(primesOver ideal(0_R), p -> isSubset(p, I)); L := if #Q == 0 then {} else {Q#0}; again := #L > 0;
+    while again do (again = false; for f in flatten entries generators I do if not isSubset(ideal f, last L) then (
+        N := select(primesOver(last L + ideal f), p -> isSubset(p, I)); if #N > 0 then (L = append(L, N#0); again = true; break)));
+    A := primesOver I; if #A == 0 then return L; p := A#(minPosition apply(A, P -> if R === ZZ then 0 else codim P)); if #L == 0 or last L != p then L = append(L, p);
+    while true do (
+        e := if R === ZZ then (if p == 0 then {2} else {}) else if dim p == 0 then {} else elementOfLargerIdeal p; if #e == 0 then break;
+        p = (primesOver(p + ideal(e#0)))#0; L = append(L, p));
+    L)`,
+  primeFiltration: String.raw`primeFiltration = M -> (
+    R := ring M; G := generators M; r := relations M; n := map(target G, R^0, 0); out := {{subquotient(n, r), ""}}; Q := M;
+    while Q != 0 do (
+        if #out > 14 then error "this filtration has more than 14 steps";
+        p := if R === ZZ then (t := select(invariantFactors Q, a -> a != 0); if #t == 0 then ideal(0_ZZ) else ideal((first toList factor abs t#0)#0)) else last sort(associatedPrimes Q, P -> codim P);
+        K := if p == 0 then Q else (image map(Q, R^0, 0)) : p; g := generators K; bad := image(r | n);
+        j := position(toList(0..numColumns g - 1), j -> not isSubset(image g_{j}, bad)); n = n | g_{j};
+        out = append(out, {subquotient(n, r), p}); Q = subquotient(G, r | n));
+    reverse out)`,
+  powerFiltration: String.raw`powerFiltration = (M, k) -> (
+    R := ring M; m := ideal vars R; K := coefficientRing R; apply(k, i -> (N := if i == 0 then M else m^i * M; A := presentation N; {N, numRows A - rank sub(sub(A, apply(gens R, x -> x => 0_R)), K)})))`
 };

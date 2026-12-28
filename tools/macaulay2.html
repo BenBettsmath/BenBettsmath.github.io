@@ -12,56 +12,55 @@ window.MathJax = {
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
-.page-content { max-width: 1360px; }
-.page-content h1 { margin-bottom: .3em; }
-#app { font-size: 17px; }
-#app button, #app input, #app select, #app textarea { font: inherit; font-size: 16px; }
-#app button { border: 1px solid #b9bec4; background: #fff; color: #1E1E1E; border-radius: 6px; padding: .35em .85em; cursor: pointer; }
-#app button.main { background: #007A86; border-color: #007A86; color: #fff; }
-#app button.on { border-color: #007A86; background: #e3f4f5; color: #005f68; }
-#app button.link { border: 0; background: none; padding: .2em .3em; color: #007A86; }
-#app input, #app select, #app textarea { border: 1px solid #b9bec4; border-radius: 6px; padding: .35em .55em; background: #fff; color: #1E1E1E; box-sizing: border-box; }
-#app :focus-visible { outline: 2px solid #007A86; outline-offset: 2px; }
-.row { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
-.newbar { margin: 1em 0 .4em; display: grid; gap: .5em; }
-.area { display: grid; grid-template-columns: 215px minmax(0, 1fr); align-items: center; }
-.an { color: #5b625c; }
-.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.8em; }
-.answers .res:first-child { border-top: 0; margin-top: 0; }
-#app .row input { padding: .3em .5em; } #app input.el { width: 11em; } #app input.num { width: 3.6em; }
-.err.small { flex-basis: 100%; min-height: 0; margin: 0; font-size: .95em; }
-table.rows { border-collapse: collapse; font-size: .97em; } table.rows th { color: #5b625c; font-weight: 400; text-align: left; } table.rows th, table.rows td { padding: .25em .9em .25em 0; vertical-align: top; }
-table.rows tr + tr td { border-top: 1px solid #eceef0; } table.mt td, table.mt th { padding: .2em .5em; text-align: center; } table.mt td:first-child { border-right: 1px solid #b9bec4; color: #5b625c; }
-.status { color: #5b625c; font-size: .95em; min-height: 1.6em; }
-.cols { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 1.4em; align-items: start; }
-.shelf { border: 1px solid #ddd; border-radius: 8px; background: #fff; overflow: hidden; }
-#app .shelf .ob { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; border-bottom: 1px solid #eceef0; padding: .6em .8em; background: #fff; overflow: hidden; }
-#app .shelf .ob.on { background: #e3f4f5; color: #1E1E1E; }
-.ob .k { color: #5b625c; font-size: .85em; }
-.ob .t { font-size: .92em; margin-top: .15em; overflow: hidden; }
-.panel { border: 1px solid #ddd; border-radius: 8px; background: #fff; padding: 1em 1.3em 1.2em; min-width: 0; }
-.panel .top { font-size: 1.25em; overflow-x: auto; overflow-y: hidden; padding: .2em 0 .4em; }
-.grp { margin-top: .9em; }
-.grp .g { color: #5b625c; font-size: .92em; margin-bottom: .35em; }
-.field { margin: .8em 0; }
-.field label { display: block; color: #5b625c; font-size: .95em; margin-bottom: .25em; }
-.field input.wide, .field textarea { width: 100%; max-width: 520px; }
-.field textarea { height: 6em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px !important; }
-.err { color: #BA0C2F; min-height: 1.5em; margin: .3em 0; }
-.res { border-top: 1px solid #e3e5e8; margin-top: 1.1em; padding-top: .9em; }
-.res .h { display: flex; justify-content: space-between; gap: 1em; align-items: baseline; }
-.res .b { overflow-x: auto; overflow-y: hidden; padding: .5em 0; }
+.page-content { max-width: 1240px; }
+.page-content h1 { margin-bottom: .4em; }
+#app { font-size: 17.5px; }
+#app button { font: inherit; color: #007A86; background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: .08em 0; cursor: pointer; text-align: left; }
+#app button.on { border-bottom-color: #007A86; }
+#app button.main { background: #007A86; color: #fff; padding: .3em 1.1em; border-radius: 4px; }
+#app button[aria-disabled=true] { color: #7d858a; cursor: help; position: relative; }
+#app input, #app select, #app textarea { font: inherit; border: 0; border-bottom: 1px solid #9aa2a8; border-radius: 0; background: none; color: #1E1E1E; padding: .15em .1em; box-sizing: border-box; }
+#app :focus-visible { outline: 2px solid #007A86; outline-offset: 3px; }
+#app h2 { font-size: 1.35em; font-weight: 400; margin: 0 0 .2em; color: #1E1E1E; border: 0; padding: 0; } #app h2 button.name { color: #1E1E1E; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.bar { display: flex; flex-wrap: wrap; gap: .2em 1.3em; align-items: baseline; margin: .2em 0 1.4em; min-height: 1.7em; }
+.bar #objects { display: contents; }
+.bar #status { color: #5b625c; }
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 3.2em; align-items: start; }
+.cols.one { grid-template-columns: minmax(0, 1fr); max-width: 760px; } .cols.one #pic { display: none; }
+#pic { min-width: 0; overflow-x: auto; overflow-y: hidden; padding-bottom: 4px; } #panel { min-width: 0; }
+.tabs, .acts { display: flex; flex-wrap: wrap; gap: .3em 1.4em; align-items: baseline; }
+#pic .tabs { margin-bottom: 1.2em; } .acts { margin: .9em 0 0; } .ways { margin: .6em 0 1em; }
+.hasse { position: relative; margin: 0 auto; visibility: hidden; } .hasse svg { position: absolute; left: 0; top: 0; pointer-events: none; }
+#app .node { position: absolute; text-align: center; white-space: nowrap; border: 0; color: #1E1E1E; background: #FAF8F5; padding: 0 5px; transition: opacity .3s; }
+#app .node .n { display: table; margin: 0 auto 1px; font-size: 1.12em; } #app .node .s { display: block; font-size: .78em; color: #5b625c; } #app .node.on .n { color: #007A86; border-bottom: 2px solid #007A86; margin-bottom: 3px; }
+#app .node.ghost .n { color: #6b7378; font-size: 1em; } #app .node.dim { opacity: .33; } #app .node .d { display: block; font-weight: 600; font-size: .95em; }
+.plane { display: block; width: 100%; max-width: 400px; margin: 0 auto .7em; } .plane text { font-family: inherit; } svg.plane[viewBox^="0 0 560"] { max-width: 540px; }
+#pic .title { text-align: center; margin-bottom: .5em; } .legend { display: flex; justify-content: center; gap: 1em; font-size: .92em; color: #5b625c; } .legend i { display: inline-block; width: .75em; height: .75em; border-radius: 50%; margin-right: .35em; }
+.spot { min-height: 1.6em; text-align: center; margin: .5em auto; max-width: 30em; } .under { text-align: center; margin-top: 1em; }
+.mid { justify-content: center; margin: -.4em 0 1em !important; } #app .node.mark .n { color: #007A86; font-weight: 600; border-bottom: 2px solid #007A86; }
+.space { position: relative; width: 100%; max-width: 440px; margin: -1.2em auto -1em; aspect-ratio: 1; } .space canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; } .space span { position: absolute; transform: translate(-50%, -50%); pointer-events: none; font-size: 16px; color: #5b625c; text-shadow: 0 0 4px #FAF8F5, 0 0 4px #FAF8F5; white-space: nowrap; } .space span.side { transform: translate(-22px, -50%); } .space span.off { transform: translate(5px, -125%); }
+.chain { display: flex; flex-direction: column; align-items: center; } #app .term { text-align: center; color: #1E1E1E; border: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; } .term .n { display: block; font-size: 1.12em; } .term .s { display: block; font-size: .8em; color: #5b625c; } #app .term.on .n { color: #007A86; }
+.gap { position: relative; min-height: 30px; width: 1px; background: #8b9298; margin: 3px 0; } .gap .m { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #5b625c; font-size: .92em; white-space: nowrap; }
+.soft, .old { color: #5b625c; font-size: .95em; } .old { margin-top: 1.4em; } .old button { margin-right: .8em; }
+.about { margin: .45em 0 0; } .area { margin: .8em 0 0; } .area .acts { margin-top: .1em; }
+.more { margin-top: 1em; } #app .find { width: 100%; max-width: 22em; margin-bottom: .5em; } .more details { margin: .35em 0; } #app summary { color: #5b625c; cursor: pointer; } .more details .acts { margin: .3em 0 .5em 1.1em; }
+.with { margin-top: 1em; } .with .item { margin-top: .6em; }
+.tip { display: none; position: absolute; left: 0; top: 1.9em; z-index: 5; width: max-content; max-width: 17em; background: #fff; color: #1E1E1E; padding: .4em .7em; font-size: .92em; box-shadow: 0 2px 12px rgba(0,0,0,.18); }
+@media (hover: hover) { #app button:hover > .tip { display: block; } } #app button:focus-visible > .tip { display: block; }
+#app input.el { width: 11em; } #app input.num { width: 3.2em; }
+table.rows { border-collapse: collapse; font-size: .97em; } table.rows th { color: #5b625c; font-weight: 400; text-align: left; } table.rows th, table.rows td { padding: .22em .9em .22em 0; vertical-align: top; border: 0; background: none; }
+table.mt td, table.mt th { padding: .2em .5em; text-align: center; } table.mt td:first-child { border-right: 1px solid #b9bec4; color: #5b625c; }
+.field { margin: .8em 0; } .field label { display: block; color: #5b625c; font-size: .95em; } #app .field input.wide, #app .field textarea { width: 100%; max-width: 460px; } #app .field textarea { height: 5em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; border: 1px solid #c5cacf; }
+.row { display: flex; flex-wrap: wrap; gap: 1.2em; align-items: center; }
+.err { color: #BA0C2F; min-height: 1.4em; margin: .3em 0; } .err.small { min-height: 0; margin: .4em 0 0; font-size: .96em; }
+.res { margin-top: 1.4em; } .res .h { display: flex; gap: 1.4em; align-items: baseline; } .res .h strong { font-weight: 600; } .res .b { overflow-x: auto; overflow-y: hidden; padding: .35em 0; } .res details { margin-top: .4em; font-size: .95em; }
+.item { display: flex; flex-wrap: wrap; gap: .2em 1.2em; align-items: center; margin: .3em 0; }
+table.bt { border-collapse: collapse; } table.bt td, table.bt th { padding: .12em .8em; text-align: right; font-weight: 400; border: 0; background: none; } table.bt th { color: #5b625c; } table.bt tr.tot td { border-bottom: 1px solid #b9bec4; }
+.nw { white-space: nowrap; } .why { margin: .2em 0; } .say { margin: .3em 0; color: #5b625c; } .note { color: #5b625c; font-size: .92em; }
 .cmd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; color: #5b625c; overflow-wrap: anywhere; }
-.item { display: flex; flex-wrap: wrap; gap: .8em; align-items: center; margin: .3em 0; }
-table.bt { border-collapse: collapse; } table.bt td, table.bt th { padding: .15em .8em; text-align: right; font-weight: 400; }
-table.bt th { color: #5b625c; } table.bt tr.tot td { border-bottom: 1px solid #b9bec4; }
-.nw { white-space: nowrap; }
-.why { margin: 0 0 .5em; }
-.say { margin: .35em 0 0; }
-.note { color: #5b625c; font-size: .92em; }
-#code { width: 100%; height: 12em; margin-top: .8em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px !important; }
-@media screen and (max-width: 1050px) { .work { grid-template-columns: minmax(0, 1fr); } }
-@media screen and (max-width: 800px) { .area { grid-template-columns: minmax(0, 1fr); gap: .25em; } .cols { grid-template-columns: minmax(0, 1fr); } .page-content { padding: 28px 16px; } }
+#app #code { width: 100%; height: 12em; margin-top: .8em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; border: 1px solid #c5cacf; }
+#app .foot { margin-top: 2.4em; }
+@media screen and (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); gap: 1.6em; } .page-content { padding: 28px 16px; } }
 </style>
 </head>
 <body>
@@ -76,12 +75,9 @@ table.bt th { color: #5b625c; } table.bt tr.tot td { border-bottom: 1px solid #b
   <p class="breadcrumb"><a href="../research.html">Research</a> &rsaquo; <a href="../research-tools.html">Tools</a> &rsaquo; <span>Algebra calculator</span></p>
   <h1>Algebra calculator</h1>
   <div id="app">
-    <div class="newbar" id="newbar"></div>
-    <div class="row status"><span id="status" aria-live="polite"></span><button id="stop" hidden>Stop</button></div>
-    <div class="cols">
-      <div><div class="shelf" id="shelf"></div><button class="link" id="home" style="margin-top:.5em">Examples</button> <button class="link" id="showcode">Show as Macaulay2 code</button></div>
-      <div><div class="panel" id="panel"></div><textarea id="code" readonly hidden aria-label="Macaulay2 code"></textarea></div>
-    </div>
+    <div class="bar"><span id="objects"></span><span id="status" aria-live="polite"></span><button id="stop" hidden>Stop</button></div>
+    <div class="cols one" id="cols"><div id="pic"></div><div id="panel"></div></div>
+    <div class="foot"><button id="showcode" hidden>Show as Macaulay2 code</button><textarea id="code" readonly hidden aria-label="Macaulay2 code"></textarea></div>
   </div>
 </div>
 <footer>
@@ -89,15 +85,17 @@ table.bt th { color: #5b625c; } table.bt tr.tot td { border-bottom: 1px solid #b
   <br><small><a href="https://macaulay2.com">Macaulay2</a> is free software under the GPL. The browser build is by <a href="https://github.com/wangyenshu/Macaulay2-wasm">Yanshu Wang</a>. <a href="m2/README.txt">Source and license</a>.</small>
 </footer>
 <script>function toggleNav() { document.getElementById("myTopnav").classList.toggle("responsive"); }</script>
-<script src="m2engine.js?v=20261228e"></script>
-<script src="m2helpers.js?v=20261228e"></script>
-<script src="groups.js?v=20261228e"></script>
-<script src="galois.js?v=20261228e"></script>
-<script src="objects.js?v=20261228e"></script>
-<script src="objects-groups.js?v=20261228e"></script>
-<script src="objects-rings.js?v=20261228e"></script>
-<script src="objects-modules.js?v=20261228e"></script>
-<script src="objects-geometry.js?v=20261228e"></script>
-<script src="macaulay2.js?v=20261228e"></script>
+<script src="m2engine.js?v=20261228j"></script>
+<script src="m2helpers.js?v=20261228j"></script>
+<script src="groups.js?v=20261228j"></script>
+<script src="galois.js?v=20261228j"></script>
+<script src="space.js?v=20261228j"></script>
+<script src="pictures.js?v=20261228j"></script>
+<script src="objects.js?v=20261228j"></script>
+<script src="objects-groups.js?v=20261228j"></script>
+<script src="objects-rings.js?v=20261228j"></script>
+<script src="objects-modules.js?v=20261228j"></script>
+<script src="objects-geometry.js?v=20261228j"></script>
+<script src="macaulay2.js?v=20261228j"></script>
 </body>
 </html>

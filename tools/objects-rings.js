@@ -4,9 +4,14 @@ const R = o => o.ring || o, ansTex = v => ({ t: 'tex', v: String(v) });
 // ---------- ring ----------
 const zn = f => (o, x) => f(o.n, x), res = (n, p) => { const L = []; for (let x = 0; x < n; x++) if (p(x)) L.push(x); return L; };
 const setOf = L => ({ t: 'tex', v: L.length > 120 ? `\\text{${L.length} elements}` : `\\{${L.join(',\\ ')}\\}` });
-const isQuot = o => o.type === 'quot', isZn = o => o.type === 'Zn', m2 = o => o.type !== 'Zn', I = o => o.quot.v;
+const isQuot = need(o => o.type === 'quot', 'This needs a quotient ring \\(R/I\\) over a field.'), isZn = o => o.type === 'Zn', m2 = o => o.type !== 'Zn', I = o => o.quot.v;
 KINDS.ring = {
-  label: 'Ring', names: 'RSTABW',
+  label: 'Ring', names: 'RSTABW', main: ['Units', 'Zero divisors', 'Nilpotents', 'Group of units', 'New ideal', 'New module', 'Nonzerodivisor', 'New polynomial'],
+  chains: [ { label: 'Primes', when: o => overField(o) || o.type === 'Z', kind: 'ideal', code: o => `reverse primeChain ideal(0_${o.v})`, term: d => ({ tex: gensTex(d.g) }) },
+    { label: 'Ideals', when: isZn, run: o => { let d = 1; const L = [], T = () => ({ tex: d === 1 ? nameTex(o.name) : `(${d % o.n})`, fixed: true }); for (const [p, k] of Groups.primeFactors(o.n)) for (let i = 0; i < k; i++) { L.push({ ...T(), gap: `\\mathbb{Z}/${p}` }); d *= p; } return [...L, T()]; } } ],
+  about: { when: o => isQuot(o) || isZn(o) || o.type === 'poly', code: o => o.quot ? `idealFacts ${I(o)}` : '{"poly"}', say: (L, o) => {
+    if (L[0] === 'poly') return `A domain of dimension \\(${o.vars.length}\\).`; if (L[0] === 'one') return 'The zero ring.'; o.homog = L[2] === 'true'; const D = `It has dimension \\(${L[3]}\\). `; if (L[0] === 'prime') return D + 'It is a domain.';
+    const [f, g] = L.slice(5), sq = f === g; return D + `It is not a domain: \\(${sq ? pow(f, 2) : times(f, g)} = 0\\)${sq ? ` but \\(${f} \\neq 0\\)` : `, and neither factor is \\(0\\)`}. ` + (L[1] === 'radical' ? 'It is reduced.' : sq ? '' : `It is not reduced: \\(${pow(L[7], L[8])} = 0\\) but \\(${L[7]} \\neq 0\\).`); } },
   tex: o => o.type === 'Zn' ? `\\mathbb{Z}/${o.n}` : o.type === 'Z' ? '\\mathbb{Z}' : o.quot ? `${nameTex(o.quot.ring.name)}/${nameTex(o.quot.name)}` : `${o.coef.field ? nameTex(o.coef.field.name) : o.coef.tex}[${varsTex(o.vars)}]`,
   ways: [
     { label: 'Polynomial ring', fields: [text('vars', 'Variables', 'x, y, z', 'x, y, z or x1..x5'), COEF, choice('order', 'Monomial order', [['GRevLex', 'graded reverse lexicographic'], ['Lex', 'lexicographic'], ['GLex', 'graded lexicographic']])], make: f => { const v = readVars(f.vars); if (f.coef.field) for (const x of v) if (f.coef.field.vars.includes(x.split('_')[0])) throw new Bad(`${x} is already the generator of ${f.coef.field.name}.`); return polyRing(v, f.coef, f.order); } },
@@ -43,8 +48,8 @@ KINDS.ring = {
     ] },
     { title: 'In degree', num: '2', when: overField, ops: [ { label: 'Basis', homog: true, code: o => o.quot ? `flatten entries basis(@, comodule ${I(o)})` : 'flatten entries basis(@, $)', tex: '$_{@}', say: 'Monomials that form a basis of the part of \\($\\) in degree \\(@\\).' } ] },
     { title: 'Make a new object', when: m2, ops: [
-      { label: 'Ideal', open: { kind: 'ideal', field: 'ring' } }, { label: 'Polynomial', when: o => o.vars.length, open: { kind: 'polynomial', field: 'ring' } }, { label: 'Matrix', open: { kind: 'matrix', field: 'ring' } }, { label: 'Module', open: { kind: 'module', field: 'ring', way: 1 } }, { label: o => `As a module over ${o.quot.ring.name}`, when: isQuot, make: (o, add) => add('module', { def: `comodule ${o.quot.v}`, ring: o.quot.ring }) },
-      { label: 'Variety', when: isPoly, open: { kind: 'variety', field: 'ring' } }, { label: 'Ring map from it', when: o => o.vars.length, open: { kind: 'ringmap', field: 'R' } } ] }
+      { label: 'New ideal', open: { kind: 'ideal', field: 'ring' } }, { label: 'New polynomial', when: o => o.vars.length, need: 'This ring has no variables.', open: { kind: 'polynomial', field: 'ring' } }, { label: 'New matrix', open: { kind: 'matrix', field: 'ring' } }, { label: 'New module', open: { kind: 'module', field: 'ring', way: 1 } }, { label: o => o.quot ? `As a module over ${o.quot.ring.name}` : 'As a module over R', when: isQuot, make: (o, add) => add('module', { def: `comodule ${o.quot.v}`, ring: o.quot.ring }) },
+      { label: 'New variety', when: isPoly, open: { kind: 'variety', field: 'ring' } }, { label: 'New ring map from it', when: o => o.vars.length, need: 'This ring has no variables.', open: { kind: 'ringmap', field: 'R' } } ] }
   ]
 };
 // reasons used more than once. I is the ideal, and what names the element or product
@@ -54,16 +59,23 @@ const plusWhy = L => L.map(([c, g]) => `${/^[-+]?[^+\-]*$/.test(c) ? c.replace(/
 const domainWhy = async (q, I) => { const [f, g] = await q(ONE(I) + `zeroDivisorPair ${I}`); return f === '1' ? 'The ideal is the whole ring, so the quotient is the zero ring.' : `${pairWhy(f, g, '\\(0\\)')}`; };
 Object.assign(window, { plusWhy });
 const pow = (f, n) => /^[A-Za-z](_\{\d+\})?$/.test(f) ? `${f}^{${n}}` : `(${f})^{${n}}`;
+const times = (f, g) => { if (/^[a-z](_\{\d+\})?$/i.test(f) && /^[a-z](_\{\d+\})?$/i.test(g) && g < f) [f, g] = [g, f]; const w = s => /^[^+\-]*$/.test(s.replace(/^-/, '')) ? s : `(${s})`; return w(f) + (/^[A-Za-z(]/.test(w(g)) && (/\)$/.test(w(f)) || /^\(/.test(w(g)) || f.length + g.length < 3) ? '' : ' \\cdot ') + w(g); };
 const varsTex = v => { const t = v.map(x => x.replace(/_(\d+)/, '_{$1}')); return (t.length > 8 ? [t[0], t[1], '\\dots', t[t.length - 1]] : t).join(', '); };
 const quotientRing = J => ({ def: `${J.ring.v}/${J.v}`, type: /Z/.test(J.ring.type) ? 'quotZ' : 'quot', vars: J.ring.vars, coef: J.ring.coef, quot: J });
-Object.assign(window, { varsTex, quotientRing });
+Object.assign(window, { varsTex, quotientRing, times, pow });
 
 // ---------- ideal ----------
 const graded = 'homog', res5 = (o, M) => `freeResolution(${M}${R(o).quot ? ', LengthLimit => 5' : ''})`;
 window.resolution = res5;
 const F = 'where \\(F_0 \\leftarrow F_1 \\leftarrow \\cdots\\) is its free resolution', order = o => ({ GRevLex: 'graded reverse lexicographic', Lex: 'lexicographic', GLex: 'graded lexicographic' })[(/MonomialOrder => (\w+)/.exec(R(o).def) || [])[1] || 'GRevLex'];
 KINDS.ideal = {
-  label: 'Ideal', names: 'IJKLPQ',
+  label: 'Ideal', names: 'IJKLPQ', main: ['Associated primes', 'Free resolution', 'Betti table', 'Ring R/I', 'One generator', 'Is it prime?'],
+  chains: [ { label: 'Primes', when: o => overField(o) || o.ring.type === 'Z', kind: 'ideal', code: o => `reverse primeChain ${o.v}`, term: d => ({ tex: gensTex(d.g) }) },
+    { label: 'Powers', when: overField, kind: 'ideal', code: o => `{${o.v}, ${o.v}^2, ${o.v}^3, ${o.v}^4}`, term: (d, i, o) => ({ tex: nameTex(o.name) + (i ? `^{${i + 1}}` : ''), small: gensTex(d.g), on: !i }) } ],
+  about: { when: o => overField(o) || o.ring.type === 'Z', code: o => o.ring.type === 'Z' ? `{toString (generators gb ideal(0_ZZ) + generators gb ${o.v})_(0,0)}` : `idealFacts ${o.v}`, say: (L, o) => {
+    if (o.ring.type === 'Z') { const n = Math.abs(+L[0]); o.prime = !n || isPrimeNo(n); return n === 1 ? 'It is the whole ring.' : !n ? 'The zero ideal, which is prime.' : `It is generated by \\(${n}\\)${isPrimeNo(n) ? ', a prime number.' : `. It is not prime: \\(${n} = ${Groups.primeFactors(n)[0][0]} \\cdot ${n / Groups.primeFactors(n)[0][0]}\\).`}`; }
+    if (L[0] === 'one') return 'It is the whole ring.'; o.homog = L[2] === 'true'; o.prime = L[0] === 'prime'; const H = isPoly(o) ? `An ideal of height \\(${L[4]}\\). ` : `The quotient by it has dimension \\(${L[3]}\\). `; if (o.prime) return H + 'It is prime.';
+    const [f, g] = L.slice(5), sq = f === g; return H + `It is not prime: \\(${sq ? pow(f, 2) : times(f, g)}\\) is in it but \\(${f}\\) ${sq ? 'is' : `and \\(${g}\\) are`} not. ` + (L[1] === 'radical' ? 'It is radical.' : sq ? '' : `It is not radical: \\(${pow(L[7], L[8])}\\) is in it but \\(${L[7]}\\) is not.`); } },
   ways: [
     { label: 'Generators', fields: [RING(), text('gens', 'Generators', '', f => f.ring && f.ring.vars.length === 0 ? '6, 10' : f.ring && !letters(f.ring).includes('y') ? 'like ' + (f.ring.vars[0] || 'x').replace('_', '') + '^2 - 1' : 'xy, yz, x^2 - 3z^2')], make: f => ({ def: `${use(f.ring)}ideal(${listIn(f.ring, f.gens).join(', ')})`, ring: f.ring }) },
     { label: 'Minors of a matrix', fields: [object('A', 'Matrix', 'matrix', { ok: o => o.ring.kind === 'ring' }), text('n', 'Size', '2')], make: f => ({ def: `minors(${whole(f.n, 1, 20, 'The size')}, ${f.A.v})`, ring: f.A.ring }) },
@@ -71,8 +83,8 @@ KINDS.ideal = {
   ],
   groups: [
     { title: 'Decompose', when: overField, ops: [
-      { label: 'Associated primes', code: 'associatedPrimes $', say: 'The primes of \\(%\\) that are the annihilator of an element of \\(%/$\\).' },
-      { label: 'Minimal primes', code: 'minimalPrimes $', say: 'The primes containing \\($\\) that contain no smaller such prime.' },
+      { label: 'Associated primes', place: true, meet: true, code: 'associatedPrimes $', say: 'The primes of \\(%\\) that are the annihilator of an element of \\(%/$\\).' },
+      { label: 'Minimal primes', place: true, meet: true, code: 'minimalPrimes $', say: 'The primes containing \\($\\) that contain no smaller such prime.' },
       { label: 'Primary decomposition', code: 'primaryDecomposition $', say: 'Primary ideals whose intersection is \\($\\). An ideal \\(Q \\neq %\\) is primary if \\(fg \\in Q\\) implies \\(f \\in Q\\) or \\(g^n \\in Q\\) for some \\(n\\).' },
       { label: 'Radical', code: 'radical $', say: 'All \\(f\\) with \\(f^n \\in $\\) for some \\(n\\).' }
     ] },
@@ -101,7 +113,7 @@ KINDS.ideal = {
       { label: 'Degree', code: 'degree $', homog: true, say: 'The multiplicity of \\(%/$\\). When \\(%/$\\) has dimension \\(0\\), this is its dimension as a vector space.' }
     ] },
     { title: 'Generators', when: o => o.ring.type !== 'Z', ops: [
-      { label: 'Gröbner basis', when: o => !o.ring.quot, code: 'ideal gens gb $', say: o => `Generators of \\($\\) whose leading terms generate the ideal of all leading terms of \\($\\). The order is ${order(o)}.` },
+      { label: 'Gröbner basis', when: o => !o.ring.quot, need: 'This needs a polynomial ring, not a quotient.', code: 'ideal gens gb $', say: o => `Generators of \\($\\) whose leading terms generate the ideal of all leading terms of \\($\\). The order is ${order(o)}.` },
       { label: 'Initial ideal', when: isPoly, code: 'ideal monomialIdeal leadTerm $', say: o => `The ideal of all leading terms of \\($\\). The order is ${order(o)}.` },
       { label: 'Fewer generators', code: 'trim $', say: 'Generators of \\($\\) with the unneeded ones removed. When \\($\\) is homogeneous, no smaller number of generators is possible.' }
     ] },
@@ -111,19 +123,19 @@ KINDS.ideal = {
       { label: 'Write it with the generators', code: '(~) // generators $', tex: '~ = \\sum c_i g_i', say: 'The \\(c_i\\), where \\(g_i\\) are the generators of \\($\\) in the order shown. If the element is not in \\($\\), this gives it up to its remainder.' },
       { label: 'Colon', code: '$ : ideal(~)', tex: '$ : (~)', say: 'All \\(f\\) whose product with this element is in \\($\\).' }
     ] },
-    { title: 'Eliminate the variables', when: o => isPoly(o) && o.ring.vars.length > 1, input: input(o => 'like ' + o.ring.vars[0].replace('_', ''), (o, s) => `{${readVars(s).map(x => { if (!o.ring.vars.includes(x)) throw new Bad(`${x} is not a variable of ${o.ring.name}.`); return x; }).join(', ')}}`), ops: [ { label: 'Eliminate', code: 'eliminate(~, $)', tex: '\\text{Eliminate } ~', say: 'The elements of \\($\\) that do not involve these variables, as generators. Geometrically this is the closure of a projection.' } ] },
+    { title: 'Eliminate the variables', when: o => isPoly(o) && o.ring.vars.length > 1, need: 'This needs a polynomial ring in at least two variables over a field.', input: input(o => 'like ' + o.ring.vars[0].replace('_', ''), (o, s) => `{${readVars(s).map(x => { if (!o.ring.vars.includes(x)) throw new Bad(`${x} is not a variable of ${o.ring.name}.`); return x; }).join(', ')}}`), ops: [ { label: 'Eliminate', code: 'eliminate(~, $)', tex: '\\text{Eliminate } ~', say: 'The elements of \\($\\) that do not involve these variables, as generators. Geometrically this is the closure of a projection.' } ] },
     { title: 'Power', num: '2', ops: [ { label: 'Power', code: '$^@', tex: '$^{@}', say: 'Generated by all products of \\(@\\) elements of \\($\\).' } ] },
     { title: 'With another ideal', other: { kinds: ['ideal'] }, ops: [
-      { label: 'Sum', code: '$ + #', tex: '$ + #', say: 'All \\(f + g\\) with \\(f \\in $\\) and \\(g \\in #\\).' },
-      { label: 'Intersection', code: 'intersect($, #)', tex: '$ \\cap #', say: 'All \\(f\\) in both \\($\\) and \\(#\\).' },
-      { label: 'Product', code: '$ * #', tex: '$ #', say: 'Generated by all \\(fg\\) with \\(f \\in $\\) and \\(g \\in #\\).' },
+      { label: 'Sum', quick: true, code: '$ + #', tex: '$ + #', say: 'All \\(f + g\\) with \\(f \\in $\\) and \\(g \\in #\\).' },
+      { label: 'Intersection', quick: true, code: 'intersect($, #)', tex: '$ \\cap #', say: 'All \\(f\\) in both \\($\\) and \\(#\\).' },
+      { label: 'Product', quick: true, code: '$ * #', tex: '$ #', say: 'Generated by all \\(fg\\) with \\(f \\in $\\) and \\(g \\in #\\).' },
       { label: 'Quotient', code: '$ : #', tex: '$ : #', say: 'All \\(f\\) with \\(f\\,# \\subseteq $\\).' },
       { label: 'Saturation', code: 'saturate($, #)', tex: '$ : #^{\\infty}', say: 'All \\(f\\) with \\(f\\,#^n \\subseteq $\\) for some \\(n\\).' },
       { label: 'Contained in it?', why: async (yes, q) => { if (yes) return 'Every generator of \\($\\) has remainder \\(0\\) on division by a Gröbner basis of \\(#\\).'; const [f, r] = await q('notContained($, #)'); return `\\(${f}\\) is in \\($\\) but not in \\(#\\). Its remainder is \\(${r}\\).`; }, code: 'isSubset($, #)', tex: '$ \\subseteq #\\,?', say: 'Every element of \\($\\) is in \\(#\\).' },
       { label: 'Equal?', why: async (yes, q) => { if (yes) return 'Each contains the generators of the other.'; const [w, f] = await q('if isSubset($, #) then {"a"} | notContained(#, $) else {"b"} | notContained($, #)'); return w === 'a' ? `\\(${f}\\) is in \\(#\\) but not in \\($\\).` : `\\(${f}\\) is in \\($\\) but not in \\(#\\).`; }, code: '$ == #', tex: '$ = #\\,?', say: 'The two ideals have the same elements.' }
     ] },
     { title: 'Make a new object', ops: [
-      { label: 'Ring R/I', when: o => o.ring.type !== 'Z', make: (o, add) => add('ring', quotientRing(o)) },
+      { label: 'Ring R/I', when: o => o.ring.type !== 'Z', need: 'For \\(\\mathbb{Z}/n\\), make a new ring.', make: (o, add) => add('ring', quotientRing(o)) },
       { label: 'Module R/I', make: (o, add) => add('module', { def: `comodule ${o.v}`, ring: o.ring }) },
       { label: 'Affine variety', when: isPoly, make: (o, add) => add('variety', { def: `ideal generators ${o.v}`, ring: o.ring, proj: false }) },
       { label: 'Projective variety', when: isPoly, make: (o, add) => add('variety', { def: `ideal generators ${o.v}`, ring: o.ring, proj: true, pre: `homog ${o.v}` }) },
@@ -133,12 +145,12 @@ KINDS.ideal = {
 
 // ---------- polynomial ----------
 const coefs = async (ask, code) => { const r = await ask(`demark(",", ${code})`); if (r.error) throw new Bad(r.error); return r.data.v; };
-const coefList = 'apply(1 + first degree $, i -> toString coefficient((ring $)_0^i, $))', isQ = o => oneVar(o) && o.ring.coef.type === 'Q', fieldy = o => oneVar(o) && o.ring.coef.type !== 'Z';
+const coefList = 'apply(1 + first degree $, i -> toString coefficient((ring $)_0^i, $))', isQ = need(o => oneVar(o) && o.ring.coef.type === 'Q', 'This needs one variable and coefficients in \\(\\mathbb{Q}\\).'), fieldy = need(o => oneVar(o) && o.ring.coef.type !== 'Z', 'This needs one variable and coefficients in a field.');
 const factorsQ = async (o, ask) => { const r = await ask(`demark(";", apply(select(toList factor ${o.v}, q -> first degree q#0 > 0), q -> demark(",", apply(1 + first degree q#0, i -> toString coefficient((ring ${o.v})_0^i, q#0)))))`); if (r.error) throw new Bad(r.error); return r.data.v ? r.data.v.split(';').map(s => s.split(',').map(Galois.read)) : []; };
 const toGroup = g => { const p = g.sym ? Groups.symmetric(g.sym) : g.alt ? Groups.alternating(g.alt) : Groups.fromPerms(g.gens.length ? g.gens.map(x => Groups.readCycles(x)) : [[0]]); return p; };
 async function galois(o, ask) { try { const g = Galois.group(await factorsQ(o, ask)); if (g.sym > 7 || g.alt > 7) return { t: 'tex', v: g.tex }; return { t: 'group', g: toGroup(g) }; } catch (e) { throw e instanceof Bad ? e : new Bad(e.message); } }
 KINDS.polynomial = {
-  label: 'Polynomial', names: 'fghpqu',
+  label: 'Polynomial', names: 'fghpqu', main: ['Factor', 'Is it irreducible?', 'Roots', 'Galois group', 'Ideal it generates'],
   tex: o => o.data ? o.data.v : '\\cdots',
   ways: [ { label: 'In a ring', fields: [RING({ autos: [auto.Qx, auto.Qxyz], ok: R => R.vars && R.vars.length > 0 }), text('f', 'Polynomial', '', f => f.ring && letters(f.ring).includes('y') ? 'like x^2y - y^3' : 'like x^4 - 2')], make: f => ({ def: `${use(f.ring)}${elementOf(f.ring, f.f)}`, ring: f.ring }) } ],
   groups: [
@@ -179,7 +191,8 @@ const numberField = (f, a) => ({ def: `toField o@q`, pre: `o@q = QQ[symbol ${a}]
 const inField = input(o => 'like ' + o.vars[0] + ' + 1', (o, s) => { const e = poly(s, o.vars); return /[A-Za-z]/.test(e) ? e : `(${e})_${o.v}q`; });
 const finite = o => o.q, ext = o => o.vars.length > 0;
 KINDS.field = {
-  label: 'Field', names: 'KFLEMk',
+  label: 'Field', names: 'KFLEMk', main: ['Degree', 'Is it Galois?', 'Multiplicative group', 'Subfields', 'Galois group', 'Polynomial ring over it'],
+  chains: [ { label: 'Subfields', when: o => o.q && o.n > 1, run: o => { const L = []; let n = o.n; for (const [p, k] of Groups.primeFactors(o.n)) for (let i = 0; i < k; i++) { L.push({ tex: `\\mathbb{F}_{${o.p ** n}}`, fixed: true, gap: `\\text{degree } ${p}` }); n /= p; } return [...L, { tex: `\\mathbb{F}_{${o.p}}`, fixed: true }]; } } ],
   tex: o => o.self ? o.self.tex : o.q ? `\\mathbb{F}_{${o.q}}` + (o.data && o.data.m ? `\\ \\text{with } ${o.data.m} = 0` : '') : o.data && o.data.m ? `\\mathbb{Q}[${o.vars[0]}]/(${o.data.m})` : `\\mathbb{Q}[${o.vars[0]}]/(\\cdots)`,
   short: o => o.self ? o.self.tex : o.q ? `\\mathbb{F}_{${o.q}}` : KINDS.field.tex(o),
   ways: [
@@ -204,13 +217,13 @@ KINDS.field = {
       { label: 'Inverse', code: o => `(e -> if e == 0 then error "0 has no inverse" else (1_(ring e)) // e) (~)`, use: 'q', tex: '(~)^{-1}', say: '' },
       { label: 'Simplify', code: '(~)', use: 'q', tex: '~', say: o => `Written with powers of \\(${o.vars[0]}\\) below the degree of \\($\\).` }
     ] },
-    { title: 'Make a new object', ops: [ { label: 'Polynomial ring over it', open: { kind: 'ring', field: 'coef' } }, { label: 'Matrix', open: { kind: 'matrix', field: 'ring' } }, { label: 'Vector space', open: { kind: 'vec', field: 'ring' } } ] }
+    { title: 'Make a new object', ops: [ { label: 'Polynomial ring over it', open: { kind: 'ring', field: 'coef' } }, { label: 'New matrix', open: { kind: 'matrix', field: 'ring' } }, { label: 'Vector space', open: { kind: 'vec', field: 'ring' } } ] }
   ]
 };
 
 // ---------- ring map ----------
 KINDS.ringmap = {
-  label: 'Ring map', names: 'fghpqu', sep: ':', tex: o => `${nameTex(o.ring.name)} \\to ${nameTex(o.to.name)}`,
+  label: 'Ring map', names: 'fghpqu', main: ['Kernel', 'Is it injective?', 'Closure of the image'], sep: ':', tex: o => `${nameTex(o.ring.name)} \\to ${nameTex(o.to.name)}`,
   detail: o => o.data && o.data.g ? o.ring.vars.map((x, i) => `${varsTex([x])} \\mapsto ${o.data.g[i]}`).join(',\\ ') : '',
   ways: [ { label: 'Images of variables', fields: [object('R', 'From', 'ring', { ok: R => R.vars && R.vars.length > 0 }), object('S', 'To', 'ring', { ok: R => R.vars && R.vars.length > 0, autos: [auto.Qx, auto.Qxy] }), text('im', f => f.R ? `Images of ${f.R.vars.map(x => x.replace('_', '')).join(', ')}` : 'Images of the variables', '', 'like x^2, x^3')],
     make: f => { const L = listIn(f.S, f.im); if (L.length !== f.R.vars.length) throw new Bad(`Enter ${plural(f.R.vars.length, 'image')}, one for each variable, separated by commas.`); return { def: `${use(f.S)}map(${f.S.v}, ${f.R.v}, {${L.join(', ')}})`, ring: f.R, to: f.S, post: 'if not isWellDefined o@ then error "no ring map has these images, because a relation in the first ring is not sent to 0"' }; } } ],
@@ -228,5 +241,6 @@ KINDS.ringmap = {
 AREAS.push({ label: 'Rings and fields', kinds: ['ring', 'ideal', 'polynomial', 'field', 'ringmap'] });
 EXAMPLES.push(
   { label: 'Galois group of x⁴ − 2', make: (add, run) => { const r = add('ring', auto.Qx.make()), f = add('polynomial', { def: `use ${r.v}; x^4-2`, ring: r }); run(f, 'Galois group'); run(f, 'Factor'); } },
-  { label: 'Edge ideal of a 4-cycle', make: (add, run) => { const r = add('ring', auto.Qxyzw.make()), i = add('ideal', KINDS.ideal.ways[0].make({ ring: r, gens: 'xy, yz, zw, xw' })); run(i, 'Free resolution'); run(i, 'Associated primes'); } });
+  { label: 'Primes of ℚ[x, y]/(xy)', make: (add, run, views) => { views.ring = 'primes'; const r = add('ring', auto.Qxy.make()), i = add('ideal', KINDS.ideal.ways[0].make({ ring: r, gens: 'xy' })), s = add('ring', quotientRing(i)); run(s, ''); } },
+  { label: 'Edge ideal of a 4-cycle', make: (add, run) => { const r = add('ring', auto.Qxyzw.make()), i = add('ideal', KINDS.ideal.ways[0].make({ ring: r, gens: 'xy, yz, zw, xw' })); run(i, 'Associated primes'); } });
 })();

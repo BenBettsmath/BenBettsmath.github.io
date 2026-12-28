@@ -15,6 +15,10 @@
 //   why(yes, q, o, { other, text }): the reason for a yes or no, as text. await q(code) gives a list of formulas from Macaulay2
 //   input: { hint, read(o, text) }   as: the kind an answer becomes when it is kept     into: o => the ring it is kept in
 // other: { kinds, match(x, o), self } asks for a second object.
+//   place: the ideals of the answer go into the picture     meet: also check whether their intersection is the ideal we started with
+//   quick: with a second object, compute this at once        inside: the answer is a submodule of the object
+//   need: why it cannot be used when the condition in when fails. An option with no reason is not shown then
+// main: the options shown first, by label. about: { code(o), say(answer, o) } or { run(o) }, what we say about it after a click.
 
 // ---------- reading polynomials the way we write them: xy, 2x^2y, x1x2 ----------
 class Bad extends Error {}
@@ -87,6 +91,10 @@ const isPoly = o => (o.ring || o).type === 'poly';
 const oneVar = o => isPoly(o) && (o.ring || o).vars.length === 1;
 const isPID = o => { const R = o.ring || o; return R.type === 'Z' || oneVar(R); };
 const isField = o => (o.ring || o).type === 'field';
+// why an option with this condition cannot be used
+const need = (p, text) => { p.need = text; return p; };
+need(overField, 'This needs a ring over a field.'); need(isPoly, 'This needs a polynomial ring over a field.'); need(oneVar, 'This needs a polynomial ring in one variable over a field.');
+need(isPID, 'This needs \\(\\mathbb{Z}\\) or a polynomial ring in one variable over a field.'); need(isField, 'This needs entries in a field.');
 const input = (hint, read) => ({ hint, read });
 const elementInput = hint => input(hint, (o, s) => elementOf(o.ring || o, s));
 

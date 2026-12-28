@@ -1,6 +1,6 @@
 // Affine and projective varieties over a field. A variety is stored as the ideal of its equations.
 (() => {
-const proj = o => o.proj, aff = o => !o.proj, n = o => o.ring.vars.length - (o.proj ? 1 : 0), fp = o => o.ring.coef.type === 'Fp';
+const proj = need(o => o.proj, 'This needs a projective variety.'), aff = need(o => !o.proj, 'This needs an affine variety.'), n = o => o.ring.vars.length - (o.proj ? 1 : 0), fp = need(o => o.ring.coef.type === 'Fp', 'This needs coefficients in \\(\\mathbb{Z}/p\\).');
 const space = o => `\\mathbb{${o.proj ? 'P' : 'A'}}^{${n(o)}}`;
 const point = input(o => 'like ' + (o.proj ? '1, ' + Array(n(o)).fill(0).join(', ') : Array(n(o)).fill(0).join(', ')), (o, s) => { const L = s.replace(/[()]/g, '').split(/[,:]/).map(t => poly(t, o.ring.coef.field ? o.ring.coef.field.vars : [])); if (L.length !== o.ring.vars.length) throw new Bad(`Enter ${o.ring.vars.length} coordinates, separated by commas.`); return `{${L.join(', ')}}`; });
 const eqs = (label, autos, isProj) => ({ label, fields: [object('ring', isProj ? 'Homogeneous coordinates in' : 'Coordinates in', 'ring', { ok: isPoly, autos }), text('f', 'Equations', '', f => isProj ? (f.ring && letters(f.ring).includes('w') ? 'like xw - yz' : 'like y^2z - x^3') : 'like y^2 - x^3')], make: f => ({ def: `${use(f.ring)}ideal(${listIn(f.ring, f.f).join(', ')})`, ring: f.ring, proj: isProj, post: isProj ? 'homog o@' : undefined }) });
@@ -8,7 +8,8 @@ const rel = o => o.proj ? `saturate(~, ideal vars §)` : '~', clean = (o, code) 
 // (x_0, ..., x_n) has no points in projective space, so it does not count as a component
 const comps = o => o.proj ? 'select(minimalPrimes $, P -> dim P > 0)' : 'minimalPrimes $';
 KINDS.variety = {
-  label: 'Variety', names: 'XYZVWC',
+  label: 'Variety', names: 'XYZVWC', main: ['Components', 'Is it smooth?', 'Singular locus', 'Its ideal'],
+  about: { code: o => `(L -> {${o.proj ? 'dim $ - 1' : 'dim $'}, #L} | L) (${comps(o)})`.replace(/\$/g, o.v), say: (L, o) => { const [d, n] = L; return +n === 0 ? 'It is empty.' : `It has dimension \\(${d}\\). ` + (+n === 1 ? 'It is irreducible.' : `It has \\(${n}\\) irreducible components.`); } },
   tex: o => o.data ? varietyTex(o.data, o) : '\\cdots',
   ways: [ eqs('Affine', [auto.Qxyz, auto.Qxy], false), eqs('Projective', [auto.Qxyzw, auto.Qxyz], true),
     { label: 'Closure of an image', fields: [object('f', 'Ring map', 'ringmap', { ok: o => isPoly(o.ring) })], make: f => ({ def: `kernel ${f.f.v}`, ring: f.f.ring, proj: false }) } ],
@@ -29,10 +30,10 @@ KINDS.variety = {
     { title: 'Singular points', ops: [ { label: 'Singular locus', code: o => clean(o, 'singularIdeal $'), as: 'variety', tex: '\\operatorname{Sing} $', say: 'The points where two components meet, and the points of a component where the Jacobian matrix has rank less than the codimension of that component.' } ] },
     { title: 'At the point', input: point, ops: [ { label: 'Tangent space', code: o => `tangentSpace($, ~, ${proj(o)})`, show: 'tangent', tex: 'T_{p} $', say: 'The kernel of the Jacobian matrix at the point. The point is smooth when its dimension equals the dimension of \\($\\) there, and otherwise it is singular.' } ] },
     { title: 'Points', when: fp, ops: [ { label: 'Points over the field', code: o => `apply(rationalPoints($, ${proj(o)}), v -> demark(${proj(o) ? '" : "' : '", "'}, apply(v, toString)))`, show: 'points', say: 'The solutions with coordinates in this field, found by trying every point.' } ] },
-    { title: 'Project away from the variables', when: o => aff(o) && o.ring.vars.length > 1, input: input(o => 'like ' + o.ring.vars[0].replace('_', ''), (o, s) => `{${readVars(s).map(x => { if (!o.ring.vars.includes(x)) throw new Bad(`${x} is not a variable of ${o.ring.name}.`); return x; }).join(', ')}}`), ops: [ { label: 'Project', code: 'eliminate(~, $)', as: 'ideal', tex: '\\text{Eliminate } ~', say: 'Equations in the other variables for the closure of the projection.' } ] },
+    { title: 'Project away from the variables', when: o => aff(o) && o.ring.vars.length > 1, need: 'This needs an affine variety in at least two variables.', input: input(o => 'like ' + o.ring.vars[0].replace('_', ''), (o, s) => `{${readVars(s).map(x => { if (!o.ring.vars.includes(x)) throw new Bad(`${x} is not a variable of ${o.ring.name}.`); return x; }).join(', ')}}`), ops: [ { label: 'Project', code: 'eliminate(~, $)', as: 'ideal', tex: '\\text{Eliminate } ~', say: 'Equations in the other variables for the closure of the projection.' } ] },
     { title: 'With another variety', other: { kinds: ['variety'], match: (x, o) => x.ring === o.ring && x.proj === o.proj }, ops: [
-      { label: 'Union', code: 'intersect($, #)', as: 'variety', tex: '$ \\cup #', say: 'Its ideal is the intersection of the ideals.' },
-      { label: 'Intersection', code: o => clean(o, '($ + #)'), as: 'variety', tex: '$ \\cap #', say: 'Its equations are those of both varieties.' },
+      { label: 'Union', quick: true, code: 'intersect($, #)', as: 'variety', tex: '$ \\cup #', say: 'Its ideal is the intersection of the ideals.' },
+      { label: 'Intersection', quick: true, code: o => clean(o, '($ + #)'), as: 'variety', tex: '$ \\cap #', say: 'Its equations are those of both varieties.' },
       { label: 'Intersection degree', when: proj, code: '(J -> if dim J <= 0 then 0 else degree J) ($ + #)', tex: '\\deg ($ \\cap #)', say: 'Counted with multiplicity. For two plane curves with no common component, Bézout’s theorem says that this is the product of the degrees.' },
       { label: 'Contained in it?', why: async (yes, q) => { if (yes) return 'Every equation of \\(#\\) is in the radical of the ideal of \\($\\).'; const [f] = await q('notContained(#, radical $)'); return `\\(${f}\\) is \\(0\\) on \\(#\\) but not on all of \\($\\).`; }, code: 'isSubset(#, radical $)', tex: '$ \\subseteq #\\,?', say: 'Every equation of \\(#\\) vanishes on \\($\\).' },
       { label: 'Remove it', code: o => clean(o, 'saturate($, #)'), as: 'variety', tex: '\\overline{$ \\setminus #}', say: 'The closure of the points of \\($\\) that are not in \\(#\\).' }

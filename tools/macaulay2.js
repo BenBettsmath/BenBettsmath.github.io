@@ -1,4 +1,4 @@
-// The page: the list of objects, the forms, the options and the answers. What the objects are is in objects*.js.
+// The page: the picture, the forms, the options and the answers. What the objects are is in objects*.js, and the drawing is in pictures.js.
 (() => {
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.flatMap(rich)); return e; };
@@ -16,7 +16,7 @@ let objs = [], sel = null, form = null, count = 0, eng = null;
 window.objects = () => objs;
 const usable = f => objs.filter(o => f.kinds.includes(o.kind) && !o.error && (!f.ok || f.ok(o)));
 const taken = n => objs.some(o => o.name === n || (o.vars || []).some(x => x.split('_')[0] === n));
-function freshName(kind) { for (let i = 0; ; i++) for (const c of KINDS[kind].names) if (!taken(c + (i || ''))) return c + (i || ''); }
+function freshName(kind, names = KINDS[kind].names) { for (let i = 0; ; i++) for (const c of names) if (!taken(c + (i || ''))) return c + (i || ''); }
 const nameTex = n => n.replace(/^([A-Za-z]+)(\d+)$/, '{$1_{$2}}');
 // the code with our names in place of o1, o2, ...
 const named = code => code.replace(/(?<![A-Za-z0-9])o(\d+)(q?)\b/g, (m, i, q) => { const o = objs.find(o => o.v === 'o' + i); return o ? o.name + q : m; });
@@ -45,7 +45,7 @@ const askM2 = code => send(line('v0', code));
 function settle(x, p) {
   return x.ready = p.then(a => {
     Object.assign(x, a);
-    if (form) drawShelf(); else draw(); // a redraw would interrupt someone filling in a form
+    if (form) drawLeft(); else draw(); // a redraw would interrupt someone filling in a form
   });
 }
 let slow = null;
@@ -72,8 +72,8 @@ function create(kind, name, d) { // not on the list yet
   if (o.script) o.script = o.script.map(s => s.replace(/o@/g, o.v));
   return o;
 }
-function register(o) {
-  objs.push(o); sel = o; form = null;
+function register(o, quiet) {
+  objs.push(o); if (!quiet) { sel = o; form = null; start = false; }
   if (o.def) { settle(o, send(lineOf(o))); } else o.ready = Promise.resolve();
   draw(); return o;
 }
@@ -83,10 +83,10 @@ const add = (kind, d, name) => (!name && same(kind, d)) || register(create(kind,
 add.auto = a => add(a.kind, a.make());
 add.oneVar = coef => add('ring', oneVarRing(coef));
 
-function run(o, op, { other, n, text, shown } = {}) {
+function run(o, op, { other, n, text, shown, aside } = {}) {
   const fill = t => call(t, o).replace(/\$/g, () => nameTex(o.name)).replace(/#/g, () => other ? nameTex(other.name) : '').replace(/@/g, n ?? '').replace(/~/g, () => shown || '').replace(/%/g, () => o.ring ? nameTex(o.ring.name) : '');
-  const r = { v: 'r' + ++count, op, label: op.tex ? math(fill(op.tex)) : op.label, say: fill(op.say || ''), into: op.into };
-  o.results.unshift(r);
+  const r = { v: 'r' + ++count, op, label: op.tex ? math(fill(op.tex)) : op.label, say: fill(op.say || ''), into: op.into, from: op.tex && !/=\s*\\sum|,\?$/.test(op.tex) ? fill(op.tex) : '' };
+  o.results.unshift(r); if (!aside) o.cur = r;
   const code = t => call(t, o).replace(/\$/g, o.v).replace(/#(?![\dA-Za-z(])/g, m => other ? other.v : m).replace(/@/g, n ?? '').replace(/§/g, () => (o.ring || o).v).replace(/~/g, () => text ?? '');
   if (op.run) settle(r, Promise.resolve().then(() => op.run(o, { other, n, text, ask: askM2 })).then(data => ({ data }), e => { if (e instanceof Bad || e instanceof Groups.GroupError) return { error: e.message }; throw e; }));
   else {
@@ -100,18 +100,33 @@ function run(o, op, { other, n, text, shown } = {}) {
     if (!r.data || r.data.t !== 'bool') return;
     const all = d => d.t === 'list' ? d.l.map(all) : d.t === 'str' ? d.v : tex(d, o);
     const q = async c => { const a = await send(line('v0', code(c), { pre: r.use || '' })); if (a.error) throw new Bad(a.error); const x = all(a.data); return Array.isArray(x) ? x : [x]; };
-    try { const w = await op.why(r.data.v, q, o, { other, text, n }); if (w) { r.why = fill(w); if (form) drawShelf(); else draw(); } } catch (e) { if (!(e instanceof Bad || e instanceof Groups.GroupError)) throw e; }
+    try { const w = await op.why(r.data.v, q, o, { other, text, n }); if (w) { r.why = fill(w); if (form) drawLeft(); else draw(); } } catch (e) { if (!(e instanceof Bad || e instanceof Groups.GroupError)) throw e; }
   });
-  draw();
-  if (innerWidth <= 1050 && !run.quiet) r.ready.then(() => { const e = $('panel').querySelector('.answers .res'); if (e && sel === o) queue = queue.then(() => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 70 })); });
+  if (op.place) r.ready.then(() => r.data && placeAll(o, r));
+  draw(); if (aside) return r;
+  if (innerWidth <= 900 && !run.quiet) r.ready.then(() => { const e = $('panel').querySelector('.res'); if (e && sel === o) queue = queue.then(() => scrollTo({ top: e.getBoundingClientRect().top + scrollY - 70 })); });
 }
 const KEEP = { ideal: 'ideal', module: 'module', free: 'module', matrix: 'matrix', complex: 'complex', group: 'group' };
 const keepKind = (o, r, d) => { const k = r.op.as && d.t !== 'group' && d.t !== 'bool' ? r.op.as : KEEP[d.t]; return k === 'module' && (o.kind === 'vec' || isField(o)) ? 'vec' : k; };
-function keep(o, r, d, i, j) {
+async function keep(o, r, d, i, j) {
   const kind = keepKind(o, r, d);
   if (kind === 'group') return add('group', { data: { t: 'group', g: d.g }, g: d.g, uses: [o] });
-  const ring = r.into ? r.into(o, add) || add.auto(auto.Q) : o.ring || o;
-  add(kind, { def: i === undefined ? r.code : j === undefined ? `(${r.code})#${i}` : `((${r.code})#${i})#${j}`, ring, ...(kind === 'variety' ? { proj: o.proj } : {}) });
+  const ring = r.into ? r.into(o, add) || add.auto(auto.Q) : o.ring || o, def = i === undefined ? r.code : j === undefined ? `(${r.code})#${i}` : `((${r.code})#${i})#${j}`;
+  if (kind === 'ideal' && i === undefined) { const [x] = await already(ring, `{${r.v}}`); if (x) { sel = x; return draw(); } }
+  const x = add(kind, { def, ring, ...(r.use ? { pre: r.use } : {}), ...(kind === 'variety' ? { proj: o.proj } : {}), ...(r.op.inside ? { inside: o } : {}), ...(i === undefined && r.from ? { from: r.from } : {}) }); return x;
+}
+// which of these ideals are objects already. The code is for a list of ideals
+async function already(ring, code) {
+  const F = objs.filter(x => x.kind === 'ideal' && x.ring === ring && x.data); if (!F.length) return [];
+  const a = await askM2(`apply(${code}, P -> (p := position({${F.map(x => x.v).join(', ')}}, J -> J == P); if p === null then "" else toString p))`); return a.data ? a.data.l.map(x => x.v === '' ? null : F[+x.v]) : [];
+}
+// puts the ideals of an answer in the picture
+async function placeAll(o, r) {
+  const one = r.data.t === 'ideal', L = one ? [r.data] : r.data.l; if (!L.length || L.length > 6) return;
+  const old = await already(o.ring, one ? `{${r.v}}` : r.v);
+  r.names = L.map((d, i) => { const x = old[i] || register(create('ideal', freshName('ideal', one ? undefined : 'PQ'), { def: one ? r.code : `(${r.code})#${i}`, ring: o.ring, ...(one && r.from ? { from: r.from } : {}) }), true); if (r.op.meet) x.prime = true; return x.name; });
+  if (r.op.meet && L.length > 1) { const a = await askM2(`${o.v} == intersect ${r.v}`); if (a.data && a.data.v) r.lead = `${nameTex(o.name)} = ${r.names.map(nameTex).join(' \\cap ')}`; }
+  if (form) drawLeft(); else draw();
 }
 
 // ---------- answers ----------
@@ -148,7 +163,7 @@ function bettiTable(b) {
   const I = span(is), J = span(js);
   return el('table', { className: 'bt' }, row('', I, 'th'), row('total', I.map(i => J.reduce((s, j) => s + (at[[i, j]] || 0), 0)), 'td', 'tot'), ...J.map(j => row(j, I.map(i => at[[i, j]] || '.'), 'td')));
 }
-const keepButton = f => el('button', { className: 'link', textContent: 'Keep as object', onclick: f });
+const keepButton = f => el('button', { className: 'link', textContent: 'Add', onclick: f });
 const item = (...k) => el('div', { className: 'item' }, ...k);
 function complexView(d, R, lo = d.lo || 0) {
   return el('div', {}, item(math(d.mods.map(m => freeTex(m, R, d.homog)).join(' \\leftarrow '))), ...(lo ? [el('div', { className: 'note', textContent: `The first module is in degree ${lo}.` })] : []), ...d.maps.map((m, i) => m.r && m.c ? item(math(`\\partial_{${lo + i + 1}} = ${matrixTex(m)}`)) : ''));
@@ -179,7 +194,7 @@ function answer(d, o, r) {
     case 'groups': return el('div', {}, ...d.l.map(g => item(math(`\\text{order } ${g.n}:\\quad ${groupTex(g)}`), keepButton(() => add('group', { data: { t: 'group', g }, g, uses: [o] })))));
     case 'group': return item(math(groupTex(d.g) + `,\\quad \\text{order } ${d.g.n}` + (d.more ? `,\\quad ${d.more}` : '')));
     case 'complex': return complexView(d, baseOf(o));
-    case 'list': return el('div', {}, ...d.l.map((x, i) => item(math(tex(x, o, r)), keepKind(o, r, x) ? keepButton(() => keep(o, r, x, i)) : '')), d.l.length ? '' : 'None');
+    case 'list': return el('div', {}, ...d.l.map((x, i) => item(math((r.names ? nameTex(r.names[i]) + ' = ' : '') + tex(x, o, r)), !r.names && keepKind(o, r, x) ? keepButton(() => keep(o, r, x, i)) : '')), d.l.length ? '' : 'None');
   }
   return el('div', {}, math('\\displaystyle ' + tex(d, o, r)));
 }
@@ -198,21 +213,129 @@ function typeset(root) {
   }).catch(() => {});
 }
 function openForm(kind, vals = {}, way = 0) {
-  form = { kind, way, vals, name: freshName(kind) }; draw();
-  const i = $('panel').querySelector('form input, form textarea, form select'); if (i) i.focus(); if (innerWidth < 900) $('panel').scrollIntoView();
+  form = { kind, way, vals, name: freshName(kind) }; start = false; draw();
+  const i = $('panel').querySelector('form input, form textarea, form select'); if (i) i.focus(); if (innerWidth <= 900) $('panel').scrollIntoView();
 }
-const plus = (kind, vals, label) => el('button', { type: 'button', textContent: '+ ' + (label || KINDS[kind].label), className: form && form.kind === kind && !vals ? 'on' : '', onclick: () => openForm(kind, vals) });
+const link = (text, onclick, props = {}) => el('button', { type: 'button', onclick, ...props }, text);
+const plus = (kind, vals, label) => link('New ' + (label || KINDS[kind].label).toLowerCase(), () => openForm(kind, vals));
+const show = o => { sel = o; form = null; start = false; learn(o); draw(); };
+let start = false; // the page with new objects and examples
 
-function drawShelf() {
-  $('shelf').replaceChildren(...objs.map(o => {
-    const on = o === sel && !form;
-    const b = el('button', { className: 'ob' + (on ? ' on' : ''), onclick: () => { sel = o; form = null; draw(); } });
-    b.setAttribute('aria-pressed', on);
-    b.append(...rich(math(nameTex(o.name))), ' ', el('span', { className: 'k', textContent: KINDS[o.kind].label.toLowerCase() }), el('div', { className: 't' }, o.error ? 'error' : math(objTex(o, true))));
-    return b;
-  }), objs.length ? '' : el('div', { className: 'note', style: 'padding:.7em .8em', textContent: 'No objects yet.' }));
-  $('showcode').hidden = !objs.some(o => o.def); typeset($('shelf'));
+// What we say about an object when it is clicked. KINDS[kind].about = { code(o), say(answer, o) } or { run(o) }
+async function learn(o) {
+  const A = KINDS[o.kind].about; if (!A || o.about || o.error || !o.data) return; if (A.when && !A.when(o)) return;
+  if (A.run) { o.about = A.run(o); return; }
+  o.about = '…'; const a = await askM2(A.code(o)); const all = d => d.t === 'list' ? d.l.map(all) : d.t === 'str' ? d.v : tex(d, o);
+  o.about = a.error ? '' : A.say(all(a.data), o); if (form) drawLeft(); else draw();
 }
+
+// ---------- the picture ----------
+const rel = new Map(), key = (a, b) => a.v + '<' + b.v, views = {}; // rel: is a contained in b
+const top = o => { while (o.inside && objs.includes(o.inside)) o = o.inside; return o; };
+const baseRing = o => o.kind === 'ring' ? (o.quot && !objs.some(x => x.kind === 'ideal' && x.ring === o) ? o.quot.ring : o) : o.ring;
+const rowsOf = o => o.data.t === 'free' ? o.data.d.length : o.data.g ? o.data.g.r : 0;
+// { nodes: [{ o, tex, cap }], le }. The first node may be a ring or a space that contains the others
+function family(o) {
+  const mine = f => { const L = objs.filter(x => x.data && !x.error && f(x)); return L.length > 14 ? L.filter(x => x === o || L.indexOf(x) >= L.length - 13) : L; };
+  const cap = x => ({ o: x, tex: nameTex(x.name), cap: x.from || '', small: tex(x.data, x) });
+  if (o.kind === 'group') {
+    const chain = x => { let g = x.g, S = Groups.all(g); while (g.parent) { S = S.map(i => g.emb[i]); g = g.parent; } return { g, S: new Set(S) }; }, r = chain(o).g, L = objs.filter(x => x.kind === 'group' && !x.error && chain(x).g === r).map(x => ({ o: x, tex: nameTex(x.name), small: x.g.parent ? groupType(x.g) : x.desc || groupType(x.g), S: chain(x).S }));
+    if (!L.some(x => x.o.g === r)) L.unshift({ tex: 'G', small: groupType(r), S: new Set(Groups.all(r)) });
+    let all = null; try { all = r.n <= 200 ? Groups.subgroups(r) : null; } catch (e) { if (!(e instanceof Groups.GroupError)) throw e; }
+    const near = new Set(); if (all && !(all.length <= 34 && family.all === r) && o.g !== r) { const me = chain(o).S, sup = all.filter(H => H.length > me.size && [...me].every(x => H.includes(x))), low = all.filter(H => H.length < me.size && H.every(x => me.has(x))), inn = (A, B) => A.length < B.length && A.every(x => B.includes(x)), U = sup.filter(H => !sup.some(K => inn(K, H))), D = low.filter(H => !low.some(K => inn(H, K))); for (const X of [U, D]) if (X.length <= 8) X.forEach(H => near.add(H)); }
+    if (all) for (const H of all) if ((near.has(H) || all.length <= 34 && family.all === r) && !L.some(x => x.S.size === H.length && H.every(h => x.S.has(h)))) L.push({ tex: H.length === 1 ? '1' : `\\langle ${Groups.smallGensOf(r, H).map(x => r.label(x)).join(', ')} \\rangle`, ghost: () => { const g = Groups.sub(r, H), P = objs.find(x => x.g === r); show(register(create('group', null, { data: { t: 'group', g }, g, uses: P ? [P] : [] }), true)); }, S: new Set(H) });
+    return { nodes: L, le: (a, b) => a.S.size <= b.S.size && [...a.S].every(x => b.S.has(x)), more: all && all.length <= 34 && all.length > L.length && family.all !== r ? { label: `All ${all.length} subgroups`, go: () => { family.all = r; draw(); } } : null };
+  }
+  if (o.kind === 'ring' && o.type === 'Zn') { const D = Groups.all({ n: o.n + 1 }).filter(d => d && o.n % d === 0); if (D.length > 24) return null; return { nodes: D.map(d => ({ d, tex: d === 1 ? nameTex(o.name) : `(${d % o.n})`, small: d === 1 ? `\\mathbb{Z}/${o.n}` : '', o: d === 1 ? o : null })), le: (a, b) => a.d % b.d === 0 }; }
+  const query = { ideal: (a, b) => `isSubset(${a.v}, ${b.v})`, variety: (a, b) => `isSubset(${b.v}, radical ${a.v})`, module: (a, b) => `isContained(${a.v}, ${b.v})`, vec: (a, b) => `isContained(${a.v}, ${b.v})` };
+  let L, T, kind = o.kind;
+  if (kind === 'ideal' || kind === 'ring') { const R = baseRing(o); if (!R || !R.data) return null; kind = 'ideal'; L = mine(x => x.kind === 'ideal' && x.ring === R); T = { o: R, tex: nameTex(R.name), small: KINDS.ring.tex(R) }; if (o.kind === 'ring' && R !== o) T.quot = o.quot; }
+  else if (kind === 'variety') { L = mine(x => x.kind === 'variety' && x.ring === o.ring && x.proj === o.proj); const n = o.ring.vars.length - (o.proj ? 1 : 0); T = { tex: `\\mathbb{${o.proj ? 'P' : 'A'}}^{${n}}` }; }
+  else if (kind === 'module') { const m = top(o); L = mine(x => x.kind === 'module' && top(x) === m); }
+  else if (kind === 'vec') { L = mine(x => x.kind === 'vec' && x.ring === o.ring && rowsOf(x) === rowsOf(o)); T = { tex: `${baseOf(o)}^{${rowsOf(o)}}` }; }
+  else return null;
+  if (!o.data) return null;
+  const todo = L.flatMap(a => L.filter(b => a !== b && !rel.has(key(a, b))).map(b => [a, b]));
+  if (todo.length) { todo.forEach(([a, b]) => rel.set(key(a, b), null)); askM2(`{${todo.map(([a, b]) => query[kind](a, b)).join(', ')}}`).then(a => { todo.forEach(([x, y], i) => rel.set(key(x, y), a.data ? a.data.l[i].v === true : false)); if (form) drawLeft(); else draw(); }); }
+  const known = L.filter(a => a === o || L.every(b => a === b || rel.get(key(a, b)) !== null || rel.get(key(b, a)) !== null)), le = (a, b) => rel.get(key(a, b)) === true, ready = L.every(a => L.every(b => a === b || rel.get(key(a, b)) !== null)), N = [];
+  for (const x of ready ? L : [o].filter(x => L.includes(x))) { const e = N.find(n => le(n.o, x) && le(x, n.o)); if (e) { e.tex += ' = ' + nameTex(x.name); e.also = [...(e.also || []), x]; if (x === o) e.sel = true; } else N.push({ ...cap(x), small: kind === 'module' && x.inside ? '' : kind === 'variety' ? 'V' + gensTex(x.data.g) : tex(x.data, x) }); }
+  if (kind === 'module') return { nodes: N, le: (a, b) => le(a.o, b.o) };
+  T.top = true; return { nodes: [T, ...N], le: (a, b) => b.top || !a.top && le(a.o, b.o), quot: T.quot && { has: n => n.top || n.o === T.quot || (n.also || []).includes(T.quot) || le(T.quot, n.o) } };
+}
+const clip = t => t.length > 90 || /pmatrix/.test(t) ? '' : t; // no room for more under a name
+function drawFamily(box, F, o) {
+  const nodes = F.nodes.map(n => {
+    const b = el(n.o || n.ghost ? 'button' : 'div', { className: 'node' + (n.o === o || n.sel ? ' on' : '') + (n.ghost ? ' ghost' : '') + (F.quot && !F.quot.has(n) ? ' dim' : '') }, el('span', { className: 'n' }, math(n.tex)), n.small && clip(n.small) ? el('span', { className: 's' }, math(clip(n.small))) : '');
+    if (n.o || n.ghost) b.onclick = n.ghost || (() => show(n.o)); return Object.assign(n, { el: b });
+  });
+  const H = Pictures.hasse(nodes, F.le); box.append(H.box); if (F.more) box.append(el('div', { className: 'under' }, link(F.more.label, F.more.go))); return H.place;
+}
+
+// the primes, for a ring, an ideal, a polynomial, a module or an affine variety
+const drawable = R => R && (R.type === 'Z' || R.type === 'poly' || R.type === 'quot');
+const hasPrimes = o => o.kind === 'ring' ? drawable(o) : ['ideal', 'polynomial', 'module'].includes(o.kind) ? drawable(o.ring) : o.kind === 'variety' && !o.proj;
+function primesOf(o) {
+  const R = o.kind === 'ring' ? o : o.ring, more = o.kind !== 'ring' && o.kind !== 'module' ? [] : objs.filter(x => x.kind === 'ideal' && x.ring === R && x.prime), k = more.map(x => x.v).join();
+  if (o.spec && o.spec.k === k) return o.spec; const old = o.spec, S = o.spec = { k };
+  const C = { ring: '{}', ideal: `{${o.v}}`, variety: `{${o.v}}`, polynomial: `{ideal ${o.v}}`, module: `fiberIdeals ${o.v}` }[o.kind];
+  const through = { ring: `ideal(0_${R.v})`, ideal: o.v, variety: o.v, polynomial: `ideal ${o.v}` }[o.kind], extra = [...more.map(x => x.v)];
+  askM2(`primePicture(${R.v}, ${C}, {${extra.join(', ')}}${through ? ` | primeChain ${through}` : ''})`).then(a => { if (a.error) S.error = a.error; else { Object.assign(S, JSON.parse(a.data.v)); if (o.kind === 'ring') S.p.forEach(p => { p.d = 1; }); } if (form) drawLeft(); else draw(); });
+  return old && old.p ? old : S;
+}
+const primeTex = p => gensTex(p.x), zeroPrime = p => p.s.every(s => s === '0');
+function drawPrimes(box, o) {
+  const S = primesOf(o), R = o.kind === 'ring' ? o : o.ring, M = o.kind === 'module', n = R.vars.length, name = nameTex(o.name), real = R.coef && R.coef.type === 'Q';
+  if (S.error) { box.append(el('div', { className: 'err' }, S.error)); return; } if (!S.p) { box.append(el('div', { className: 'soft', textContent: 'Computing the primes' })); return; }
+  if (S.on && !S.p.includes(S.on)) S.on = null; const opts = { vars: R.vars, on: S.on, spot: S.spot, count: M, click: v => { S.spot = v; S.on = null; draw(); } }, field = R.type === 'quot' || R.type === 'poly';
+  const word = M ? `The fibers of \\(${name}\\)` : o.kind === 'ring' ? `\\(\\operatorname{Spec} ${name}\\)` : o.kind === 'polynomial' ? `\\(V(${name})\\)` : o.kind === 'variety' ? `\\(${name}\\)` : `\\(V(${name})\\)`; box.append(el('div', { className: 'title' }, word));
+  const flat = !(M && real && field && n === 2) ? null : el('div', { className: 'tabs mid' }, ...['2D', '3D'].map(t => { const b = link(t, () => { views.flat = t; draw(); }, { className: (views.flat || '2D') === t ? 'on' : '' }); b.setAttribute('aria-pressed', (views.flat || '2D') === t); return b; })); if (flat) box.append(flat);
+  const pic = flat && views.flat === '3D' ? Pictures.fibers3(S, R.vars, S.on) : R.type === 'Z' ? Pictures.primeLine(S, opts) : real && field && n === 2 ? Pictures.plane(S, opts) : real && field && n === 1 ? Pictures.complexPlane(S, opts) : real && field && n === 3 ? Pictures.space(S, R.vars, S.on) : null; if (pic) box.append(pic);
+  if (M) box.append(el('div', { className: 'legend' }, 'Dimension', ...[...new Set(S.p.map(p => p.d))].sort().map(d => { const i = el('i'); i.style.background = Pictures.color(d); return el('span', {}, i, String(d)); })));
+  const about = el('div', { className: 'spot' }), fiber = (p, d) => M ? ` \\(\\dim ${name}(\\mathfrak{p}) = ${d}\\).` : ''; about.setAttribute('aria-live', 'polite');
+  if (S.on) { const p = S.on, k = R.type === 'Z' ? (zeroPrime(p) ? 'the generic point' : '') : pic && n === 2 ? (p.h === 0 ? 'the generic point of the plane' : p.h === 1 ? 'the generic point of this curve' + (p.path && !p.path.d ? ', which has no curve of real points' : '') : p.pts.length === 0 ? 'a point with no real coordinates' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) real points` : 'a closed point') : pic && n === 3 ? (p.h === 0 ? 'the generic point of the whole space' : p.h === 1 ? 'the generic point of this surface' : p.h === 2 ? 'the generic point of this curve' + (p.none ? ', and we found no curve of real points' : '') : !p.pts.length ? 'a point with no real coordinates' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) real points` : 'a closed point') : pic ? (p.h === 0 ? 'the generic point of the line' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) complex points` : 'a closed point') : ''; about.append(...rich(`\\(\\mathfrak{p} = ${primeTex(p)}\\)${k ? ', ' + k : ''}.${fiber(p, p.d)}`)); }
+  else if (S.spot && n === 2) { const v = S.spot, d = Pictures.fiberAt(S, R.vars, v), g = R.vars.map((x, i) => varsTex([x]) + (v[i] ? (v[i] > 0 ? ' - ' : ' + ') + Math.abs(v[i]) : '')).join(',\\ '); about.append(...rich(d === null ? `\\((${v.join(', ')})\\) is not a point of \\(\\operatorname{Spec} ${nameTex(R.name)}\\).` : `\\(\\mathfrak{p} = (${g})\\), the closed point \\((${v.join(', ')})\\).${fiber(null, d)}${o.kind === 'ideal' || o.kind === 'polynomial' ? ` It is ${d ? '' : 'not '}in \\(V(${name})\\).` : ''}`)); }
+  box.append(about);
+  if (S.p.length < 2) return; const maxH = Math.max(...S.p.map(p => p.h));
+  const nodes = S.p.map((p, i) => { const has = M || o.kind === 'ring' || p.d, b = el('button', { className: 'node prime' + (p === S.on ? ' on' : '') + (has ? '' : ' dim'), onclick: () => { S.on = S.on === p ? null : p; S.spot = null; draw(); } }, el('span', { className: 'n' }, math(primeTex(p))), M ? el('span', { className: 'd', textContent: p.d }) : ''); if (M) b.lastChild.style.color = Pictures.color(p.d); return { el: b, i, p, up: p.up, lev: maxH - p.h }; });
+  // an ideal that is not prime, between the primes in it and the primes that contain it
+  if (!M && o.kind !== 'ring' && !S.p.some(p => p.w && p.d)) { nodes.forEach(x => { delete x.lev; }); nodes.push({ I: true, el: el('div', { className: 'node mark' }, el('span', { className: 'n' }, math(o.kind === 'ideal' ? name : o.kind === 'variety' ? `I(${name})` : `(${name})`))) }); }
+  const H = Pictures.hasse(nodes, (a, b) => a === b || (a.I ? b.p.d > 0 : b.I ? a.p.w : a.up.includes(b.i))); box.append(H.box); return H.place;
+}
+// ---------- chains: KINDS[kind].chains = [{ label, when, code(o) or run(o), term(x, i, o) }], from the top down ----------
+// a term is { tex, small, gap, def or make }, where gap describes the quotient by the next one
+function drawChain(box, o, L) {
+  const c = L.find(c => c.label === o.chain) || L[0]; o.chains = o.chains || {};
+  if (L.length > 1) box.append(el('div', { className: 'tabs mid' }, ...L.map(x => { const b = link(x.label, () => { o.chain = x.label; draw(); }, { className: x === c ? 'on' : '' }); b.setAttribute('aria-pressed', x === c); return b; })));
+  let S = o.chains[c.label];
+  if (!S) { S = o.chains[c.label] = {}; if (c.run) { try { S.t = c.run(o); } catch (e) { if (!(e instanceof Bad || e instanceof Groups.GroupError)) throw e; S.error = e.message; } } else { S.code = c.code(o); askM2(S.code).then(a => { if (a.error) S.error = a.error; else S.t = c.finish ? c.finish(a.data.l, o) : a.data.l.map((x, i) => c.term(x, i, o)); if (form) drawLeft(); else draw(); }); } }
+  if (S.error) { box.append(el('div', { className: 'err' }, S.error)); return; } if (!S.t) { box.append(el('div', { className: 'soft', textContent: 'Computing' })); return; }
+  const keepTerm = (t, i) => async () => { if (t.make) return show(t.make()); if (c.kind === 'ideal') { const [x] = await already(o.ring || o, `{(${S.code})#${i}}`); if (x) return show(x); } show(register(create(c.kind, null, { def: `(${S.code})#${i}${c.at || ''}`, ring: o.ring || o, ...(c.kind === 'module' ? { inside: o } : {}) }), true)); };
+  box.append(el('div', { className: 'chain' }, ...S.t.flatMap((t, i) => [el(t.fixed ? 'div' : 'button', { className: 'term' + (t.on ? ' on' : ''), onclick: t.fixed ? null : keepTerm(t, i) }, el('span', { className: 'n' }, math(t.tex)), t.small && clip(t.small) ? el('span', { className: 's' }, math(clip(t.small))) : ''), i < S.t.length - 1 ? el('div', { className: 'gap' }, t.gap ? math(t.gap) : '') : ''])));
+}
+// the exponents of a monomial ideal, or null
+function exponents(o) {
+  if (o.kind !== 'ideal' || !isPoly(o) || !o.data || ![2, 3].includes(o.ring.vars.length)) return null; const V = o.ring.vars.map(v => v.replace(/_(\d+)/, '_{$1}')), out = [];
+  for (const g of o.data.g) { if (g === '0' || g === '1') return null; const e = V.map(() => 0); let s = g.replace(/\\,/g, ''); while (s) { const i = V.findIndex(v => s.startsWith(v)); if (i < 0) return null; s = s.slice(V[i].length); const m = /^\^\{(\d+)\}/.exec(s); e[i] += m ? +m[1] : 1; if (m) s = s.slice(m[0].length); } out.push(e); }
+  const L = out.filter((g, i) => !out.some((h, j) => h.every((x, k) => x <= g[k]) && (h.some((x, k) => x < g[k]) || j < i))); return Math.max(...L.flat()) <= 11 ? L : null;
+}
+const SUPER = '⁰¹²³⁴⁵⁶⁷⁸⁹', plainMono = (g, V) => g.map((e, i) => e ? V[i] + (e > 1 ? [...String(e)].map(c => SUPER[c]).join('') : '') : '').join('');
+function drawStairs(box, o, E) { const V = o.ring.vars.map(v => v.replace('_', '')), t = E.map(g => plainMono(g, V)); box.append(V.length === 2 ? Pictures.staircase(E, V, t) : Space.staircase(E, V, t) || el('div', { className: 'err', textContent: 'This browser cannot draw in 3D.' })); }
+const VIEW = { ideal: 'Ideals', ring: 'Ideals', module: 'Submodules', group: 'Subgroups', variety: 'Varieties', vec: 'Subspaces' };
+let place = null;
+function drawLeft() {
+  const bar = $('objects'); bar.replaceChildren(...objs.map(o => { const b = link(math(nameTex(o.name)), () => show(o), { className: 'ob' + (o === sel && !form && !start ? ' on' : ''), title: '' }); b.setAttribute('aria-label', `${KINDS[o.kind].label} ${o.name}`); b.setAttribute('aria-pressed', o === sel); return b; }), objs.length ? link('New', () => { start = true; form = null; draw(); }, { className: 'new' + (start || form ? ' on' : '') }) : '');
+  const box = $('pic'), o = sel; box.textContent = ''; place = null; let any = false;
+  if (o && !o.error && o.data && !start) {
+    const P = hasPrimes(o), C = (KINDS[o.kind].chains || []).filter(c => !c.when || c.when(o)), E = exponents(o), F = VIEW[o.kind] && !(o.kind === 'ring' && o.type === 'polyZ' && !objs.some(x => x.ring === o)) ? family(o) : null, v0 = views[o.kind] || (o.kind === 'module' && P && !(F && F.nodes.length > 1) || !F ? 'primes' : 'inside'); let v = v0;
+    const T = [F && ['inside', VIEW[o.kind]], P && ['primes', o.kind === 'module' ? 'Fibers' : 'Primes'], C.length && ['chain', 'Chains'], E && ['stairs', 'Staircase']].filter(Boolean); if (T.length && !T.some(t => t[0] === v)) v = T[0][0];
+    if (T.length > 1) box.append(el('div', { className: 'tabs' }, ...T.map(([k, t]) => { const b = link(t, () => { views[o.kind] = k; draw(); }, { className: k === v ? 'on' : '' }); b.setAttribute('aria-pressed', k === v); return b; })));
+    if (T.length) { any = true; if (v === 'primes') place = drawPrimes(box, o); else if (v === 'inside') place = drawFamily(box, F, o); else if (v === 'chain') drawChain(box, o, C); else drawStairs(box, o, E); }
+  }
+  $('cols').classList.toggle('one', !any); $('showcode').hidden = !objs.some(o => o.def); typeset($('objects')); typeset(box);
+  if (place) { const f = place; f(); queue = queue.then(() => { f(); }); }
+}
+addEventListener('resize', () => { if (place) place(); Space.render(); });
+window.groupObject = (g, P) => register(create('group', null, { data: { t: 'group', g }, g, uses: P ? [P] : [] }), true);
 
 // ---------- forms ----------
 // each field gives { input, get, peek }. get() returns text or an object, and peek() is what the other fields may look at
@@ -240,15 +363,15 @@ function field(x) {
 }
 function drawForm(p) {
   const kind = KINDS[form.kind], way = kind.ways[form.way], get = {}, F = {};
-  p.append(el('div', { className: 'top', textContent: 'New ' + kind.label.toLowerCase() }),
-    el('div', { className: 'row' }, ...(kind.ways.length > 1 ? kind.ways : []).map((w, i) => { const b = el('button', { type: 'button', textContent: w.label, className: i === form.way ? 'on' : '', onclick: () => { form.way = i; draw(); } }); b.setAttribute('aria-pressed', i === form.way); return b; })));
+  p.append(el('h2', { textContent: 'New ' + kind.label.toLowerCase() }),
+    el('div', { className: 'tabs ways' }, ...(kind.ways.length > 1 ? kind.ways : []).map((w, i) => { const b = el('button', { type: 'button', textContent: w.label, className: i === form.way ? 'on' : '', onclick: () => { form.way = i; draw(); } }); b.setAttribute('aria-pressed', i === form.way); return b; })));
   const f = el('form', { noValidate: true }); form.seen = {};
   const put = (id, label, { input, more }) => { input.id = 'f-' + id; f.append(el('div', { className: 'field' }, el('label', { htmlFor: input.id, textContent: label }), input, more || '')); };
   const save = () => { form.name = name.value; for (const k in F) form.vals[k] = F[k].keep(); };
   for (const x of way.fields) { F[x.id] = field(x); put(x.id, call(x.label, form.seen), F[x.id]); if (F[x.id].watch) F[x.id].input.onchange = () => { save(); draw(); $('f-' + x.id).focus(); }; }
   const name = el('input', { value: form.name, size: 4, autocomplete: 'off', spellcheck: false }); put('name', 'Name', { input: name });
   const err = el('div', { className: 'err' }); err.setAttribute('aria-live', 'polite');
-  f.append(err, el('div', { className: 'row' }, el('button', { className: 'main', textContent: 'Create' }), el('button', { type: 'button', textContent: 'Cancel', onclick: () => { form = null; draw(); } })));
+  f.append(err, el('div', { className: 'row' }, el('button', { className: 'main', textContent: 'Create' }), el('button', { type: 'button', textContent: 'Cancel', onclick: () => { form = null; start = !objs.length; draw(); } })));
   f.oninput = () => { err.textContent = ''; save(); };
   f.onsubmit = e => {
     e.preventDefault(); save();
@@ -260,7 +383,7 @@ function drawForm(p) {
       for (const o of fresh) if (o.name === n) o.name = [...KINDS[o.kind].names].find(c => c !== n && !taken(c)) || o.name + '1';
       if (taken(n) || (d.vars || []).some(x => letter(x) === n) || fresh.some(o => o.vars.some(x => letter(x) === n))) throw new Bad(n + ' is already used.');
       if (d.vars) { const c = objs.find(o => d.vars.some(x => letter(x) === o.name)); if (c) throw new Bad(`${c.name} is the name of an object, so it cannot be a variable.`); }
-      fresh.forEach(register); add(form ? form.kind : kindKey, d, n);
+      fresh.forEach(x => register(x)); add(form ? form.kind : kindKey, d, n);
     } catch (x) { if (!(x instanceof Bad || x instanceof Groups.GroupError)) throw x; err.replaceChildren(...rich(x.message)); typeset(err); }
   };
   const kindKey = form.kind; p.append(f);
@@ -269,66 +392,107 @@ function drawForm(p) {
 // ---------- the options of an object ----------
 const refs = o => [o.ring, o.to, o.quot, o.G, o.H, o.coef && o.coef.field, ...(o.uses || [])];
 const usedBy = o => objs.some(x => x !== o && (refs(x).includes(o) || [x.def, ...x.results.map(r => r.code)].some(c => c && new RegExp(`(?<![A-Za-z0-9])${o.v}q?\\b`).test(c))));
-function drawObject(p, o) {
-  const K = KINDS[o.kind], view = K.view && o.data;
-  p.append(el('div', { className: 'top' }, math(view ? nameTex(o.name) : `${nameTex(o.name)} ${K.sep || '='} \\displaystyle ${objTex(o)}`)));
-  if (view) p.append(complexView(o.data, baseOf(o)));
-  if (K.detail && !o.error) { const t = K.detail(o); if (t) p.append(el('div', { className: 'note' }, math(t))); }
-  if (o.def) p.append(el('div', { className: 'cmd', textContent: `${o.name} = ${o.shown || short(o.def)}` }));
-  if (o.error) p.append(el('div', { className: 'err' }, o.error));
-  const opts = el('div'), res = el('div', { className: 'answers' });
-  if (!o.error) for (const g of K.groups) { if (g.when && !g.when(o)) continue; const row = group(o, g); if (row) opts.append(el('div', { className: 'grp' }, el('div', { className: 'g', textContent: g.title }), row)); }
-  if (!usedBy(o)) opts.append(el('div', { className: 'grp' }, el('button', { className: 'link', textContent: `Remove ${o.name}`, onclick: () => { objs = objs.filter(x => x !== o); sel = objs[objs.length - 1] || null; draw(); } })));
-  for (const r of o.results) {
-    const links = el('span', {}, r.data && !['list', 'rows', 'groups'].includes(r.data.t) && !r.op.show && keepKind(o, r, r.data) ? el('button', { className: 'link', textContent: 'Keep as object', onclick: () => keep(o, r, r.data) }) : '',
-      el('button', { className: 'link', textContent: 'Remove', onclick: () => { o.results = o.results.filter(x => x !== r); draw(); } }));
-    res.append(el('div', { className: 'res' }, el('div', { className: 'h' }, el('strong', {}, r.label), links),
-      el('div', { className: 'b' }, r.error ? el('div', { className: 'err' }, r.error) : r.data ? answer(r.data, o, r) : '…'),
-      r.why ? el('div', { className: 'why' }, r.why) : '', r.code ? el('div', { className: 'cmd', textContent: short(r.code) }) : '', r.say ? el('div', { className: 'note say' }, r.say) : ''));
-  }
-  p.append(el('div', { className: 'work' }, opts, res));
+const missing = (o, op, g) => { // why we cannot use this option, or '' when we can, or null when it does not belong here
+  for (const x of [g, op]) if (x.when && !x.when(o)) return x.need || x.when.need || null;
+  return op.homog && o.homog === false ? 'This needs generators whose terms all have the same degree.' : '';
+};
+const nameOf = (o, op, g) => { const l = call(op.label, o); return g.title === 'Is it' ? 'Is it ' + l : l; };
+const options = o => { const L = KINDS[o.kind].groups.flatMap(g => g.ops.map(op => ({ g, op, why: missing(o, op, g) })).filter(x => x.why !== null).map(x => ({ ...x, label: nameOf(o, x.op, g) }))); return L.filter(x => !x.why || !L.some(y => y !== x && !y.why && y.label === x.label)); };
+const partners = (o, g) => usable({ kinds: g.other.kinds }).filter(x => (g.other.self || x !== o) && (g.other.match ? g.other.match(x, o) : x.ring === o.ring));
+const asksNumber = (o, op, g) => g.num && (op.run ? true : [op.code, op.pre].some(c => c && call(c, o).includes('@')));
+const say = (box, m) => { box.replaceChildren(...rich(m)); typeset(box); };
+async function go(o, { g, op }, a = {}) { // a: { other, n, text, shown }
+  if (op.open) { if (op.open.field === 'coef') return openForm('ring', { coef: o }); return openForm(op.open.kind, { [op.open.field]: o }, op.open.way || 0); }
+  if (op.make) { const x = await op.make(o, add, askM2); if (x) { sel = x; form = null; draw(); } return; }
+  run(o, op, a);
 }
-function group(o, g) {
-  const ops = g.ops.filter(op => !op.when || op.when(o)); if (!ops.length) return null;
-  const row = el('div', { className: 'row' }); let other = null, num = null, inp = null;
-  if (g.other) {
-    const c = usable({ kinds: g.other.kinds }).filter(x => (g.other.self || x !== o) && (g.other.match ? g.other.match(x, o) : x.ring === o.ring));
-    if (!c.length) { const k = g.other.kinds[0]; row.append(plus(k, g.other.match || !o.ring ? {} : { ring: o.ring })); return row; }
-    other = el('select', { ariaLabel: g.title }, ...c.map(x => el('option', { value: x.v, textContent: x.name })));
-    other.value = (c.includes(o.other) ? o.other : c[c.length - 1]).v; other.onchange = () => { o.other = objs.find(x => x.v === other.value); }; row.append(other);
+// an option that cannot be used yet is gray and says why, on hover and when it is clicked
+function option(o, x, act, err) {
+  const b = link(x.text || x.label, async () => { if (x.why) return say(err, x.why); say(err, ''); try { await act(); } catch (e) { if (!(e instanceof Bad || e instanceof Groups.GroupError)) throw e; say(err, e.message); } });
+  if (x.why) { b.setAttribute('aria-disabled', 'true'); b.append(el('span', { className: 'tip' }, x.why)); } return b;
+}
+const errBox = () => { const e = el('div', { className: 'err small' }); e.setAttribute('aria-live', 'polite'); return e; };
+
+function drawObject(p, o) {
+  const K = KINDS[o.kind], view = K.view && o.data, head = `${nameTex(o.name)} ${K.sep || '='} \\displaystyle ${objTex(o)}`;
+  p.append(el('h2', {}, el('button', { className: 'name', onclick: () => show(o) }, math(view ? nameTex(o.name) : head))));
+  if (view) p.append(complexView(o.data, baseOf(o)));
+  if (K.detail && !o.error) { const t = K.detail(o); if (t) p.append(el('div', { className: 'soft' }, math(t))); }
+  if (o.from) p.append(el('div', { className: 'soft' }, math(`${nameTex(o.name)} = ${o.from}`)));
+  if (o.error) { p.append(el('div', { className: 'err' }, o.error)); removeLink(p, o); return; }
+  if (o.about) p.append(el('p', { className: 'about' }, o.about));
+  const all = options(o), err = errBox(), row = el('div', { className: 'acts' }), main = (K.main || []).map(l => all.find(x => x.label === l && !x.g.input && !x.g.num && !x.why)).filter(Boolean).slice(0, 4);
+  for (const x of main) row.append(option(o, x, () => { o.mode = ''; return go(o, x); }, err));
+  const G = K.groups.filter(g => g.other && !(g.when && !g.when(o))), P = [...new Set(G.flatMap(g => partners(o, g)))], kinds = [...new Set(G.flatMap(g => g.other.kinds))].map(k => KINDS[k].label.toLowerCase());
+  const mode = m => () => { o.mode = o.mode === m ? '' : m; if (o.mode === 'with') o.cur = null; draw(); };
+  if (G.length) row.append(option(o, { label: 'Combine with…', why: P.length ? '' : `There is no other ${kinds.join(' or ')} here to combine it with.` }, mode('with'), err));
+  row.append(option(o, { label: 'More' }, mode('more'), err)); [...row.children].forEach(b => { const on = b.textContent === 'More' && o.mode === 'more' || /^Combine/.test(b.textContent) && o.mode === 'with'; if (/^(More|Combine)/.test(b.textContent)) b.setAttribute('aria-expanded', on); b.classList.toggle('on', on); });
+  p.append(row, err); if (o.mode === 'with' && P.length) p.append(drawWith(o, G, P));
+  if (o.mode === 'more') p.append(drawMore(o, all));
+  if (o.cur && o.results.includes(o.cur)) p.append(drawAnswer(o, o.cur));
+  const old = o.results.filter(r => r !== o.cur && !r.aside); if (old.length) p.append(el('div', { className: 'old' }, 'Earlier: ', ...old.slice(0, 8).flatMap(r => [link(r.label, () => { o.cur = r; draw(); }), ' '])));
+}
+function removeLink(p, o) { if (!usedBy(o)) p.append(el('div', { className: 'old' }, link(`Remove ${o.name}`, () => { objs = objs.filter(x => x !== o); sel = objs[objs.length - 1] || null; start = !sel; draw(); }))); }
+function drawAnswer(o, r) {
+  const single = r.data && !['list', 'rows', 'groups'].includes(r.data.t) && !r.op.show && !r.names && keepKind(o, r, r.data);
+  return el('div', { className: 'res' }, el('div', { className: 'h' }, el('strong', {}, r.label), single ? keepButton(() => keep(o, r, r.data)) : ''),
+    el('div', { className: 'b' }, r.error ? el('div', { className: 'err' }, r.error) : r.data ? (r.lead ? el('div', { className: 'item' }, math(r.lead)) : '') : '…', r.data ? answer(r.data, o, r) : ''), r.why ? el('div', { className: 'why' }, r.why) : '',
+    r.say || r.code ? el('details', { open: !!o.det, ontoggle: e => { o.det = e.target.open; } }, el('summary', { textContent: 'Details' }), r.say ? el('div', { className: 'say' }, r.say) : '', r.code ? el('div', { className: 'cmd', textContent: short(r.code) }) : '') : '');
+}
+// a second object: the short answers at once, the other options as links
+function drawWith(o, G, P) {
+  const box = el('div', { className: 'with' }), err = errBox(); if (!P.includes(o.other)) o.other = P.length === 1 ? P[0] : null;
+  box.append(el('div', { className: 'tabs' }, ...P.map(x => { const b = link(math(nameTex(x.name)), () => { o.other = x; draw(); }, { className: x === o.other ? 'on' : '' }); b.setAttribute('aria-pressed', x === o.other); return b; }))); if (!o.other) return box;
+  const x = o.other, m = o.memo = o.memo || {}; o.pairs = o.pairs || {}; const row = el('div', { className: 'acts' }); let num = null;
+  for (const g of G) if (partners(o, g).includes(x)) for (const op of g.ops) {
+    const why = missing(o, op, g); if (why === null) continue;
+    if (op.quick && !why) { const k = x.v + g.title + op.label; if (!o.pairs[k]) { o.pairs[k] = 1; setTimeout(() => { o.pairs[k] = run(o, op, { other: x, aside: true }); const r = o.pairs[k]; r.aside = true; if (o.kind === 'ideal') r.ready.then(async () => { if (r.data && r.data.t === 'ideal') { const [z] = await already(o.ring, `{${r.v}}`); if (z) { r.is = z; draw(); } } }); draw(); }); } const r = o.pairs[k]; if (r !== 1) box.append(el('div', { className: 'item' }, r.error ? r.error : r.data ? math(`${r.from} = ${r.is && objs.includes(r.is) ? nameTex(r.is.name) : tex(r.data, o, r)}`) : r.label, r.data && !(r.is && objs.includes(r.is)) && keepKind(o, r, r.data) ? keepButton(() => keep(o, r, r.data)) : '')); continue; }
+    const n = asksNumber(o, op, g); if (n && !num) { num = el('input', { value: m.n ?? g.num, size: 3, ariaLabel: 'n', className: 'num' }); num.oninput = () => { m.n = num.value; }; }
+    row.append(option(o, { label: nameOf(o, op, g) + (n ? ' n' : ''), why }, () => { const a = { other: x }; if (n) { a.n = num.value.trim(); if (!/^\d{1,5}$/.test(a.n)) throw new Bad('Enter a whole number.'); } return go(o, { g, op }, a); }, err));
   }
-  const memo = o.memo = o.memo || {}, needsNum = op => g.num && (op.run ? true : [op.code, op.pre].some(c => c && call(c, o).includes('@')));
-  if (g.input) { inp = el('input', { value: memo[g.title] ?? '', placeholder: call(g.input.hint, o), ariaLabel: g.title, autocomplete: 'off', spellcheck: false, className: 'el' }); inp.oninput = () => { memo[g.title] = inp.value; bad(''); }; row.append(inp); }
-  const err = el('div', { className: 'err small' }); err.setAttribute('aria-live', 'polite'); const bad = m => { err.replaceChildren(...rich(m)); typeset(err); };
-  for (const op of ops) {
-    if (needsNum(op) && !num) { num = el('input', { value: memo[g.title] ?? g.num, size: 3, ariaLabel: g.title, className: 'num' }); num.oninput = () => { memo[g.title] = num.value; bad(''); }; if (g.other) row.append(el('span', { textContent: 'n =' })); row.append(num); }
-    const label = call(op.label, o) + (g.other && needsNum(op) ? ' n' : '');
-    row.append(el('button', { textContent: label, onclick: async () => {
-      try {
-        if (op.open) { if (op.open.field === 'coef') return openForm('ring', { coef: o }); return openForm(op.open.kind, { [op.open.field]: o }, op.open.way || 0); }
-        if (op.make) { const x = await op.make(o, add, askM2); if (x) { sel = x; form = null; draw(); } return; }
-        const a = { other: other && objs.find(x => x.v === other.value) };
-        if (needsNum(op)) { a.n = num.value.trim(); if (!/^\d{1,5}$/.test(a.n)) throw new Bad('Enter a whole number.'); }
-        if (g.input) { a.text = g.input.read(o, inp.value); a.shown = shownTex(inp.value); }
-        run(o, op, a);
-      } catch (x) { if (!(x instanceof Bad || x instanceof Groups.GroupError)) throw x; bad(x.message); (inp || num || row.querySelector('button')).focus(); }
-    } }));
+  if (num) row.append(el('label', {}, 'n = ', num)); box.append(row, err); return box;
+}
+function drawMore(o, all) {
+  const box = el('div', { className: 'more' }), find = el('input', { value: o.search || '', placeholder: 'Find an option', ariaLabel: 'Find an option', className: 'find', autocomplete: 'off', spellcheck: false }), list = el('div'); box.append(find, list); o.opened = o.opened || {};
+  const act = (x, focus) => { if (x.g.other) { o.mode = 'with'; return draw(); } if (x.g.input || x.g.num) { o.search = ''; o.opened[x.g.title] = true; draw(); const i = $('panel').querySelector(`[data-g="${CSS.escape(x.g.title)}"] input`); if (i) i.focus(); return; } return go(o, x); };
+  const fill = () => {
+    list.textContent = ''; const q = (o.search || '').trim().toLowerCase(), err = errBox();
+    if (q) { const L = all.filter(x => x.label.toLowerCase().includes(q)); list.append(L.length ? el('div', { className: 'acts' }, ...L.map(x => option(o, x, () => act(x), err))) : el('div', { className: 'soft', textContent: 'No option with that name.' }), err); return typeset(list); }
+    for (const g of KINDS[o.kind].groups) { if (g.other) continue; const L = all.filter(x => x.g === g); if (!L.length) continue; const d = el('details', { open: !!o.opened[g.title], ontoggle: e => { o.opened[g.title] = e.target.open; } }, el('summary', { textContent: g.title }), groupRow(o, g, L)); d.dataset.g = g.title; list.append(d); }
+    if (o.def) list.append(el('details', {}, el('summary', { textContent: 'Macaulay2 code' }), el('div', { className: 'cmd', textContent: `${o.name} = ${o.shown || short(o.def)}` }))); removeLink(list, o); typeset(list);
+  };
+  find.oninput = () => { o.search = find.value; fill(); }; fill(); return box;
+}
+function groupRow(o, g, L) {
+  const row = el('div', { className: 'acts' }), err = errBox(), memo = o.memo = o.memo || {}; let num = null, inp = null;
+  if (g.input && L.some(x => !x.why)) { inp = el('input', { value: memo[g.title] ?? '', placeholder: call(g.input.hint, o), ariaLabel: g.title, autocomplete: 'off', spellcheck: false, className: 'el' }); inp.oninput = () => { memo[g.title] = inp.value; say(err, ''); }; row.append(inp); }
+  for (const x of L) {
+    const n = !x.why && asksNumber(o, x.op, g); if (n && !num) { num = el('input', { value: memo[g.title] ?? g.num, size: 3, ariaLabel: g.title, className: 'num' }); num.oninput = () => { memo[g.title] = num.value; say(err, ''); }; row.append(num); }
+    row.append(option(o, { ...x, text: call(x.op.label, o) }, () => {
+      const a = {}; try { if (n) { a.n = num.value.trim(); if (!/^\d{1,5}$/.test(a.n)) throw new Bad('Enter a whole number.'); } if (g.input) { a.text = g.input.read(o, inp.value); a.shown = shownTex(inp.value); } } catch (e) { (inp || num).focus(); throw e; }
+      return go(o, x, a);
+    }, err));
   }
-  if (g.input) inp.onkeydown = e => { if (e.key === 'Enter') row.querySelector('button').click(); };
-  row.append(err); return row;
+  const first = () => [...row.querySelectorAll('button')].find(b => !b.hasAttribute('aria-disabled')); for (const i of [inp, num]) if (i) i.onkeydown = e => { if (e.key === 'Enter' && first()) first().click(); };
+  return el('div', {}, row, err);
 }
 const shownTex = s => s.trim().replace(/\s*\n\s*/g, ', ').replace(/\*/g, '').replace(/\^\s*\(?(-?\d+)\)?/g, '^{$1}').replace(/([A-Za-z])_?(\d+)/g, '$1_{$2}').replace(/(\d)\s+(?=\d)/g, '$1\\,').replace(/[#$%&~\\]/g, m => m === '\\' ? '\\' : '\\' + m);
 
+function drawStart(p) {
+  p.append(el('h2', { textContent: 'New' }), ...AREAS.map(a => el('div', { className: 'area' }, el('span', { className: 'soft', textContent: a.label }), el('div', { className: 'acts' }, ...a.kinds.map(k => link(KINDS[k].label, () => openForm(k)))))),
+    el('h2', { textContent: 'Examples', style: 'margin-top:1.3em' }), el('div', { className: 'acts' }, ...EXAMPLES.map(x => link(x.label, () => example(x)))));
+}
 function draw() {
-  $('newbar').replaceChildren(...AREAS.map(a => el('div', { className: 'area' }, el('span', { className: 'an', textContent: a.label }), el('div', { className: 'row' }, ...a.kinds.map(k => plus(k)))))); drawShelf();
-  const p = $('panel'); p.textContent = '';
-  if (form) drawForm(p); else if (sel) drawObject(p, sel); else p.append(el('div', { className: 'g', textContent: 'Examples' }), el('div', { className: 'row' }, ...EXAMPLES.map(x => el('button', { textContent: x.label, onclick: () => example(x) }))));
+  const p = $('panel'), a = document.activeElement, was = a && (p.contains(a) || $('pic').contains(a) || $('objects').contains(a)) && a.tagName === 'BUTTON' ? [a.closest('#panel, #pic, #objects').id, a.textContent] : null, find = a && a.className === 'find';
+  if (!sel && !form) start = true; drawLeft(); p.textContent = '';
+  if (form) drawForm(p); else if (start) drawStart(p); else drawObject(p, sel);
   typeset(p); if (!$('code').hidden) $('code').value = script();
+  if (was) { const b = [...$(was[0]).querySelectorAll('button')].find(b => b.textContent === was[1]); if (b) b.focus({ preventScroll: true }); } if (find) { const f = p.querySelector('.find'); if (f) f.focus(); }
 }
 function example(x) {
-  let last = null; const start = (o, label) => { last = o; o.ready.then(() => { if (o.error) return; for (const g of KINDS[o.kind].groups) if (!g.when || g.when(o)) for (const op of g.ops) if (call(op.label, o) === label && (!op.when || op.when(o))) { run.quiet = true; run(o, op); run.quiet = false; return; } }); };
-  start.later = (o, L) => { last = o; [...L].reverse().forEach(l => start(o, l)); };
-  x.make((k, d, n) => add(k, d, n && !taken(n) ? n : undefined), start); if (last) { sel = last; draw(); }
+  let last = null; const go1 = (o, label) => { last = o; o.ready.then(() => { if (o.error) return; for (const g of KINDS[o.kind].groups) if (!g.when || g.when(o)) for (const op of g.ops) if (call(op.label, o) === label && (!op.when || op.when(o))) { run.quiet = true; run(o, op); run.quiet = false; return; } }); };
+  go1.later = (o, L) => { last = o; [...L].reverse().forEach(l => go1(o, l)); };
+  x.make((k, d, n) => add(k, d, n && !taken(n) ? n : undefined), go1, views); if (last) { sel = last; start = false; draw(); }
 }
 // everything on the page that Macaulay2 computed, as Macaulay2 code
 function script() {
@@ -340,6 +504,5 @@ function script() {
 }
 $('showcode').onclick = () => { const c = $('code'); c.hidden = !c.hidden; $('showcode').textContent = c.hidden ? 'Show as Macaulay2 code' : 'Hide the code'; draw(); };
 $('stop').onclick = restart;
-$('home').onclick = () => { sel = null; form = null; draw(); };
 draw();
 })();
