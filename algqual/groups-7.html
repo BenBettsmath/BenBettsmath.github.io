@@ -107,6 +107,28 @@ window.MathJax = { tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [
 
 <div class="qual-section">
 
+<div class="thm-block ex">
+  <span class="thm-label">Examples.</span> <strong>Look for counterexamples in $D_8$ and $A_4$ first.</strong> <span class="cite">(D&amp;F &sect;2.5, &sect;3.5)</span>
+  $D_8 = \langle r, s \rangle$, with $r$ of order $4$ and $s$ a reflection, is the usual place to look when a claim is about normal subgroups or centers.
+  <ul>
+    <li><b>Nilpotent, not abelian.</b> $Z(D_8) = \{1, r^2\}$, and $D_8/Z(D_8) \cong V_4$ is abelian. So $G/Z(G)$ being abelian is not enough to make $G$ abelian. For that we need $G/Z(G)$ to be cyclic.</li>
+    <li><b>Normality is not transitive.</b> $\langle s \rangle \trianglelefteq \langle s, r^2 \rangle \trianglelefteq D_8$, but $\langle s \rangle$ is not normal in $D_8$.</li>
+    <li><b>Isomorphic subgroups, only one of them normal.</b> $\langle r^2 \rangle$ is normal and $\langle s \rangle$ is not.</li>
+    <li><b>$HK$ is not always a subgroup.</b> For $H = \langle s \rangle$ and $K = \langle sr \rangle$, $HK = \{1, s, sr, r\}$ does not contain $r^{-1}$.</li>
+    <li><b>The elements with $x^2 = 1$ need not form a subgroup.</b> There are six of them, and $6 \nmid 8$.</li>
+    <li><b>Same center and same quotient, not isomorphic.</b> $Q_8$ also has center of order $2$ with quotient $V_4$, but only one element of order $2$, while $D_8$ has five.</li>
+  </ul>
+  $A_4$ is the usual place to look when a claim is about which subgroups exist or which Sylow subgroups are normal.
+  <ul>
+    <li><b>Subgroup orders.</b> $6$ divides $12$, but there is no subgroup of order $6$.</li>
+    <li><b>Solvable, not nilpotent.</b> $A_4 \supseteq V_4 \supseteq 1$ has abelian quotients, but $Z(A_4) = 1$.</li>
+    <li><b>Every proper subgroup is abelian, but the group is not.</b> The proper subgroups have orders $1, 2, 3, 4$.</li>
+    <li><b>Same cycle type, not conjugate.</b> $(1\,2\,3)$ and $(1\,3\,2)$ are conjugate in $S_4$ but not in $A_4$, where the $3$-cycles split into two classes of size $4$.</li>
+    <li><b>One normal Sylow subgroup is not enough.</b> $V_4$ is the only Sylow $2$-subgroup, but there are four Sylow $3$-subgroups, so $A_4$ is not the product of its Sylow subgroups.</li>
+  </ul>
+  Both groups are solvable, so when a claim is about groups that are not solvable we go to $A_5$.
+</div>
+
 <div class="part-nav"><a href="groups-6.html">&larr; Sylow theorems</a><a href="groups.html">Group Theory contents</a><a href="groups-8.html">Qual problems &middot; Group Theory &rarr;</a></div>
 </div>
 

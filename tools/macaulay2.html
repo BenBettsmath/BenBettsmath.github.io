@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macaulay2</title>
+<link rel="stylesheet" href="../style.css?v=20261112">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+.page-content { max-width: 1160px; }
+.page-content h1 { margin-bottom: .3em; }
+#app { font-size: 17px; }
+#app button, #app input, #app select, #app textarea { font: inherit; font-size: 16px; }
+#app button { border: 1px solid #b9bec4; background: #fff; color: #1E1E1E; border-radius: 6px; padding: .35em .85em; cursor: pointer; }
+#app button.main { background: #007A86; border-color: #007A86; color: #fff; }
+#app button.on { border-color: #007A86; background: #e3f4f5; color: #005f68; }
+#app button.link { border: 0; background: none; padding: .2em .3em; color: #007A86; }
+#app input, #app select, #app textarea { border: 1px solid #b9bec4; border-radius: 6px; padding: .35em .55em; background: #fff; color: #1E1E1E; box-sizing: border-box; }
+#app :focus-visible { outline: 2px solid #007A86; outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
+.newbar { margin: 1em 0 1.1em; }
+.status { color: #5b625c; font-size: .95em; min-height: 1.6em; }
+.cols { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 1.4em; align-items: start; }
+.shelf { border: 1px solid #ddd; border-radius: 8px; background: #fff; overflow: hidden; }
+#app .shelf .ob { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; border-bottom: 1px solid #eceef0; padding: .6em .8em; background: #fff; overflow: hidden; }
+#app .shelf .ob.on { background: #e3f4f5; color: #1E1E1E; }
+.ob .k { color: #5b625c; font-size: .85em; }
+.ob .t { font-size: .92em; margin-top: .15em; overflow: hidden; }
+.panel { border: 1px solid #ddd; border-radius: 8px; background: #fff; padding: 1em 1.3em 1.2em; min-width: 0; }
+.panel .top { font-size: 1.25em; overflow-x: auto; overflow-y: hidden; padding: .2em 0 .4em; }
+.grp { margin-top: .9em; }
+.grp .g { color: #5b625c; font-size: .92em; margin-bottom: .35em; }
+.field { margin: .8em 0; }
+.field label { display: block; color: #5b625c; font-size: .95em; margin-bottom: .25em; }
+.field input.wide, .field textarea { width: 100%; max-width: 520px; }
+.field textarea { height: 6em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px !important; }
+.err { color: #BA0C2F; min-height: 1.5em; margin: .3em 0; }
+.res { border-top: 1px solid #e3e5e8; margin-top: 1.1em; padding-top: .9em; }
+.res .h { display: flex; justify-content: space-between; gap: 1em; align-items: baseline; }
+.res .b { overflow-x: auto; overflow-y: hidden; padding: .5em 0; }
+.cmd { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px; color: #5b625c; overflow-wrap: anywhere; }
+.item { display: flex; flex-wrap: wrap; gap: .8em; align-items: center; margin: .3em 0; }
+table.bt { border-collapse: collapse; } table.bt td, table.bt th { padding: .15em .8em; text-align: right; font-weight: 400; }
+table.bt th { color: #5b625c; } table.bt tr.tot td { border-bottom: 1px solid #b9bec4; }
+.say { margin: .35em 0 0; }
+.note { color: #5b625c; font-size: .92em; }
+#code { width: 100%; height: 12em; margin-top: .8em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px !important; }
+@media screen and (max-width: 800px) { .cols { grid-template-columns: minmax(0, 1fr); } .page-content { padding: 28px 16px; } }
+</style>
+</head>
+<body>
+<div class="topnav" id="myTopnav">
+  <a href="../index.html">Home</a>
+  <a href="../research.html" class="active">Research</a>
+  <a href="../teaching.html">Teaching</a>
+  <a href="../cv.html">CV</a>
+  <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
+</div>
+<div class="page-content">
+  <p class="breadcrumb"><a href="../research.html">Research</a> &rsaquo; <a href="../research-tools.html">Tools</a> &rsaquo; <span>Macaulay2</span></p>
+  <h1>Macaulay2</h1>
+  <div id="app">
+    <div class="row newbar" id="newbar"></div>
+    <div class="row status"><span id="status" aria-live="polite"></span><button id="stop" hidden>Stop</button></div>
+    <div class="cols">
+      <div><div class="shelf" id="shelf"></div><button class="link" id="showcode" style="margin-top:.5em">Show as Macaulay2 code</button></div>
+      <div><div class="panel" id="panel"></div><textarea id="code" readonly hidden aria-label="Macaulay2 code"></textarea></div>
+    </div>
+  </div>
+</div>
+<footer>
+  <a href="mailto:fraughn@unm.edu">fraughn@unm.edu</a> &nbsp;|&nbsp; Department of Mathematics and Statistics, University of New Mexico
+  <br><small><a href="https://macaulay2.com">Macaulay2</a> is free software under the GPL. The browser build is by <a href="https://wangyenshu.github.io/Macaulay2-wasm/">Yanshu Wang</a>.</small>
+</footer>
+<script>function toggleNav() { document.getElementById("myTopnav").classList.toggle("responsive"); }</script>
+<script src="m2engine.js"></script>
+<script src="m2objects.js"></script>
+<script src="macaulay2.js"></script>
+</body>
+</html>
