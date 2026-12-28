@@ -1,6 +1,7 @@
 // Runs Macaulay2 (WebAssembly build by Yanshu Wang) in a web worker and keeps it running between commands.
 // M2 reads its commands from stdin. We replace that read by one that waits for the next message (JSPI).
-const M2_FILES = 'https://wangyenshu.github.io/Macaulay2-wasm/';
+// The files are in the folder m2 next to this one. See m2/README.txt. A page opened from disk cannot read them there, so it takes them from the site.
+const M2_FILES = location.protocol === 'file:' ? 'https://benbettsmath.github.io/tools/m2/' : new URL('m2/', document.currentScript.src).href;
 
 function m2Worker(B) {
   const post = (k, v) => postMessage({ k, v });
@@ -20,7 +21,7 @@ function m2Worker(B) {
     return 0;
   };
   (async () => {
-    importScripts('https://cdn.jsdelivr.net/npm/fzstd@0.1.1/umd/index.js');
+    importScripts(B + 'fzstd.js');
     const r = await fetch(B + 'M2.data.zst');
     if (!r.ok) throw new Error('could not download ' + B + 'M2.data.zst');
     const size = +r.headers.get('content-length') || 19e6, rd = r.body.getReader(), parts = [];

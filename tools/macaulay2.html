@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Macaulay2</title>
+<title>Algebra calculator</title>
 <link rel="stylesheet" href="../style.css?v=20261112">
 <script>
 window.MathJax = {
@@ -12,7 +12,7 @@ window.MathJax = {
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
-.page-content { max-width: 1160px; }
+.page-content { max-width: 1360px; }
 .page-content h1 { margin-bottom: .3em; }
 #app { font-size: 17px; }
 #app button, #app input, #app select, #app textarea { font: inherit; font-size: 16px; }
@@ -23,9 +23,17 @@ window.MathJax = {
 #app input, #app select, #app textarea { border: 1px solid #b9bec4; border-radius: 6px; padding: .35em .55em; background: #fff; color: #1E1E1E; box-sizing: border-box; }
 #app :focus-visible { outline: 2px solid #007A86; outline-offset: 2px; }
 .row { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
-.newbar { margin: 1em 0 1.1em; }
+.newbar { margin: 1em 0 .4em; display: grid; gap: .5em; }
+.area { display: grid; grid-template-columns: 215px minmax(0, 1fr); align-items: center; }
+.an { color: #5b625c; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1.8em; }
+.answers .res:first-child { border-top: 0; margin-top: 0; }
+#app .row input { padding: .3em .5em; } #app input.el { width: 11em; } #app input.num { width: 3.6em; }
+.err.small { flex-basis: 100%; min-height: 0; margin: 0; font-size: .95em; }
+table.rows { border-collapse: collapse; font-size: .97em; } table.rows th { color: #5b625c; font-weight: 400; text-align: left; } table.rows th, table.rows td { padding: .25em .9em .25em 0; vertical-align: top; }
+table.rows tr + tr td { border-top: 1px solid #eceef0; } table.mt td, table.mt th { padding: .2em .5em; text-align: center; } table.mt td:first-child { border-right: 1px solid #b9bec4; color: #5b625c; }
 .status { color: #5b625c; font-size: .95em; min-height: 1.6em; }
-.cols { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 1.4em; align-items: start; }
+.cols { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 1.4em; align-items: start; }
 .shelf { border: 1px solid #ddd; border-radius: 8px; background: #fff; overflow: hidden; }
 #app .shelf .ob { display: block; width: 100%; text-align: left; border: 0; border-radius: 0; border-bottom: 1px solid #eceef0; padding: .6em .8em; background: #fff; overflow: hidden; }
 #app .shelf .ob.on { background: #e3f4f5; color: #1E1E1E; }
@@ -47,10 +55,13 @@ window.MathJax = {
 .item { display: flex; flex-wrap: wrap; gap: .8em; align-items: center; margin: .3em 0; }
 table.bt { border-collapse: collapse; } table.bt td, table.bt th { padding: .15em .8em; text-align: right; font-weight: 400; }
 table.bt th { color: #5b625c; } table.bt tr.tot td { border-bottom: 1px solid #b9bec4; }
+.nw { white-space: nowrap; }
+.why { margin: 0 0 .5em; }
 .say { margin: .35em 0 0; }
 .note { color: #5b625c; font-size: .92em; }
 #code { width: 100%; height: 12em; margin-top: .8em; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13.5px !important; }
-@media screen and (max-width: 800px) { .cols { grid-template-columns: minmax(0, 1fr); } .page-content { padding: 28px 16px; } }
+@media screen and (max-width: 1050px) { .work { grid-template-columns: minmax(0, 1fr); } }
+@media screen and (max-width: 800px) { .area { grid-template-columns: minmax(0, 1fr); gap: .25em; } .cols { grid-template-columns: minmax(0, 1fr); } .page-content { padding: 28px 16px; } }
 </style>
 </head>
 <body>
@@ -62,24 +73,31 @@ table.bt th { color: #5b625c; } table.bt tr.tot td { border-bottom: 1px solid #b
   <a href="javascript:void(0);" class="icon" onclick="toggleNav()">&#9776;</a>
 </div>
 <div class="page-content">
-  <p class="breadcrumb"><a href="../research.html">Research</a> &rsaquo; <a href="../research-tools.html">Tools</a> &rsaquo; <span>Macaulay2</span></p>
-  <h1>Macaulay2</h1>
+  <p class="breadcrumb"><a href="../research.html">Research</a> &rsaquo; <a href="../research-tools.html">Tools</a> &rsaquo; <span>Algebra calculator</span></p>
+  <h1>Algebra calculator</h1>
   <div id="app">
-    <div class="row newbar" id="newbar"></div>
+    <div class="newbar" id="newbar"></div>
     <div class="row status"><span id="status" aria-live="polite"></span><button id="stop" hidden>Stop</button></div>
     <div class="cols">
-      <div><div class="shelf" id="shelf"></div><button class="link" id="showcode" style="margin-top:.5em">Show as Macaulay2 code</button></div>
+      <div><div class="shelf" id="shelf"></div><button class="link" id="home" style="margin-top:.5em">Examples</button> <button class="link" id="showcode">Show as Macaulay2 code</button></div>
       <div><div class="panel" id="panel"></div><textarea id="code" readonly hidden aria-label="Macaulay2 code"></textarea></div>
     </div>
   </div>
 </div>
 <footer>
   <a href="mailto:fraughn@unm.edu">fraughn@unm.edu</a> &nbsp;|&nbsp; Department of Mathematics and Statistics, University of New Mexico
-  <br><small><a href="https://macaulay2.com">Macaulay2</a> is free software under the GPL. The browser build is by <a href="https://wangyenshu.github.io/Macaulay2-wasm/">Yanshu Wang</a>.</small>
+  <br><small><a href="https://macaulay2.com">Macaulay2</a> is free software under the GPL. The browser build is by <a href="https://github.com/wangyenshu/Macaulay2-wasm">Yanshu Wang</a>. <a href="m2/README.txt">Source and license</a>.</small>
 </footer>
 <script>function toggleNav() { document.getElementById("myTopnav").classList.toggle("responsive"); }</script>
-<script src="m2engine.js"></script>
-<script src="m2objects.js"></script>
-<script src="macaulay2.js"></script>
+<script src="m2engine.js?v=20261228e"></script>
+<script src="m2helpers.js?v=20261228e"></script>
+<script src="groups.js?v=20261228e"></script>
+<script src="galois.js?v=20261228e"></script>
+<script src="objects.js?v=20261228e"></script>
+<script src="objects-groups.js?v=20261228e"></script>
+<script src="objects-rings.js?v=20261228e"></script>
+<script src="objects-modules.js?v=20261228e"></script>
+<script src="objects-geometry.js?v=20261228e"></script>
+<script src="macaulay2.js?v=20261228e"></script>
 </body>
 </html>
