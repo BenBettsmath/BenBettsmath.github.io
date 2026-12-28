@@ -161,5 +161,14 @@ const HELPERS = {
         out = append(out, {subquotient(n, r), p}); Q = subquotient(G, r | n));
     reverse out)`,
   powerFiltration: String.raw`powerFiltration = (M, k) -> (
-    R := ring M; m := ideal vars R; K := coefficientRing R; apply(k, i -> (N := if i == 0 then M else m^i * M; A := presentation N; {N, numRows A - rank sub(sub(A, apply(gens R, x -> x => 0_R)), K)})))`
+    R := ring M; m := ideal vars R; K := coefficientRing R; apply(k, i -> (N := if i == 0 then M else m^i * M; A := presentation N; {N, numRows A - rank sub(sub(A, apply(gens R, x -> x => 0_R)), K)})))`,
+  projectivePicture: String.raw`projectivePicture = (I, k) -> (
+    R := ring I; n := numgens R; v := getSymbol "chart"; S := (coefficientRing R)[v_0..v_(n-2)];
+    J := (map(S, R, insert(k, 1_S, gens S))) I; L := select(minimalPrimes I, P -> dim P > 0); qs := X -> "[" | demark(",", X) | "]";
+    "{\"cone\":" | qs apply(L, P -> "{\"h\":" | toString codim P | ",\"s\":" | qs apply(flatten entries generators P, f -> format toString f) | "}") | ",\"chart\":" | primePicture(S, {J}, {}) | "}")`,
+  imageOfSubmodule: String.raw`imageOfSubmodule = (f, K) -> (
+    M := source f; N := target f; C := ((generators K) // (generators M | relations M))^(toList(0..numgens M - 1));
+    subquotient(generators N * matrix f * C, relations N))`,
+  preimageOfSubmodule: String.raw`preimageOfSubmodule = (f, L) -> (
+    N := target f; Q := subquotient(generators N, relations N | generators L); kernel map(Q, source f, matrix f))`
 };

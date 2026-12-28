@@ -31,7 +31,7 @@ KINDS.ring = {
       { label: 'Group of units', when: o => o.n <= 3000, run: zn(n => ({ t: 'group', g: Groups.units(n) })), tex: '$^{\\times}', say: 'The units under multiplication.' }
     ] },
     { title: 'Compute', when: m2, ops: [
-      { label: 'Dimension', code: 'dim $', say: 'The largest \\(n\\) with a chain of primes \\(P_0 \\subsetneq P_1 \\subsetneq \\cdots \\subsetneq P_n\\) in \\($\\).' },
+      { label: 'Dimension', why: async (d, q, o) => overField(o) || o.type === 'Z' ? chainWhy(d, await q('primeChain ideal(0_$)')) : '', code: 'dim $', say: 'The largest \\(n\\) with a chain of primes \\(P_0 \\subsetneq P_1 \\subsetneq \\cdots \\subsetneq P_n\\) in \\($\\).' },
       { label: 'Hilbert series', when: overField, code: 'hilbertSeries($, Reduce => true)', homog: true, say: 'The sum of \\((\\dim $_d)\\,T^d\\) over all degrees \\(d\\), where \\($_d\\) is the vector space of elements of degree \\(d\\).' },
       { label: 'Nilradical', when: isQuot, code: 'radical ideal(0_$)', as: 'ideal', into: o => o, say: 'All nilpotent elements of \\($\\).' },
       { label: 'Zero divisors', when: isQuot, code: o => `associatedPrimes ${I(o)}`, as: 'ideal', into: o => o.quot.ring, say: o => `An element is a zero divisor in \\($\\) exactly when it is in one of these primes, the associated primes of \\(${nameTex(o.quot.name)}\\).` },
@@ -57,6 +57,7 @@ const ONE = I => `if ${I} == ideal(1_(ring ${I})) then {"1"} else `;
 const pairWhy = (f, g, zero) => `Neither \\(${f}\\) nor \\(${g}\\) is ${zero}, but their product is.`;
 const plusWhy = L => L.map(([c, g]) => `${/^[-+]?[^+\-]*$/.test(c) ? c.replace(/^-/, '-') : `(${c})`} ${c === '1' ? '' : '\\cdot '}`.replace(/^1 $/, '') + `(${g})`).join(' + ').replace(/\+ -/g, '- ');
 const domainWhy = async (q, I) => { const [f, g] = await q(ONE(I) + `zeroDivisorPair ${I}`); return f === '1' ? 'The ideal is the whole ring, so the quotient is the zero ring.' : `${pairWhy(f, g, '\\(0\\)')}`; };
+const chainWhy = (d, L) => L.length === +d.v + 1 ? `A longest chain of primes is \\(${L.join(' \\subsetneq ')}\\).` : '';
 Object.assign(window, { plusWhy });
 const pow = (f, n) => /^[A-Za-z](_\{\d+\})?$/.test(f) ? `${f}^{${n}}` : `(${f})^{${n}}`;
 const times = (f, g) => { if (/^[a-z](_\{\d+\})?$/i.test(f) && /^[a-z](_\{\d+\})?$/i.test(g) && g < f) [f, g] = [g, f]; const w = s => /^[^+\-]*$/.test(s.replace(/^-/, '')) ? s : `(${s})`; return w(f) + (/^[A-Za-z(]/.test(w(g)) && (/\)$/.test(w(f)) || /^\(/.test(w(g)) || f.length + g.length < 3) ? '' : ' \\cdot ') + w(g); };
@@ -106,7 +107,7 @@ KINDS.ideal = {
       { label: 'Regularity', when: isPoly, code: 'regularity comodule $', homog: true, say: 'The number of the last row in the Betti table of \\(%/$\\).' }
     ] },
     { title: 'Measure', when: overField, ops: [
-      { label: 'Dimension', code: 'dim $', say: 'The Krull dimension of \\(%/$\\).' },
+      { label: 'Dimension', why: async (d, q) => chainWhy(d, await q('(L -> select(L, P -> isSubset($, P))) primeChain $')), code: 'dim $', say: 'The Krull dimension of \\(%/$\\).' },
       { label: 'Height', when: isPoly, code: 'codim $', say: 'The smallest height of a prime containing \\($\\), also called the codimension of \\($\\).' },
       { label: 'Regular sequence', code: 'maximalRegularSequence $', as: 'polynomial', say: 'A longest possible sequence \\(f_1, \\dots, f_r\\) in \\($\\) where each \\(f_i\\) is a nonzerodivisor on \\(%/(f_1, \\dots, f_{i-1})\\). All maximal ones in \\($\\) have the same length.' },
       { label: 'Grade', code: 'grade $', say: 'The length of a maximal regular sequence in \\($\\). It is at most the height of \\($\\), with equality when \\(%\\) is Cohen–Macaulay. We find it as the smallest \\(i\\) with \\(\\operatorname{Ext}^i(%/$, %) \\neq 0\\).' },
@@ -223,7 +224,8 @@ KINDS.field = {
 
 // ---------- ring map ----------
 KINDS.ringmap = {
-  label: 'Ring map', names: 'fghpqu', main: ['Kernel', 'Is it injective?', 'Closure of the image'], sep: ':', tex: o => `${nameTex(o.ring.name)} \\to ${nameTex(o.to.name)}`,
+  label: 'Ring map', names: 'fghpqu', main: ['Kernel', 'Is it injective?', 'Closure of the image'],
+  map: (o, ask) => { const S = ask('ker', `kernel ${o.v}`); if (S.error) return S; if (!S.v) return { wait: true }; const R = nameTex(o.ring.name), f = nameTex(o.name), g = gensTex(S.v.g); return { A: { tex: R }, B: { tex: nameTex(o.to.name) }, K: { tex: g === '(0)' ? '0' : `\\ker ${f}`, small: g === '(0)' ? '' : g }, I: { tex: `\\operatorname{im} ${f}`, small: g === '(0)' ? `\\cong ${R}` : `\\cong ${R}/\\ker ${f}` } }; }, sep: ':', tex: o => `${nameTex(o.ring.name)} \\to ${nameTex(o.to.name)}`,
   detail: o => o.data && o.data.g ? o.ring.vars.map((x, i) => `${varsTex([x])} \\mapsto ${o.data.g[i]}`).join(',\\ ') : '',
   ways: [ { label: 'Images of variables', fields: [object('R', 'From', 'ring', { ok: R => R.vars && R.vars.length > 0 }), object('S', 'To', 'ring', { ok: R => R.vars && R.vars.length > 0, autos: [auto.Qx, auto.Qxy] }), text('im', f => f.R ? `Images of ${f.R.vars.map(x => x.replace('_', '')).join(', ')}` : 'Images of the variables', '', 'like x^2, x^3')],
     make: f => { const L = listIn(f.S, f.im); if (L.length !== f.R.vars.length) throw new Bad(`Enter ${plural(f.R.vars.length, 'image')}, one for each variable, separated by commas.`); return { def: `${use(f.S)}map(${f.S.v}, ${f.R.v}, {${L.join(', ')}})`, ring: f.R, to: f.S, post: 'if not isWellDefined o@ then error "no ring map has these images, because a relation in the first ring is not sent to 0"' }; } } ],

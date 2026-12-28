@@ -58,18 +58,27 @@ function surface(f, R, N) {
 const grad = (f, p, h) => [0, 1, 2].map(i => { const a = [...p], b = [...p]; a[i] += h; b[i] -= h; return (f(...a) - f(...b)) / (2 * h); });
 // where all of F vanish, as segments: the zeros of a second function on the surface of the first
 function curve(F, R, N) {
-  const near = (f, p) => Math.abs(f(...p)) <= .6 * (2 * R / N) * (len(grad(f, p, 1e-4)) + 1e-9) + 1e-9;
+  const cell = 2 * R / N;
+  // Newton's method for all of F at once, with the smallest step each time. null when p is not near a common zero
+  const onto = p => {
+    let q = p; for (let t = 0; t < 12; t++) {
+      const v = F.map(f => f(...q)), J = F.map(f => grad(f, q, 1e-5)), s = J.map(g => len(g) || 1), M = [0, 1, 2].map(i => [0, 1, 2].map(j => J.reduce((a, g, k) => a + g[i] * g[j] / s[k] ** 2, i === j ? 1e-7 : 0))), b = [0, 1, 2].map(i => -J.reduce((a, g, k) => a + g[i] * v[k] / s[k] ** 2, 0));
+      const c = [cross(M[1], M[2]), cross(M[2], M[0]), cross(M[0], M[1])], D = M[0].reduce((a, x, i) => a + x * c[0][i], 0); if (!D) return null; const d = [0, 1, 2].map(i => (c[0][i] * b[0] + c[1][i] * b[1] + c[2][i] * b[2]) / D), l = len(d); q = q.map((x, i) => x + d[i] * Math.min(1, cell / (l || 1))); if (l < 1e-9) break;
+    }
+    return len(sub(q, p)) < 2.5 * cell && F.every(f => Math.abs(f(...q)) < 1e-7 * (1 + len(grad(f, q, 1e-5)))) ? q : null;
+  };
+  const near = (f, p) => Math.abs(f(...p)) <= .6 * (2 * R / N) * (len(grad(f, p, 1e-4)) + cell) + 1e-9;
   for (let a = 0; a < F.length; a++) for (let b = 0; b < F.length; b++) {
     if (a === b) continue; const out = [], rest = F.filter((_, i) => i !== a && i !== b);
     for (const T of surface(F[a], R, N)) { const v = T.map(p => F[b](...p) || 1e-13), S = []; for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; if (v[i] > 0 !== v[j] > 0) { const s = v[i] / (v[i] - v[j]); S.push(T[i].map((x, l) => x + (T[j][l] - x) * s)); } } if (S.length === 2 && rest.every(f => near(f, S[0].map((x, l) => (x + S[1][l]) / 2)))) out.push(S); }
-    if (out.length > 3) return out;
+    const good = out.map(S => S.map(onto)).filter(S => S[0] && S[1] && len(sub(S[0], S[1])) < 2.5 * cell && len(sub(S[0], S[1])) > 1e-7); if (good.length > 3) return good;
   }
   return [];
 }
 
 // spec as in pictures.js, for three variables. reader and points come from there
-function primes(spec, { vars, on, reader, points, color }) {
-  const names = vars.map(v => v.replace('_', '')), pts = spec.p.filter(p => p.h === 3).map(p => [p, p.pts = p.pts || points(p, vars)]), R = Math.min(40, Math.max(2.4, 1.3 * Math.max(0, ...pts.flatMap(x => x[1]).flat().map(Math.abs)))), S = new Scene(.66 / R);
+function primes(spec, { vars, on, reader, points, color, names = vars.map(v => v.replace('_', '')) }) {
+  const pts = spec.p.filter(p => p.h === 3).map(p => [p, p.pts = p.pts || points(p, vars)]), R = Math.min(40, Math.max(2.4, 1.3 * Math.max(0, ...pts.flatMap(x => x[1]).flat().map(Math.abs)))), S = new Scene(.66 / R);
   const shown = spec.p.filter(p => p.h === 1), many = spec.p.some(p => p.h > 1) || shown.length > 1; S.axes(R, names);
   for (const p of shown) { const f = reader(p.s[0], vars), key = 'm' + R; p[key] = p[key] || surface(f, R, 34).map(T => [T, T.map(q => unit(grad(f, q, 1e-3)))]); const c = rgb(color(p.d)); for (const [T, n] of p[key]) S.tri(T, n, c, on ? (p === on ? .85 : .16) : many ? .5 : 1); }
   for (const p of spec.p.filter(p => p.h === 2)) { const F = p.s.map(s => reader(s, vars)), key = 'm' + R; p[key] = p[key] || curve(F, R, 30); p.none = !p[key].length; const c = rgb(color(p.d)); for (const [a, b] of p[key]) S.tube(a, b, R * (p === on ? .028 : .017), c, 5); }
@@ -85,15 +94,46 @@ function fibers(spec, { vars, on, segments, R, color }) {
   return S.show('The dimension of the fiber as a height over the plane');
 }
 // the monomials not in a monomial ideal in three variables, as unit cubes
-function staircase(gens, names, shown) {
+function staircase(gens, names, shown, B, colors) {
   const D = Math.min(12, Math.max(...gens.flat()) + 1), S = new Scene(1.12 / D), out = (a, b, c) => a >= 0 && b >= 0 && c >= 0 && a < D && b < D && c < D && !gens.some(g => g[0] <= a && g[1] <= b && g[2] <= c), C = ['#8fd0d6', '#2f9ba6', '#c9e8ea'].map(rgb), m = D * .42, q = (a, b, c) => [a - m, b - m, c - m];
   const edge = (p, r) => S.tube(p, r, D * .0035, rgb('#1f6a72'), 4);
   for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) for (let c = 0; c < D; c++) { if (!out(a, b, c)) continue;
     const F = [[[1, 0, 0], [q(a + 1, b, c), q(a + 1, b + 1, c), q(a + 1, b + 1, c + 1), q(a + 1, b, c + 1)], 0], [[0, 1, 0], [q(a, b + 1, c), q(a + 1, b + 1, c), q(a + 1, b + 1, c + 1), q(a, b + 1, c + 1)], 1], [[0, 0, 1], [q(a, b, c + 1), q(a + 1, b, c + 1), q(a + 1, b + 1, c + 1), q(a, b + 1, c + 1)], 2]];
     for (const [n, P, k] of F) if (!out(a + n[0], b + n[1], c + n[2])) { S.quad(P, [0, 0, 0], C[k]); for (let i = 0; i < 4; i++) edge(P[i], P[(i + 1) % 4]); } }
   [0, 1, 2].forEach(i => { const p = [0, 0, 0], r = [0, 0, 0]; r[i] = D + .5; S.tube(q(...p), q(...r), D * .005, rgb('#7d858a'), 4); r[i] = D + .95; S.text(q(...r), names[i], { italic: true }); });
+  if (B) for (const i of [2, 3]) for (const [b] of B[i] || []) S.ball(q(...b), D * .021, rgb(colors[i]));
   gens.forEach((g, i) => { S.ball(q(...g), D * .021, rgb('#BA0C2F')); if (gens.length < 9) S.text(q(...g), shown[i], { color: '#BA0C2F', off: true }); }); if (view.stairs !== true) { view = { a: Math.PI + .78, b: .6, stairs: true }; } return S.show('The staircase of the ideal: a cube for each monomial that is not in it');
 }
+// z = f(x, y)
+function graph(f, { R, names, zero }) {
+  const N = 72, V = [], all = []; for (let i = 0; i <= N; i++) { V.push([]); for (let j = 0; j <= N; j++) { const z = f(-R + 2 * R * i / N, -R + 2 * R * j / N); V[i].push(z); all.push(Math.abs(z)); } } all.sort((a, b) => a - b); const top = all[Math.floor(all.length * .85)] || 1, k = R * .8 / top, S = new Scene(.62 / R), P = (i, j) => [-R + 2 * R * i / N, -R + 2 * R * j / N, V[i][j] * k], lim = R * 1.02;
+  const nor = (i, j) => { const h = 2 * R / N, a = V[Math.min(N, i + 1)][j] - V[Math.max(0, i - 1)][j], b = V[i][Math.min(N, j + 1)] - V[i][Math.max(0, j - 1)]; return unit([-a * k / (2 * h), -b * k / (2 * h), 1]); }, c = rgb('#1295a3');
+  const clip = T => { // the part of a triangle with |z| at most lim
+    let Q = T; for (const s of [1, -1]) { const out = []; Q.forEach((p, i) => { const q = Q[(i + 1) % Q.length], a = lim - s * p[0][2], b = lim - s * q[0][2]; if (a >= 0) out.push(p); if (a * b < 0) { const t = a / (a - b); out.push([p[0].map((x, l) => x + (q[0][l] - x) * t), p[1].map((x, l) => x + (q[1][l] - x) * t)]); } }); Q = out; if (Q.length < 3) return; } for (let i = 1; i + 1 < Q.length; i++) S.tri([Q[0][0], Q[i][0], Q[i + 1][0]], [Q[0][1], Q[i][1], Q[i + 1][1]], c); };
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const q = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([a, b]) => [P(a, b), nor(a, b)]); clip([q[0], q[1], q[2]]); clip([q[0], q[2], q[3]]); }
+  S.axes(R, [...names, 'f']); const g = rgb('#9aa1a6'); S.quad([[-R, -R, 0], [R, -R, 0], [R, R, 0], [-R, R, 0]], [0, 0, 1], g, .25); for (const [a, b] of zero) S.tube([...a, 0], [...b, 0], R * .014, rgb('#BA0C2F'), 5);
+  const v = (() => { const p = 10 ** Math.floor(Math.log10(top)), m = top / p; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p; })(); for (const s of [v, -v]) S.text([0, 0, s * k], String(+s.toPrecision(2)).replace('-', '−'), { color: '#5b625c', side: true }); return S.show('The graph of the polynomial over the plane, with its zeros marked');
+}
+// the unit cube and its image, with the real eigenlines and eigenplanes
+function matrix3(A, E) {
+  const at = v => A.map(r => r[0] * v[0] + r[1] * v[1] + r[2] * v[2]), C = [0, 1].flatMap(a => [0, 1].flatMap(b => [0, 1].map(c => [a, b, c]))), R = Math.max(1.6, 1.15 * Math.max(...C.map(at).flat().map(Math.abs))), S = new Scene(.72 / R), W = [[0, 1, 3, 2], [4, 5, 7, 6], [0, 1, 5, 4], [2, 3, 7, 6], [0, 2, 6, 4], [1, 3, 7, 5]]; S.axes(R, ['', '', '']); const P = C.map(at);
+  for (const w of W) { const Q = w.map(i => P[i]), n = cross(sub(Q[1], Q[0]), sub(Q[3], Q[0])); if (len(n) > 1e-9) S.quad(Q, unit(n), rgb('#1295a3'), .35); for (let i = 0; i < 4; i++) { const a = w[i], b = w[(i + 1) % 4]; if (len(sub(P[a], P[b])) > 1e-9) S.tube(P[a], P[b], R * .006, rgb('#005f68'), 4); S.tube(C[a], C[b], R * .004, rgb('#9aa1a6'), 4); } }
+  [[1, 0, 0], [0, 1, 0], [0, 0, 1]].forEach(e => { const q = at(e); if (len(q) > 1e-9) { S.tube([0, 0, 0], q, R * .014, rgb('#005f68'), 6); S.ball(q, R * .03, rgb('#005f68')); } });
+  for (const e of E) if (e.v) { const m = e.v.map(x => x * R); S.tube(m.map(x => -x), m, R * .011, rgb('#BA0C2F'), 5); } else plate(S, e.normal, R * .9, '#BA0C2F', .22); return S.show('The unit cube and its image under the matrix');
+}
+function plate(S, n, R, c, alpha) { const u = unit(cross(n, Math.abs(n[2]) < .9 ? [0, 0, 1] : [1, 0, 0])), v = cross(n, u), p = (a, b) => u.map((x, i) => R * (a * x + b * v[i])); S.quad([p(-1, -1), p(1, -1), p(1, 1), p(-1, 1)], unit(n), rgb(c), alpha); }
+function subspaces(L) {
+  const R = 1, S = new Scene(.72); S.axes(R, ['', '', '']); for (const s of L) { const c = s.on ? '#1295a3' : '#aab0b4'; if (s.b.length === 1) { const v = unit(s.b[0]); S.tube(v.map(x => -x), v, .016, rgb(c)); } if (s.b.length === 2) plate(S, unit(cross(s.b[0], s.b[1])), R, c, s.on ? .5 : .3); if (s.b.length === 3 && s.on) for (const n of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) for (const t of [-.8, .8]) { const u = n.map(x => x ? 0 : .8), a = u.findIndex(x => x), b = u.findIndex((x, i) => x && i !== a), p = (x, y) => { const q = n.map(z => z * t); q[a] = x * .8; q[b] = y * .8; return q; }; S.quad([p(-1, -1), p(1, -1), p(1, 1), p(-1, 1)], n, rgb(c), .15); } }
+  S.ball([0, 0, 0], .035, rgb('#5b625c')); return S.show('The subspaces of three dimensional space');
+}
+// the projective plane as a sphere, where opposite points are the same point
+function sphere(cone, { vars, reader }) {
+  const S = new Scene(.8), c = rgb('#1295a3'), g = rgb('#aab0b4'), k = 28, at = (i, j) => { const s = Math.PI * i / k, t = 2 * Math.PI * j / k; return [Math.sin(s) * Math.cos(t), Math.sin(s) * Math.sin(t), Math.cos(s)]; };
+  for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { const Q = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]; S.tri([Q[0], Q[1], Q[2]], [Q[0], Q[1], Q[2]], g, .3); S.tri([Q[0], Q[2], Q[3]], [Q[0], Q[2], Q[3]], g, .3); } for (let j = 0; j < 60; j++) { const a = j * Math.PI / 30, b = (j + 1) * Math.PI / 30; S.tube([Math.cos(a), Math.sin(a), 0], [Math.cos(b), Math.sin(b), 0], .006, rgb('#7d858a'), 4); }
+  const ball = (x, y, z) => x * x + y * y + z * z - 1; for (const p of cone) { const F = p.s.map(s => reader(s, vars)); if (p.h === 1) { p.arc = p.arc || curve([ball, F[0]], 1.06, 44); for (const [a, b] of p.arc) S.tube(a, b, .014, c, 5); } if (p.h === 2) { p.ray = p.ray || curve(F, 1.06, 24).filter(([a, b]) => (len(a) - 1) * (len(b) - 1) <= 0).map(([a]) => unit(a)); for (const q of p.ray) S.ball(q, .035, c); } }
+  [0, 1, 2].forEach(i => { const e = [0, 0, 0]; e[i] = 1.12; S.text(e, vars[i].replace('_', ''), { italic: true }); }); return S.show('The projective plane as a sphere with opposite points identified');
+}
+function lattice(L, p, names, color) { const m = (p - 1) / 2, S = new Scene(1.05 / p), P = v => v.map(x => x - m); for (const [v, d] of L) S.ball(P(v), d > 0 ? .2 : .06, rgb(d > 0 ? color(d) : '#b9bfc3'), d > 0 ? 8 : 4); [0, 1, 2].forEach(i => { const q = [0, 0, 0]; q[i] = p - .3; S.tube(P([0, 0, 0]), P(q), .025, rgb('#9aa1a6'), 4); q[i] = p; S.text(P(q), names[i], { italic: true }); }); return S.show('All points with coordinates in the field'); }
 const usual = () => { if (view.stairs) view = { a: -0.65, b: 0.42 }; };
-return { primes: (...a) => { usual(); return primes(...a); }, fibers: (...a) => { usual(); return fibers(...a); }, staircase, render };
+return { primes: (...a) => { usual(); return primes(...a); }, fibers: (...a) => { usual(); return fibers(...a); }, staircase, render, ...Object.fromEntries(Object.entries({ graph, matrix3, subspaces, sphere, lattice }).map(([k, f]) => [k, (...a) => { usual(); return f(...a); }])) };
 })();

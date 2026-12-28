@@ -136,6 +136,48 @@ KINDS.module = {
 };
 KINDS.module.groups[0].ops = KINDS.module.groups[0].ops.filter(x => !x.off);
 
+// a map of modules M -> N, from the images of the generators. src and tgt are the modules
+const gensOf = o => o.data.t === 'free' ? o.data.d.length : o.data.g ? o.data.g.c : o.data.r.r, within = (x, M) => { while (x.inside) { x = x.inside; if (x === M) return true; } return false; };
+const mapOf = (M, N, def, more = {}) => ({ def, ring: M.ring, src: M, tgt: N, uses: [M, N], post: 'if not isWellDefined o@ then error "no map has these images, because a relation of the first module is not sent to 0"', ...more });
+const sameRing = (M, N) => { if (M.ring !== N.ring) throw new Bad('The two modules should be over the same ring.'); };
+KINDS.modmap = {
+  label: 'Module map', names: 'fghpqu', sep: ':', tex: o => `${nameTex(o.src.name)} \\to ${nameTex(o.tgt.name)}`, detail: o => o.data ? matrixTex(o.data) : '', main: ['Is it injective?', 'Is it surjective?', 'Kernel', 'Cokernel'],
+  about: { code: o => `{toString(kernel ${o.v} == 0), toString(coker ${o.v} == 0), toString(${o.v} == 0)}`, say: ([i, s, z]) => z === 'true' ? 'The zero map.' : i === 'true' && s === 'true' ? 'It is an isomorphism.' : `It is ${i === 'true' ? '' : 'not '}injective ${i === s ? 'and' : 'but'} ${s === 'true' ? '' : 'not '}surjective.` },
+  map: (o, ask) => { const S = ask('seq', `{prune kernel ${o.v}, prune image ${o.v}, prune coker ${o.v}}`); if (S.error) return S; if (!S.v) return { wait: true }; const f = nameTex(o.name), R = nameTex(o.ring.name), [k, i, c] = S.v.l, zero = d => d.t === 'free' && !d.d.length, t = d => /pmatrix/.test(moduleTex(d, R)) ? '' : moduleTex(d, R), iso = d => t(d) ? '\\cong ' + t(d) : '';
+    return { A: { tex: nameTex(o.src.name), go: () => showObject(o.src) }, B: { tex: nameTex(o.tgt.name), go: () => showObject(o.tgt) }, K: zero(k) ? { tex: '0' } : { tex: `\\ker ${f}`, small: iso(k), go: () => showObject(submodule(o.src, `kernel ${o.v}`, `\\ker ${f}`)) }, I: zero(i) ? { tex: '0' } : { tex: `\\operatorname{im} ${f}`, small: iso(i), go: () => showObject(submodule(o.tgt, `image ${o.v}`, `\\operatorname{im} ${f}`)) }, coker: zero(c) ? '0' : `\\operatorname{coker} ${f} ${iso(c)}` }; },
+  ways: [
+    { label: 'Images of the generators', fields: [object('M', 'From', 'module', { ok: alg }), object('N', 'To', 'module', { ok: alg }), area('im', f => f.M && f.N ? `One image per line, ${plural(gensOf(f.M), 'line')} with ${plural(gensOf(f.N), 'coefficient')} each` : 'One image per line', 'x')], make: f => { sameRing(f.M, f.N); const L = rows(f.im, letters(f.M.ring)), m = gensOf(f.M), n = gensOf(f.N); if (L.length !== m || L[0].length !== n) throw new Bad(`\\(${nameTex(f.M.name)}\\) has ${plural(m, 'generator')} and \\(${nameTex(f.N.name)}\\) has ${plural(n, 'generator')}, so enter ${plural(m, 'line')} with ${plural(n, 'coefficient')} each.`); return mapOf(f.M, f.N, `${use(f.M.ring)}map(${f.N.v}, ${f.M.v}, transpose ${matrixIn(f.M.ring, f.im)})`); } },
+    { label: 'Multiplication by an element', fields: [object('M', 'On', 'module', { ok: alg }), text('a', 'Element', 'x')], make: f => mapOf(f.M, f.M, `${use(f.M.ring)}(${elementOf(f.M.ring, f.a)}) * id_(${f.M.v})`) },
+    { label: 'A generator of Hom', fields: [object('M', 'From', 'module', { ok: alg }), object('N', 'To', 'module', { ok: alg }), text('n', 'Which generator', '1')], make: f => { sameRing(f.M, f.N); const n = whole(f.n, 1, 500, 'The number'); return mapOf(f.M, f.N, `homomorphism (Hom(${f.M.v}, ${f.N.v}))_{${n - 1}}`, { pre: `if numgens Hom(${f.M.v}, ${f.N.v}) < ${n} then error("Hom has only " | toString numgens Hom(${f.M.v}, ${f.N.v}) | " generators here")` }); } }
+  ],
+  groups: [
+    { title: 'Compute', ops: [
+      { label: 'Kernel', inside: o => o.src, code: 'kernel $', tex: '\\ker $', say: 'The elements sent to \\(0\\).' },
+      { label: 'Image', inside: o => o.tgt, code: 'image $', tex: '\\operatorname{im} $', say: 'All values of \\($\\).' },
+      { label: 'Cokernel', code: 'prune coker $', tex: '\\operatorname{coker} $', say: 'The second module modulo the image.' }
+    ] },
+    { title: 'Is it', ops: [
+      { label: 'injective?', why: async (yes, q) => { if (yes) return 'Its kernel is \\(0\\).'; const L = await q('flatten entries (generators kernel $)_{0}'); return `\\((${L.join(',\\ ')})\\) is in the kernel and is not \\(0\\), in the coordinates of the ambient free module.`; }, code: 'kernel $ == 0', say: 'It is injective exactly when its kernel is \\(0\\).' },
+      { label: 'surjective?', why: async (yes, q) => yes ? 'Its cokernel is \\(0\\).' : `Its cokernel is \\(${(await q('{prune coker $}'))[0]}\\).`, code: 'coker $ == 0', say: 'It is surjective exactly when its cokernel is \\(0\\).' }
+    ] },
+    { title: 'Value at', input: input(o => 'like ' + ['1', ...Array(Math.max(0, gensOf(o.src) - 1)).fill('0')].join(', '), (o, s) => { const L = rows(s, letters(o.ring)); if (L.length !== 1 || L[0].length !== gensOf(o.src)) throw new Bad(`Enter ${plural(gensOf(o.src), 'coefficient')}, separated by commas.`); return `transpose ${matrixIn(o.ring, s)}`; }), ops: [ { label: 'Evaluate', code: 'matrix $ * (~)', tex: '$(~)', say: 'Its coefficients on the generators of the second module.' } ] },
+    { title: 'With a submodule of the first module', other: { kinds: ['module'], match: (x, o) => within(x, o.src) }, ops: [ { label: 'Its image', quick: true, inside: o => o.tgt, code: 'imageOfSubmodule($, #)', tex: '$(#)', say: 'All values of \\($\\) on \\(#\\).' } ] },
+    { title: 'With a submodule of the second module', other: { kinds: ['module'], match: (x, o) => within(x, o.tgt) }, ops: [ { label: 'Its preimage', quick: true, inside: o => o.src, code: 'preimageOfSubmodule($, #)', tex: '$^{-1}(#)', say: 'The elements sent into \\(#\\).' } ] },
+    { title: 'Followed by another map', other: { kinds: ['modmap'], match: (x, o) => x.src === o.tgt }, ops: [
+      { label: 'Composite', make: (o, add, ask, { other: g }) => add('modmap', mapOf(o.src, g.tgt, `${g.v} * ${o.v}`, { from: `${nameTex(g.name)} \\circ ${nameTex(o.name)}` })) },
+      { label: 'Exact there?', why: async (yes, q) => { const [z] = await q('{toString(# * $ == 0)}'); if (z === 'false') return 'The composite is not \\(0\\).'; return yes ? 'The kernel of the second map is the image of the first.' : `The kernel modulo the image is \\(${(await q('{prune homology(#, $)}'))[0]}\\), which is not \\(0\\).`; }, code: '# * $ == 0 and homology(#, $) == 0', tex: '\\operatorname{im} $ = \\ker #\\,?', say: 'The sequence is exact there when the image of the first map is the kernel of the second.' }
+    ] },
+    { title: 'Apply a functor of a module', other: { kinds: ['module'] }, ops: [
+      { label: 'Tensor with it', make: (o, add, ask, { other: P }) => functor(o, add, x => `${x} ** ${P.v}`, `${o.v} ** ${P.v}`, x => `${x} \\otimes ${nameTex(P.name)}`) },
+      { label: 'Hom from it', make: (o, add, ask, { other: P }) => functor(o, add, x => `Hom(${P.v}, ${x})`, `Hom(${P.v}, ${o.v})`, x => `\\operatorname{Hom}(${nameTex(P.name)}, ${x})`) },
+      { label: 'Hom into it', make: (o, add, ask, { other: P }) => functor(o, add, x => `Hom(${x}, ${P.v})`, `Hom(${o.v}, ${P.v})`, x => `\\operatorname{Hom}(${x}, ${nameTex(P.name)})`, true) }
+    ] }
+  ]
+};
+// the two modules and the map after applying a functor. The modules are the source and target that Macaulay2 gives the new map
+const functor = (o, add, F, f, tex, contra) => { const old = d => objects().find(x => x.kind === 'module' && x.def === d && !x.error), mod = (which, x) => { const d = `${which}(${f})`; return old(d) || add('module', { def: d, ring: o.ring, from: tex(nameTex(x.name)) }); }, M = mod('source', contra ? o.tgt : o.src), N = o.src === o.tgt && !contra ? mod('target', o.tgt) : mod('target', contra ? o.src : o.tgt); return add('modmap', mapOf(M, N, `map(${N.v}, ${M.v}, matrix(${f}))`, { from: tex(nameTex(o.name)) })); };
+const submodule = (M, def, from) => objects().find(x => x.kind === 'module' && x.def === def && !x.error) || submoduleObject(M, def, from);
+
 KINDS.complex = {
   label: 'Complex', names: 'CDFGEK', main: ['Homology', 'Betti table', 'Minimize', 'Dual'], view: true,
   short: o => o.data && o.data.mods.length < 9 && o.data.maps.every(m => m) ? o.data.mods.map(m => m.t === 'free' ? (m.d.length ? `${nameTex(o.ring.name)}^{${m.d.length}}` : '0') : '\\cdot').join(' \\leftarrow ') : '\\cdots',
@@ -160,9 +202,10 @@ KINDS.complex = {
     { title: 'With a module', other: { kinds: ['module'] }, ops: [ { label: 'Tensor with it', code: '(C -> apply(toList((concentration C)#0 .. (concentration C)#1), i -> (i, prune HH_i C))) ($ ** #)', show: 'homology', tex: 'H($ \\otimes #)', say: 'The homology after tensoring. When \\($\\) is a free resolution, this is \\(\\operatorname{Tor}\\).' } ] }
   ]
 };
-AREAS.push({ label: 'Linear algebra and modules', kinds: ['matrix', 'vec', 'module', 'complex'] });
+AREAS.push({ label: 'Linear algebra and modules', kinds: ['matrix', 'vec', 'module', 'modmap', 'complex'] });
 EXAMPLES.push(
   { label: 'Fibers of a module', make: (add, run, views) => { views.module = 'primes'; const r = add('ring', auto.Qxy.make()), m = add('module', { def: `use ${r.v}; coker matrix(${r.v}, {{x, 0}, {0, y}})`, ring: r }); run(m, ''); } },
+  { label: 'Kernel and image of a module map', make: (add, run) => { const r = add('ring', auto.Qxy.make()), m = add('module', { def: `${r.v}^2`, ring: r }), n = add('module', { def: `${r.v}^1`, ring: r }), f = add('modmap', mapOf(m, n, `use ${r.v}; map(${n.v}, ${m.v}, transpose matrix(${r.v}, {{x}, {y}}))`)); run(f, ''); } },
   { label: 'Abelian group from relations', make: (add, run) => { const z = add('ring', auto.Z.make()), m = add('module', { def: `coker matrix(${z.v}, {{4, 0, 2}, {0, 6, 2}, {0, 0, 0}})`, ring: z }); run(m, 'Invariant factors'); } },
   { label: 'Canonical forms of a matrix', make: (add, run) => { const q = add('field', auto.Q.make()), a = add('matrix', { def: `matrix(${q.v}, {{2, 1, 0}, {0, 2, 0}, {0, 0, 3}})`, ring: q }); run.later(a, ['Jordan form', 'Rational canonical form', 'Invariant factors']); } });
 })();

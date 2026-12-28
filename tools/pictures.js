@@ -59,6 +59,7 @@ function curve(f, R, N = 150) {
   return any ? d : '';
 }
 const step = R => R <= 6 ? 1 : R <= 12 ? 2 : R <= 30 ? 5 : R <= 60 ? 10 : Math.ceil(R / 50) * 10;
+const nice = v => { const p = 10 ** Math.floor(Math.log10(v)), m = v / p; return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p; };
 function frame(R, names, label) {
   const S = svg('svg', { viewBox: '0 0 420 420', role: 'img', class: 'plane', 'aria-label': label }), px = v => 210 + v * 200 / R, s = step(R);
   svg('rect', { x: 10, y: 10, width: 400, height: 400, fill: '#fff' }, S); const back = svg('g', {}, S), ax = svg('g', { stroke: '#d5d9dc', 'stroke-width': 1 }, S);
@@ -73,8 +74,8 @@ const size = L => Math.min(60, Math.max(3.2, 1.25 * Math.max(0, ...L.flat().map(
 
 // spec: { p: primes, c: chain of ideals, b: generators of the ideal of the ring }, as primePicture gives it.
 // opts: { vars, on: the chosen prime, spot: the chosen point, count: write the dimensions, click(point) }
-function plane(spec, { vars, on, spot, count, click }) {
-  const names = vars.map(v => v.replace(/_/, '')), pts = spec.p.filter(p => p.h === 2).map(p => [p, p.pts = p.pts || realPoints(p, vars)]), R = size(pts.flatMap(x => x[1]).concat(spot ? [spot] : []));
+function plane(spec, { vars, on, spot, count, click, names = vars.map(v => v.replace(/_/, '')) }) {
+  const pts = spec.p.filter(p => p.h === 2).map(p => [p, p.pts = p.pts || realPoints(p, vars)]), R = size(pts.flatMap(x => x[1]).concat(spot ? [spot] : []));
   const { S, back, px, py } = frame(R, names, 'The real points of the primes. The diagram below lists the primes.'), zero = spec.p.find(p => p.s.every(s => s === '0'));
   if (zero && (zero.d || zero === on)) svg('rect', { x: 10, y: 10, width: 400, height: 400, fill: zero.d ? color(zero.d) : '#8b9298', opacity: zero === on ? .3 : .16 }, back);
   if (zero && zero.d && count) label(S, 22, 396, zero.d);
@@ -91,14 +92,73 @@ function plane(spec, { vars, on, spot, count, click }) {
 }
 // the curve of a prime as segments in the coordinates of the plane, for the 3D picture
 const segments = (p, vars, R) => (p.s.length === 1 ? curve(reader(p.s[0], vars), R, 70) : '').split('M').filter(Boolean).map(s => s.split('L').map(q => { const [x, y] = q.split(',').map(Number); return [(x - 210) * R / 200, (210 - y) * R / 200]; }));
-const space = (spec, vars, on) => Space.primes(spec, { vars, on, reader, points: realPoints, color });
+const space = (spec, vars, on, names) => Space.primes(spec, { vars, on, names, reader, points: realPoints, color });
+// y = f(x), with the real roots marked
+function graph(text, x0, roots) {
+  const f = reader(text, [x0]), real = roots.filter(z => Math.abs(z[1]) < 1e-6 * (1 + Math.abs(z[0]))).map(z => z[0]), X = Math.max(1.6, 1.4 * Math.max(0, ...roots.map(z => Math.abs(z[0])))), S = svg('svg', { viewBox: '0 0 420 420', role: 'img', class: 'plane', 'aria-label': 'The graph of the polynomial' }), px = x => 210 + x * 200 / X;
+  const V = Array.from({ length: 401 }, (_, i) => { const x = -X + X * i / 200; return [x, f(x)]; }), Y = 1.2 * Math.max(1e-9, ...V.filter(p => Math.abs(p[0]) <= .82 * X).map(p => Math.abs(p[1]))), py = y => 210 - y * 200 / Y;
+  svg('rect', { x: 10, y: 10, width: 400, height: 400, fill: '#fff' }, S); svg('path', { d: 'M10 210H410M210 10V410', stroke: '#c5cacf', fill: 'none' }, S); const t = { 'font-size': 12, fill: '#7d858a' }, n = v => String(+v.toPrecision(3)).replace('-', '−');
+  const sx = nice(X / 3.5), sy = nice(Y / 3.5); for (let k = 1; k * sx < X * .97; k++) for (const v of [k * sx, -k * sx]) { svg('path', { d: `M${px(v)} 206V214`, stroke: '#c5cacf' }, S); svg('text', { x: px(v), y: 228, 'text-anchor': 'middle', ...t }, S, n(v)); }
+  for (let k = 1; k * sy < Y * .97; k++) for (const v of [k * sy, -k * sy]) { svg('path', { d: `M206 ${py(v)}H214`, stroke: '#c5cacf' }, S); svg('text', { x: 200, y: py(v) + 4, 'text-anchor': 'end', ...t }, S, n(v)); }
+  let d = '', pen = false; for (const [x, y] of V) { if (Math.abs(y) > 1.05 * Y) { if (pen) d += `L${px(x).toFixed(1)} ${(y > 0 ? 0 : 420)}`; pen = false; continue; } d += `${pen ? 'L' : 'M'}${px(x).toFixed(1)} ${py(y).toFixed(1)}`; pen = true; }
+  const id = 'g' + Math.random().toString(36).slice(2); const c = svg('clipPath', { id }, S); svg('rect', { x: 10, y: 10, width: 400, height: 400 }, c); svg('path', { d, fill: 'none', stroke: '#1295a3', 'stroke-width': 3, 'stroke-linejoin': 'round', 'clip-path': `url(#${id})` }, S);
+  svg('text', { x: 404, y: 202, 'font-size': 15, 'text-anchor': 'end', fill: '#5b625c', 'font-style': 'italic' }, S, x0.replace('_', '')); real.forEach(r => dot(S, px(r), 210, 3, false)); return S;
+}
+// z = f(x, y), with the curve f = 0 on it
+const surface = (text, vars) => { const f = reader(text, vars), R = 2.4, p = { s: [text] }; return Space.graph(f, { R, names: vars.map(v => v.replace('_', '')), zero: /[A-Za-z]/.test(text) ? segments(p, vars, R) : [] }); };
+// a 2 by 2 matrix: the image of the grid, of the unit square, and the real eigenlines
+function matrix2(A) {
+  const R = Math.min(60, Math.max(2.4, 1.35 * Math.max(...A.flat().map(Math.abs), Math.abs(A[0][0] + A[0][1]), Math.abs(A[1][0] + A[1][1])))), { S, back, px, py } = frame(R, ['', ''], 'The image of the unit square and of the grid under the matrix'), at = (x, y) => [px(A[0][0] * x + A[0][1] * y), py(A[1][0] * x + A[1][1] * y)], K = Math.ceil(2 * R) + 2, id = 'm' + Math.random().toString(36).slice(2);
+  svg('rect', { x: 10, y: 10, width: 400, height: 400 }, svg('clipPath', { id }, S)); const G = svg('g', { 'clip-path': `url(#${id})` }, S), far = Math.min(K, 14); for (let k = -far; k <= far; k++) for (const [p, q] of [[at(k, -far), at(k, far)], [at(-far, k), at(far, k)]]) svg('path', { d: `M${p}L${q}`, stroke: '#1295a3', 'stroke-width': k ? .7 : 1.4, opacity: .5 }, G);
+  svg('path', { d: `M${px(0)} ${py(0)}H${px(1)}V${py(1)}H${px(0)}Z`, fill: '#9aa1a6', opacity: .35 }, G); svg('path', { d: `M${at(0, 0)}L${at(1, 0)}L${at(1, 1)}L${at(0, 1)}Z`, fill: '#1295a3', opacity: .35 }, G);
+  for (const e of eigen(A)) svg('path', { d: `M${px(-9 * R * e.v[0])} ${py(-9 * R * e.v[1])}L${px(9 * R * e.v[0])} ${py(9 * R * e.v[1])}`, stroke: '#BA0C2F', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, G);
+  [[1, 0], [0, 1]].forEach(e => { const [x, y] = at(...e), a = Math.atan2(y - py(0), x - px(0)); if (Math.hypot(x - px(0), y - py(0)) < 2) return; svg('path', { d: `M${px(0)} ${py(0)}L${x} ${y}M${x - 11 * Math.cos(a - .4)} ${y - 11 * Math.sin(a - .4)}L${x} ${y}L${x - 11 * Math.cos(a + .4)} ${y - 11 * Math.sin(a + .4)}`, stroke: '#005f68', 'stroke-width': 2.6, fill: 'none' }, G); }); return S;
+}
+// real eigenvectors, one for each real eigenvalue with a one dimensional eigenspace, and a normal vector when it is a plane
+function eigen(A) {
+  const n = A.length, tr = A.reduce((s, r, i) => s + r[i], 0), det2 = (a, b, c, d) => a * d - b * c, c = n === 2 ? [det2(A[0][0], A[0][1], A[1][0], A[1][1]), -tr, 1] : [-(A[0][0] * det2(A[1][1], A[1][2], A[2][1], A[2][2]) - A[0][1] * det2(A[1][0], A[1][2], A[2][0], A[2][2]) + A[0][2] * det2(A[1][0], A[1][1], A[2][0], A[2][1])), det2(A[0][0], A[0][1], A[1][0], A[1][1]) + det2(A[0][0], A[0][2], A[2][0], A[2][2]) + det2(A[1][1], A[1][2], A[2][1], A[2][2]), -tr, 1];
+  const size = 1 + Math.max(...A.flat().map(Math.abs)), out = [], L = []; for (const z of Galois.complexRoots(c)) if (Math.abs(z[1]) < 1e-3 * size && !L.some(l => Math.abs(l - z[0]) < 1e-3 * size)) L.push(Math.abs(z[0] - Math.round(z[0])) < 1e-3 ? Math.round(z[0]) : z[0]);
+  for (const l of L) { const B = A.map((r, i) => r.map((x, j) => x - (i === j ? l : 0))), len = v => Math.hypot(...v), eps = 4e-3 * size;
+    if (n === 2) { const r = B.sort((a, b) => len(b) - len(a))[0]; if (len(r) > eps) out.push({ l, v: [-r[1] / len(r), r[0] / len(r)] }); }
+    else { const X = [[0, 1], [0, 2], [1, 2]].map(([i, j]) => { const [a, b] = [B[i], B[j]]; return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]; }).sort((a, b) => len(b) - len(a))[0]; if (len(X) > eps * size) out.push({ l, v: X.map(x => x / len(X)) }); else { const r = B.sort((a, b) => len(b) - len(a))[0]; if (len(r) > eps) out.push({ l, normal: r.map(x => x / len(r)) }); } } }
+  return out;
+}
+// subspaces of the plane or of space. L: [{ b: basis vectors, on }]
+function subspaces(L, n) {
+  if (n === 3) return Space.subspaces(L); const { S, px, py } = frame(3.2, ['', ''], 'The subspaces of the plane');
+  for (const s of [...L].sort((a, b) => a.on - b.on)) { const c = s.on ? '#1295a3' : '#aab0b4'; if (s.b.length === 2) svg('rect', { x: 10, y: 10, width: 400, height: 400, fill: c, opacity: .2 }, S); else if (s.b.length === 1) { const v = s.b[0], m = 3.2 / Math.max(...v.map(Math.abs)); svg('path', { d: `M${px(-v[0] * m)} ${py(-v[1] * m)}L${px(v[0] * m)} ${py(v[1] * m)}`, stroke: c, 'stroke-width': 3 }, S); } }
+  svg('circle', { cx: 210, cy: 210, r: 5, fill: L.some(s => s.on && !s.b.length) ? '#1295a3' : '#5b625c' }, S); return S;
+}
+// ---------- coordinates in Z/p: every point is drawn ----------
+function readerMod(s, vars, p) { if (!/^[\w\s+\-*^().]*$/.test(s) || (s.match(/[A-Za-z]\w*/g) || []).some(v => !vars.includes(v))) return () => 1; const f = new Function('P', ...vars, 'return ' + s.replace(/([A-Za-z]\w*)\^(\d+)/g, 'P($1,$2)').replace(/(^|[(+*])-/g, '$1(-1)*') + ';'), P = (x, k) => { let r = 1; while (k--) r = r * x % p; return r; }; return (...v) => ((f(P, ...v) % p) + p) % p; }
+function modPoints(spec, vars, p, whole) {
+  const n = vars.length, C = spec.c.map(g => g.map(s => readerMod(s, vars, p))), B = spec.b.map(s => readerMod(s, vars, p)), out = []; for (let i = 0; i < p ** n; i++) { const v = []; for (let k = 0, j = i; k < n; k++, j = Math.floor(j / p)) v.push(j % p); if (!B.every(f => !f(...v))) { out.push([v, -1]); continue; } out.push([v, whole ? 1 : C.filter(g => g.every(f => !f(...v))).length]); } return out;
+}
+function modPlane(spec, vars, p, whole) {
+  const L = modPoints(spec, vars, p, whole), names = vars.map(v => v.replace('_', '')); if (vars.length === 3) return Space.lattice(L, p, names, color); const n = vars.length, u = 350 / Math.max(p - 1, 1), H = n === 1 ? 90 : 420, S = svg('svg', { viewBox: `0 0 420 ${H}`, role: 'img', class: 'plane', 'aria-label': 'All points with coordinates in the field' }), y0 = n === 1 ? 35 : 385;
+  for (const [v, d] of L) svg('circle', { cx: 45 + v[0] * u, cy: y0 - (v[1] || 0) * u, r: d > 0 ? Math.min(8, u * .36) : Math.min(3, u * .2), fill: d > 0 ? color(d) : d < 0 ? '#e3e6e8' : '#b9bfc3' }, S); const t = { 'font-size': 12, fill: '#7d858a' }, e = Math.max(1, Math.ceil(p / 12));
+  for (let i = 0; i < p; i += e) { svg('text', { x: 45 + i * u, y: y0 + 24, 'text-anchor': 'middle', ...t }, S, i); if (n > 1) svg('text', { x: 28, y: y0 - i * u + 4, 'text-anchor': 'end', ...t }, S, i); } svg('text', { x: 412, y: y0 + 5, 'font-size': 15, 'font-style': 'italic', 'text-anchor': 'end', fill: '#5b625c' }, S, names[0]); if (n > 1) svg('text', { x: 41, y: 16, 'font-size': 15, 'font-style': 'italic', fill: '#5b625c' }, S, names[1]); return S;
+}
+// ---------- multigraded Betti numbers of a monomial ideal, by the lcm lattice: { i: [[degree, number], ...] } ----------
+function multiBetti(E) {
+  if (E.length > 10) return null; const n = E.length, lcm = (a, b) => a.map((x, i) => Math.max(x, b[i])), div = (a, b) => a.every((x, i) => x <= b[i]), L = [E[0].map(() => 0)], bits = s => { let c = 0; while (s) { c += s & 1; s >>= 1; } return c; }, out = {};
+  for (let s = 1; s < 1 << n; s++) { const i = 31 - Math.clz32(s); L[s] = lcm(L[s ^ 1 << i], E[i]); }
+  for (const b of new Map(L.slice(1).map(m => [m.join(), m])).values()) {
+    const F = [], ix = new Map(); for (let s = 0; s < 1 << n; s++) if (div(L[s], b) && L[s].join() !== b.join()) { const k = bits(s); F[k] = F[k] || []; ix.set(s, F[k].length); F[k].push(s); }
+    const r = F.map((f, k) => k ? rank(f.map(s => { const o = new Map(); let g = 1; for (let i = 0; i < n; i++) if (s >> i & 1) { o.set(ix.get(s ^ 1 << i), g); g = -g; } return o; })) : 0); F.forEach((f, k) => { const h = f.length - r[k] - (r[k + 1] || 0); if (h) (out[k + 1] = out[k + 1] || []).push([b, h]); });
+  }
+  return out;
+}
+function rank(rows) { const p = 32003, inv = a => { let r = 1, e = p - 2; a = (a % p + p) % p; while (e) { if (e & 1) r = r * a % p; a = a * a % p; e >>= 1; } return r; }, piv = new Map(); for (const r0 of rows) { const r = new Map([...r0].map(([k, v]) => [k, (v + p) % p])); for (;;) { let k = Infinity; for (const j of r.keys()) if (j < k) k = j; if (k === Infinity) break; if (!piv.has(k)) { piv.set(k, r); break; } const q = piv.get(k), c = r.get(k) * inv(q.get(k)) % p; for (const [j, v] of q) { const x = (((r.get(j) || 0) - c * v) % p + p) % p; if (x) r.set(j, x); else r.delete(j); } } } return piv.size; }
+const STEP = ['', '#BA0C2F', '#1f5fbf', '#c77e1f']; // the color of each step of the resolution
 const fibers3 = (spec, vars, on) => { const L = spec.p.filter(p => p.h === 2).flatMap(p => p.pts = p.pts || realPoints(p, vars)), R = Math.max(2.4, size(L) * .8); return Space.fibers(spec, { vars, on, R, color, segments: p => p.seg = p.seg || segments(p, vars, R) }); };
 // the monomials of a monomial ideal in two variables
-function staircase(gens, names, shown) {
+function staircase(gens, names, shown, B) {
   const D = Math.min(14, Math.max(...gens.flat()) + 2), u = 360 / D, S = svg('svg', { viewBox: '0 0 420 420', role: 'img', class: 'plane', 'aria-label': 'The monomials in the ideal are the shaded region' }), x = a => 30 + a * u, y = b => 390 - b * u, inI = (a, b) => gens.some(g => g[0] <= a && g[1] <= b);
   for (const g of gens) svg('rect', { x: x(g[0]), y: y(D), width: x(D) - x(g[0]), height: y(g[1]) - y(D), fill: '#1295a3', opacity: 1 }, svg('g', {}, S)); S.style.setProperty('--o', 1); S.querySelectorAll('rect').forEach(r => r.setAttribute('fill', '#cfeaec'));
   let d = '', L = [...gens].sort((a, b) => a[0] - b[0]); L.forEach((g, i) => { d += (i ? `V${y(g[1])}` : `M${x(g[0])} ${y(D)}V${y(g[1])}`) + `H${x(L[i + 1] ? L[i + 1][0] : D)}`; }); svg('path', { d, fill: 'none', stroke: '#1295a3', 'stroke-width': 2 }, S);
   svg('path', { d: `M30 ${y(D)}V390H${x(D)}`, fill: 'none', stroke: '#7d858a', 'stroke-width': 1.2 }, S); for (let a = 0; a < D; a++) for (let b = 0; b < D; b++) svg('circle', { cx: x(a), cy: y(b), r: 2.6, fill: inI(a, b) ? '#1295a3' : '#9aa1a6' }, S);
+  if (B && B[2]) for (const [b] of B[2]) svg('circle', { cx: x(b[0]), cy: y(b[1]), r: 5, fill: STEP[2] }, S);
   names.forEach((n, i) => svg('text', { x: i ? 14 : x(D) + 6, y: i ? y(D) - 4 : 395, 'font-size': 16, 'font-style': 'italic', fill: '#5b625c' }, S, n)); L.forEach(g => { svg('circle', { cx: x(g[0]), cy: y(g[1]), r: 5, fill: '#BA0C2F' }, S); if (L.length < 10) for (const h of [1, 0]) svg('text', { x: x(g[0]) + 9, y: y(g[1]) - 9, 'font-size': 15, 'font-style': 'italic', fill: '#BA0C2F', ...(h ? { stroke: '#cfeaec', 'stroke-width': 4 } : {}) }, S, shown[gens.indexOf(g)]); });
   return S;
 }
@@ -118,5 +178,5 @@ function primeLine(spec, { on, count }) {
   N.forEach((n, i) => { const p = spec.p.find(p => val(p) === n), d = p ? p.d : zero ? zero.d : 0; dot(S, x(i), 55, d, p && p === on, count && p && d); svg('text', { x: x(i), y: 88, 'text-anchor': 'middle', 'font-size': 15, fill: '#5b625c' }, S, n); });
   svg('text', { x: x(N.length), y: 88, 'font-size': 15, 'text-anchor': 'middle', fill: '#5b625c' }, S, '…'); return S;
 }
-return { hasse, plane, complexPlane, primeLine, fiberAt, color, space, fibers3, staircase };
+return { hasse, plane, complexPlane, primeLine, fiberAt, color, space, fibers3, staircase, graph, surface, matrix2, eigen, subspaces, modPlane, multiBetti, STEP, rootsOf, reader };
 })();

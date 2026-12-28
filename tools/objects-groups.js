@@ -119,6 +119,7 @@ KINDS.group = {
 const homTex = o => `${o.G.name} \\to ${o.H.name}`;
 KINDS.hom = {
   label: 'Group homomorphism', names: 'fghpqu', main: ['Kernel', 'Image', 'Is it injective?', 'Is it surjective?'],
+  map: o => { const f = nameTex(o.name), K = G.sub(o.G.g, G.all(o.G.g).filter(x => o.map[x] === 0)), I = G.sub(o.H.g, [...new Set(o.map)].sort((a, b) => a - b)), T = objects(), go = (g, W) => () => showObject(T.find(x => x.g && x.g.parent === g.parent && x.g.n === g.n && g.emb.every(h => x.g.emb.includes(h))) || groupObject(g, W)); return { A: { tex: nameTex(o.G.name), small: typeTex(o.G.g), go: () => showObject(o.G) }, B: { tex: nameTex(o.H.name), small: typeTex(o.H.g), go: () => showObject(o.H) }, K: { tex: K.n === 1 ? '1' : `\\ker ${f}`, small: K.n === 1 ? '' : typeTex(K), go: K.n === 1 ? null : go(K, o.G) }, I: { tex: `\\operatorname{im} ${f}`, small: typeTex(I), go: go(I, o.H) }, coker: `\\text{index } ${o.H.g.n / I.n}` }; },
   sep: ':', tex: homTex,
   ways: [
     { label: 'Images of generators', fields: [object('G', 'From', 'group'), object('H', 'To', 'group'), text('im', f => f.G ? `Images of ${f.G.g.gens.map(x => f.G.g.plain(x)).join(', ')}` : 'Images of the generators', '', f => f.H ? 'elements like ' + f.H.g.plain(f.H.g.gens[0] || 0) : '')],
@@ -132,6 +133,9 @@ KINDS.hom = {
       { label: 'Is it injective?', why: (yes, q, o) => { if (yes) return 'Only \\(1\\) is sent to \\(1\\).'; const x = o.map.indexOf(0, 1); return `\\(${o.G.g.label(x)}\\) is sent to \\(1\\).`; }, run: o => bool(new Set(o.map).size === o.G.g.n), say: '\\($\\) is injective exactly when its kernel is \\(1\\).' },
       { label: 'Is it surjective?', why: (yes, q, o) => { const s = new Set(o.map); return yes ? `The image has all \\(${o.H.g.n}\\) elements.` : `\\(${o.H.g.label(G.all(o.H.g).find(x => !s.has(x)))}\\) is not a value of \\($\\).`; }, run: o => bool(new Set(o.map).size === o.H.g.n), say: 'Every element is a value of \\($\\).' }
     ] },
+    { title: 'With a subgroup of the first group', other: { kinds: ['group'], match: (x, o) => x.g.parent === o.G.g }, ops: [ { label: 'Its image', quick: true, run: (o, { other: h }) => ans(G.sub(o.H.g, [...new Set(h.g.emb.map(x => o.map[x]))].sort((a, b) => a - b))), tex: '$(#)', say: 'All values of \\($\\) on \\(#\\).' } ] },
+    { title: 'With a subgroup of the second group', other: { kinds: ['group'], match: (x, o) => x.g.parent === o.H.g }, ops: [ { label: 'Its preimage', quick: true, run: (o, { other: h }) => { const s = new Set(h.g.emb); return ans(G.sub(o.G.g, G.all(o.G.g).filter(x => s.has(o.map[x])))); }, tex: '$^{-1}(#)', say: 'The elements sent into \\(#\\). The preimage of a normal subgroup is normal.' } ] },
+    { title: 'Followed by another homomorphism', other: { kinds: ['hom'], match: (x, o) => x.G === o.H }, ops: [ { label: 'Composite', make: (o, add, ask, { other: h }) => { const m = o.map.map(x => h.map[x]); return add('hom', { data: { t: 'hom' }, G: o.G, H: h.H, map: m, uses: [o.G, h.H], from: `${nameTex(h.name)} \\circ ${nameTex(o.name)}`, desc2: o.G.g.gens.map(x => `${o.G.g.label(x)} \\mapsto ${h.H.g.label(m[x])}`).join(',\\ ') }); } } ] },
     { title: 'Value at', input: input(o => 'like ' + o.G.g.plain(o.G.g.gens[0] || 0), (o, s) => G.elements(o.G.g, s)), ops: [ { label: 'Evaluate', run: (o, { text: s }) => ({ t: 'tex', v: list(s.map(x => `${o.G.g.label(x)} \\mapsto ${o.H.g.label(o.map[x])}`)) }), tex: '$(~)', say: 'The images of these elements.' } ] }
   ]
 };

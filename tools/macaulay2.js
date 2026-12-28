@@ -85,7 +85,7 @@ add.oneVar = coef => add('ring', oneVarRing(coef));
 
 function run(o, op, { other, n, text, shown, aside } = {}) {
   const fill = t => call(t, o).replace(/\$/g, () => nameTex(o.name)).replace(/#/g, () => other ? nameTex(other.name) : '').replace(/@/g, n ?? '').replace(/~/g, () => shown || '').replace(/%/g, () => o.ring ? nameTex(o.ring.name) : '');
-  const r = { v: 'r' + ++count, op, label: op.tex ? math(fill(op.tex)) : op.label, say: fill(op.say || ''), into: op.into, from: op.tex && !/=\s*\\sum|,\?$/.test(op.tex) ? fill(op.tex) : '' };
+  const r = { v: 'r' + ++count, op, label: op.tex ? math(fill(op.tex)) : (KINDS[o.kind].groups.some(g => g.title === 'Is it' && g.ops.includes(op)) ? 'Is it ' : '') + call(op.label, o), say: fill(op.say || ''), into: op.into, from: op.tex && !/=\s*\\sum|,\?$/.test(op.tex) ? fill(op.tex) : '' };
   o.results.unshift(r); if (!aside) o.cur = r;
   const code = t => call(t, o).replace(/\$/g, o.v).replace(/#(?![\dA-Za-z(])/g, m => other ? other.v : m).replace(/@/g, n ?? '').replace(/§/g, () => (o.ring || o).v).replace(/~/g, () => text ?? '');
   if (op.run) settle(r, Promise.resolve().then(() => op.run(o, { other, n, text, ask: askM2 })).then(data => ({ data }), e => { if (e instanceof Bad || e instanceof Groups.GroupError) return { error: e.message }; throw e; }));
@@ -97,10 +97,10 @@ function run(o, op, { other, n, text, shown, aside } = {}) {
   }
   // the reason for a yes or no. why(yes, q, o) returns text, and q(code) asks Macaulay2 for a list of formulas
   if (op.why) r.ready.then(async () => {
-    if (!r.data || r.data.t !== 'bool') return;
+    if (!r.data) return;
     const all = d => d.t === 'list' ? d.l.map(all) : d.t === 'str' ? d.v : tex(d, o);
     const q = async c => { const a = await send(line('v0', code(c), { pre: r.use || '' })); if (a.error) throw new Bad(a.error); const x = all(a.data); return Array.isArray(x) ? x : [x]; };
-    try { const w = await op.why(r.data.v, q, o, { other, text, n }); if (w) { r.why = fill(w); if (form) drawLeft(); else draw(); } } catch (e) { if (!(e instanceof Bad || e instanceof Groups.GroupError)) throw e; }
+    try { const w = await op.why(r.data.t === 'bool' ? r.data.v : r.data, q, o, { other, text, n }); if (w) { r.why = fill(w); if (form) drawLeft(); else draw(); } } catch (e) { if (!(e instanceof Bad || e instanceof Groups.GroupError)) throw e; }
   });
   if (op.place) r.ready.then(() => r.data && placeAll(o, r));
   draw(); if (aside) return r;
@@ -113,7 +113,7 @@ async function keep(o, r, d, i, j) {
   if (kind === 'group') return add('group', { data: { t: 'group', g: d.g }, g: d.g, uses: [o] });
   const ring = r.into ? r.into(o, add) || add.auto(auto.Q) : o.ring || o, def = i === undefined ? r.code : j === undefined ? `(${r.code})#${i}` : `((${r.code})#${i})#${j}`;
   if (kind === 'ideal' && i === undefined) { const [x] = await already(ring, `{${r.v}}`); if (x) { sel = x; return draw(); } }
-  const x = add(kind, { def, ring, ...(r.use ? { pre: r.use } : {}), ...(kind === 'variety' ? { proj: o.proj } : {}), ...(r.op.inside ? { inside: o } : {}), ...(i === undefined && r.from ? { from: r.from } : {}) }); return x;
+  const x = add(kind, { def, ring, ...(r.use ? { pre: r.use } : {}), ...(kind === 'variety' ? { proj: o.proj } : {}), ...(r.op.inside ? { inside: r.op.inside === true ? o : r.op.inside(o) } : {}), ...(i === undefined && r.from ? { from: r.from } : {}) }); return x;
 }
 // which of these ideals are objects already. The code is for a list of ideals
 async function already(ring, code) {
@@ -145,7 +145,7 @@ function moduleTex(d, R) {
   if (!r) return g.r === 1 && g.m ? gensTex(g.m[0]) : `\\operatorname{im} ${matrixTex(g)}`;
   return `\\operatorname{im} ${matrixTex(g)} \\Big/ \\operatorname{im} ${matrixTex(r)}`;
 }
-Object.assign(window, { nameTex, gensTex, moduleTex });
+Object.assign(window, { nameTex, gensTex, moduleTex, matrixTex });
 const baseOf = o => { const R = o.ring || o; return R.self ? R.self.tex : nameTex(R.name); };
 function tex(d, o, r) {
   const kind = r && keepKind(o, r, d);
@@ -282,6 +282,7 @@ function primesOf(o) {
   askM2(`primePicture(${R.v}, ${C}, {${extra.join(', ')}}${through ? ` | primeChain ${through}` : ''})`).then(a => { if (a.error) S.error = a.error; else { Object.assign(S, JSON.parse(a.data.v)); if (o.kind === 'ring') S.p.forEach(p => { p.d = 1; }); } if (form) drawLeft(); else draw(); });
   return old && old.p ? old : S;
 }
+const modP = R => R.coef && R.coef.type === 'Fp' && (n => n > 0 && R.coef.p ** n <= 1100 && (n < 3 || R.coef.p < 8))(R.vars.length) ? R.coef.p : 0; // small enough to draw every point
 const primeTex = p => gensTex(p.x), zeroPrime = p => p.s.every(s => s === '0');
 function drawPrimes(box, o) {
   const S = primesOf(o), R = o.kind === 'ring' ? o : o.ring, M = o.kind === 'module', n = R.vars.length, name = nameTex(o.name), real = R.coef && R.coef.type === 'Q';
@@ -289,10 +290,10 @@ function drawPrimes(box, o) {
   if (S.on && !S.p.includes(S.on)) S.on = null; const opts = { vars: R.vars, on: S.on, spot: S.spot, count: M, click: v => { S.spot = v; S.on = null; draw(); } }, field = R.type === 'quot' || R.type === 'poly';
   const word = M ? `The fibers of \\(${name}\\)` : o.kind === 'ring' ? `\\(\\operatorname{Spec} ${name}\\)` : o.kind === 'polynomial' ? `\\(V(${name})\\)` : o.kind === 'variety' ? `\\(${name}\\)` : `\\(V(${name})\\)`; box.append(el('div', { className: 'title' }, word));
   const flat = !(M && real && field && n === 2) ? null : el('div', { className: 'tabs mid' }, ...['2D', '3D'].map(t => { const b = link(t, () => { views.flat = t; draw(); }, { className: (views.flat || '2D') === t ? 'on' : '' }); b.setAttribute('aria-pressed', (views.flat || '2D') === t); return b; })); if (flat) box.append(flat);
-  const pic = flat && views.flat === '3D' ? Pictures.fibers3(S, R.vars, S.on) : R.type === 'Z' ? Pictures.primeLine(S, opts) : real && field && n === 2 ? Pictures.plane(S, opts) : real && field && n === 1 ? Pictures.complexPlane(S, opts) : real && field && n === 3 ? Pictures.space(S, R.vars, S.on) : null; if (pic) box.append(pic);
+  const pic = flat && views.flat === '3D' ? Pictures.fibers3(S, R.vars, S.on) : R.type === 'Z' ? Pictures.primeLine(S, opts) : real && field && n === 2 ? Pictures.plane(S, opts) : real && field && n === 1 ? Pictures.complexPlane(S, opts) : real && field && n === 3 ? Pictures.space(S, R.vars, S.on) : field && modP(R) ? Pictures.modPlane(S, R.vars, modP(R), o.kind === 'ring') : null; if (pic) box.append(pic);
   if (M) box.append(el('div', { className: 'legend' }, 'Dimension', ...[...new Set(S.p.map(p => p.d))].sort().map(d => { const i = el('i'); i.style.background = Pictures.color(d); return el('span', {}, i, String(d)); })));
   const about = el('div', { className: 'spot' }), fiber = (p, d) => M ? ` \\(\\dim ${name}(\\mathfrak{p}) = ${d}\\).` : ''; about.setAttribute('aria-live', 'polite');
-  if (S.on) { const p = S.on, k = R.type === 'Z' ? (zeroPrime(p) ? 'the generic point' : '') : pic && n === 2 ? (p.h === 0 ? 'the generic point of the plane' : p.h === 1 ? 'the generic point of this curve' + (p.path && !p.path.d ? ', which has no curve of real points' : '') : p.pts.length === 0 ? 'a point with no real coordinates' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) real points` : 'a closed point') : pic && n === 3 ? (p.h === 0 ? 'the generic point of the whole space' : p.h === 1 ? 'the generic point of this surface' : p.h === 2 ? 'the generic point of this curve' + (p.none ? ', and we found no curve of real points' : '') : !p.pts.length ? 'a point with no real coordinates' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) real points` : 'a closed point') : pic ? (p.h === 0 ? 'the generic point of the line' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) complex points` : 'a closed point') : ''; about.append(...rich(`\\(\\mathfrak{p} = ${primeTex(p)}\\)${k ? ', ' + k : ''}.${fiber(p, p.d)}`)); }
+  if (S.on) { const p = S.on, k = R.type === 'Z' ? (zeroPrime(p) ? 'the generic point' : '') : modP(R) ? '' : pic && n === 2 ? (p.h === 0 ? 'the generic point of the plane' : p.h === 1 ? 'the generic point of this curve' + (p.path && !p.path.d ? ', which has no curve of real points' : '') : p.pts.length === 0 ? 'a point with no real coordinates' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) real points` : 'a closed point') : pic && n === 3 ? (p.h === 0 ? 'the generic point of the whole space' : p.h === 1 ? 'the generic point of this surface' : p.h === 2 ? 'the generic point of this curve' + (p.none ? ', and we found no curve of real points' : '') : !p.pts.length ? 'a point with no real coordinates' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) real points` : 'a closed point') : pic ? (p.h === 0 ? 'the generic point of the line' : p.pts.length > 1 ? `one prime with \\(${p.pts.length}\\) complex points` : 'a closed point') : ''; about.append(...rich(`\\(\\mathfrak{p} = ${primeTex(p)}\\)${k ? ', ' + k : ''}.${fiber(p, p.d)}`)); }
   else if (S.spot && n === 2) { const v = S.spot, d = Pictures.fiberAt(S, R.vars, v), g = R.vars.map((x, i) => varsTex([x]) + (v[i] ? (v[i] > 0 ? ' - ' : ' + ') + Math.abs(v[i]) : '')).join(',\\ '); about.append(...rich(d === null ? `\\((${v.join(', ')})\\) is not a point of \\(\\operatorname{Spec} ${nameTex(R.name)}\\).` : `\\(\\mathfrak{p} = (${g})\\), the closed point \\((${v.join(', ')})\\).${fiber(null, d)}${o.kind === 'ideal' || o.kind === 'polynomial' ? ` It is ${d ? '' : 'not '}in \\(V(${name})\\).` : ''}`)); }
   box.append(about);
   if (S.p.length < 2) return; const maxH = Math.max(...S.p.map(p => p.h));
@@ -319,22 +320,65 @@ function exponents(o) {
   const L = out.filter((g, i) => !out.some((h, j) => h.every((x, k) => x <= g[k]) && (h.some((x, k) => x < g[k]) || j < i))); return Math.max(...L.flat()) <= 11 ? L : null;
 }
 const SUPER = '⁰¹²³⁴⁵⁶⁷⁸⁹', plainMono = (g, V) => g.map((e, i) => e ? V[i] + (e > 1 ? [...String(e)].map(c => SUPER[c]).join('') : '') : '').join('');
-function drawStairs(box, o, E) { const V = o.ring.vars.map(v => v.replace('_', '')), t = E.map(g => plainMono(g, V)); box.append(V.length === 2 ? Pictures.staircase(E, V, t) : Space.staircase(E, V, t) || el('div', { className: 'err', textContent: 'This browser cannot draw in 3D.' })); }
+function drawStairs(box, o, E) {
+  const B = Pictures.multiBetti(E), W = o.ring.vars.map(v => v.replace(/_(\d+)/, '_{$1}')), mono = g => g.map((e, i) => e ? W[i] + (e > 1 ? `^{${e}}` : '') : '').join(''); const V = o.ring.vars.map(v => v.replace('_', '')), t = E.map(g => plainMono(g, V)); box.append(V.length === 2 ? Pictures.staircase(E, V, t, B) : Space.staircase(E, V, t, B, Pictures.STEP) || el('div', { className: 'err', textContent: NO3D }));
+  if (B) for (const i in B) { const n = el('div', { className: 'step' }, el('i'), math(`F_{${i}}:`), ' ', math(B[i].sort((a, b) => a[0].reduce((s, x) => s + x) - b[0].reduce((s, x) => s + x)).slice(0, 24).map(([b, k]) => mono(b) + (k > 1 ? `\\ (${k})` : '')).join(',\\ ') + (B[i].length > 24 ? ',\\ \\dots' : ''))); n.firstChild.style.background = Pictures.STEP[i]; box.append(n); }
+}
+const NO3D = 'This browser cannot draw in 3D.';
+
+// ---------- graphs of polynomials, matrices, subspaces and projective varieties ----------
+// asks once and keeps the answer on the object
+function fetched(o, k, code) {
+  o.pics = o.pics || {}; if (!o.pics[k]) { const S = o.pics[k] = {}; askM2(code).then(a => { if (a.error) S.error = a.error; else S.v = a.data; if (form) drawLeft(); else draw(); }); } return o.pics[k];
+}
+const number = t => { const m = /^(-?)\\frac\{(\d+)\}\{(\d+)\}$/.exec(t.replace(/\\,/g, '')); return m ? (m[1] ? -1 : 1) * m[2] / m[3] : +t.replace(/\\,/g, ''); };
+const rational = R => R.self ? R.self.type === 'Q' : R.type === 'Z' || R.type === 'poly' && R.coef.type === 'Q';
+function numbers(o) { const m = o.data.t === 'matrix' && o.data.m; if (!m || !rational(o.ring) || o.data.r !== o.data.c || ![2, 3].includes(o.data.r)) return null; const A = m.map(r => r.map(number)); return A.flat().every(isFinite) ? A : null; }
+function basis(o) { const d = o.data, n = rowsOf(o); if (d.t === 'free') return Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => +(i === j))); const out = [], red = []; if (!d.g || !d.g.m) return out; for (let j = 0; j < d.g.c; j++) { const v = d.g.m.map(r => number(r[j])), w = [...v]; for (const [p, r] of red) { const c = w[p] / r[p]; r.forEach((x, i) => { w[i] -= c * x; }); } const p = w.findIndex(x => Math.abs(x) > 1e-9); if (p >= 0) { red.push([p, w]); out.push(v); } } return out; }
+function graphOf(o) {
+  const R = o.ring; if (!R) return null;
+  if (o.kind === 'polynomial' && ['poly', 'polyZ'].includes(R.type) && ['Q', 'Z'].includes(R.coef.type) && R.vars.length < 3) return box => {
+    const one = R.vars.length === 1, S = fetched(o, 'text', one ? `{toString ${o.v}, demark(",", if ${o.v} == 0 then {"0"} else apply(1 + first degree ${o.v}, i -> toString coefficient((ring ${o.v})_0^i, ${o.v})))}` : `toString ${o.v}`); if (S.error) return box.append(el('div', { className: 'err' }, S.error)); if (!S.v) return;
+    box.append(el('div', { className: 'title' }, one ? `\\(y = ${nameTex(o.name)}(${varsTex(R.vars)})\\)` : `\\(z = ${nameTex(o.name)}(${varsTex(R.vars)})\\)`), one ? Pictures.graph(S.v.l[0].v, R.vars[0], Pictures.rootsOf(S.v.l[1].v.split(','))) : Pictures.surface(S.v.v, R.vars) || NO3D);
+  };
+  if (o.kind === 'variety' && o.proj && R.coef.type === 'Q' && [3, 4].includes(R.vars.length)) return box => {
+    const n = R.vars.length, V = R.vars, tabs = [...(n === 3 ? ['Sphere'] : []), ...V.map(v => `\\(${varsTex([v])} = 1\\)`)], t = tabs.includes(o.chart) ? o.chart : n === 3 ? 'Sphere' : tabs[tabs.length - 1], k = t === 'Sphere' ? n - 1 : tabs.indexOf(t) - (n === 3 ? 1 : 0), S = fetched(o, 'chart' + k, `projectivePicture(${o.v}, ${k})`);
+    box.append(el('div', { className: 'tabs mid' }, ...tabs.map(x => { const b = link(x, () => { o.chart = x; draw(); }, { className: x === t ? 'on' : '' }); b.setAttribute('aria-pressed', x === t); return b; }))); if (S.error) return box.append(el('div', { className: 'err' }, S.error)); if (!S.v) return; const D = S.d = S.d || JSON.parse(S.v.v), names = V.filter((_, i) => i !== k).map(v => v.replace('_', '')), vars = names.map((_, i) => 'chart_' + i);
+    box.append((t === 'Sphere' ? Space.sphere(D.cone, { vars: V, reader: Pictures.reader }) : n === 3 ? Pictures.plane(D.chart, { vars, names }) : Pictures.space(D.chart, vars, null, names)) || NO3D);
+  };
+  if (o.kind === 'matrix' && numbers(o)) return box => { const A = numbers(o), E = Pictures.eigen(A); box.append((A.length === 2 ? Pictures.matrix2(A) : Space.matrix3(A, E)) || NO3D); if (E.length) box.append(el('div', { className: 'legend' }, 'Real eigenvalues', ...E.map(e => el('span', { textContent: String(+e.l.toFixed(4)).replace('-', '−') })))); };
+  if (o.kind === 'vec' && rational(R) && [2, 3].includes(rowsOf(o)) && o.data) return box => { const L = objs.filter(x => x.kind === 'vec' && x.data && !x.error && x.ring === R && rowsOf(x) === rowsOf(o) && (x === o || basis(x).length < rowsOf(o))); box.append(Pictures.subspaces(L.map(x => ({ b: basis(x), on: x === o })), rowsOf(o)) || NO3D); };
+  return null;
+}
+
+// ---------- a map with its kernel and image: KINDS[kind].map(o, ask) gives { A, B, K, I, coker }, where ask fetches from Macaulay2 ----------
+function drawMap(box, o) {
+  const D = KINDS[o.kind].map(o, (k, code) => fetched(o, k, code)); if (D.error) { box.append(el('div', { className: 'err' }, D.error)); return; } if (D.wait) { box.append(el('div', { className: 'soft', textContent: 'Computing' })); return; }
+  const node = (t, c, r) => { const b = el(t.go ? 'button' : 'div', { className: 'node', onclick: t.go || null }, el('span', { className: 'n' }, math(t.tex)), t.small && clip(t.small) ? el('span', { className: 's' }, math(clip(t.small))) : ''); return { b, c, r }; }, zero = { tex: o.kind === 'hom' ? '1' : '0' };
+  const N = [node(D.B, 1, 0), node(D.A, 0, 1), node(D.I, 1, 1), node(D.K, 0, 2), node(zero, 1, 2), node(zero, 0, 3)], h = Object.assign(document.createElement('div'), { className: 'hasse' }), S = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), gap = D.coker ? el('div', { className: 'node s' }, math(D.coker)) : null, name = el('div', { className: 'node s' }, math(nameTex(o.name))); h.append(S, ...N.map(n => n.b), name, ...(gap ? [gap] : [])); box.append(h);
+  return () => {
+    if (!h.isConnected) return; const W = box.clientWidth, X = [W * .27, W * .73], H = 88, y = r => r * H, at = n => [X[n.c], y(n.r)], put = (e, x, t) => { e.style.left = x - e.offsetWidth / 2 + 'px'; e.style.top = t + 'px'; }; h.style.width = W + 'px'; h.style.height = 3 * H + 40 + 'px'; S.setAttribute('width', W); S.setAttribute('height', 3 * H + 40); N.forEach(n => put(n.b, ...at(n)));
+    let d = ''; for (const [a, b] of [[0, 2], [2, 4], [1, 3], [3, 5]]) d += `M${X[N[a].c]} ${y(N[a].r) + N[a].b.offsetHeight + 2}V${y(N[b].r) - 4}`; for (const [a, b, two] of [[1, 2, 1], [3, 4, 0]]) { const x0 = X[0] + N[a].b.offsetWidth / 2 + 8, x1 = X[1] - N[b].b.offsetWidth / 2 - 8, t = y(N[a].r) + 14; d += `M${x0} ${t}H${x1}M${x1 - 7} ${t - 5}L${x1} ${t}L${x1 - 7} ${t + 5}` + (two ? `M${x1 - 14} ${t - 5}L${x1 - 7} ${t}L${x1 - 14} ${t + 5}` : ''); }
+    S.innerHTML = `<path d="${d}" fill="none" stroke="#8b9298" stroke-width="1.3"/>`; put(name, W / 2, H - 14); if (gap) { gap.style.left = X[1] - 12 - gap.offsetWidth + 'px'; gap.style.top = H / 2 + 2 + 'px'; } h.style.visibility = 'visible';
+  };
+}
 const VIEW = { ideal: 'Ideals', ring: 'Ideals', module: 'Submodules', group: 'Subgroups', variety: 'Varieties', vec: 'Subspaces' };
 let place = null;
 function drawLeft() {
   const bar = $('objects'); bar.replaceChildren(...objs.map(o => { const b = link(math(nameTex(o.name)), () => show(o), { className: 'ob' + (o === sel && !form && !start ? ' on' : ''), title: '' }); b.setAttribute('aria-label', `${KINDS[o.kind].label} ${o.name}`); b.setAttribute('aria-pressed', o === sel); return b; }), objs.length ? link('New', () => { start = true; form = null; draw(); }, { className: 'new' + (start || form ? ' on' : '') }) : '');
   const box = $('pic'), o = sel; box.textContent = ''; place = null; let any = false;
   if (o && !o.error && o.data && !start) {
-    const P = hasPrimes(o), C = (KINDS[o.kind].chains || []).filter(c => !c.when || c.when(o)), E = exponents(o), F = VIEW[o.kind] && !(o.kind === 'ring' && o.type === 'polyZ' && !objs.some(x => x.ring === o)) ? family(o) : null, v0 = views[o.kind] || (o.kind === 'module' && P && !(F && F.nodes.length > 1) || !F ? 'primes' : 'inside'); let v = v0;
-    const T = [F && ['inside', VIEW[o.kind]], P && ['primes', o.kind === 'module' ? 'Fibers' : 'Primes'], C.length && ['chain', 'Chains'], E && ['stairs', 'Staircase']].filter(Boolean); if (T.length && !T.some(t => t[0] === v)) v = T[0][0];
+    const P = hasPrimes(o), C = (KINDS[o.kind].chains || []).filter(c => !c.when || c.when(o)), E = exponents(o), Gr = graphOf(o), F = VIEW[o.kind] && !(o.kind === 'ring' && o.type === 'polyZ' && !objs.some(x => x.ring === o)) ? family(o) : null, v0 = views[o.kind] || (o.kind === 'module' && P && !(F && F.nodes.length > 1) || !F && !Gr || o.kind === 'variety' && !o.proj ? 'primes' : ['variety', 'polynomial', 'matrix'].includes(o.kind) ? 'graph' : 'inside'); let v = v0;
+    const T = [F && ['inside', VIEW[o.kind]], P && ['primes', o.kind === 'module' ? 'Fibers' : 'Primes'], C.length && ['chain', 'Chains'], E && ['stairs', 'Staircase'], Gr && ['graph', 'Graph'], KINDS[o.kind].map && ['map', 'Kernel and image']].filter(Boolean); if (T.length && !T.some(t => t[0] === v)) v = T[0][0];
     if (T.length > 1) box.append(el('div', { className: 'tabs' }, ...T.map(([k, t]) => { const b = link(t, () => { views[o.kind] = k; draw(); }, { className: k === v ? 'on' : '' }); b.setAttribute('aria-pressed', k === v); return b; })));
-    if (T.length) { any = true; if (v === 'primes') place = drawPrimes(box, o); else if (v === 'inside') place = drawFamily(box, F, o); else if (v === 'chain') drawChain(box, o, C); else drawStairs(box, o, E); }
+    if (T.length) { any = true; if (v === 'primes') place = drawPrimes(box, o); else if (v === 'inside') place = drawFamily(box, F, o); else if (v === 'chain') drawChain(box, o, C); else if (v === 'graph') Gr(box); else if (v === 'map') place = drawMap(box, o); else drawStairs(box, o, E); }
   }
   $('cols').classList.toggle('one', !any); $('showcode').hidden = !objs.some(o => o.def); typeset($('objects')); typeset(box);
   if (place) { const f = place; f(); queue = queue.then(() => { f(); }); }
 }
 addEventListener('resize', () => { if (place) place(); Space.render(); });
+window.showObject = o => show(o);
+window.submoduleObject = (M, def, from) => register(create('module', null, { def, ring: M.ring, inside: M, from }), true);
 window.groupObject = (g, P) => register(create('group', null, { data: { t: 'group', g }, g, uses: P ? [P] : [] }), true);
 
 // ---------- forms ----------
@@ -403,7 +447,7 @@ const asksNumber = (o, op, g) => g.num && (op.run ? true : [op.code, op.pre].som
 const say = (box, m) => { box.replaceChildren(...rich(m)); typeset(box); };
 async function go(o, { g, op }, a = {}) { // a: { other, n, text, shown }
   if (op.open) { if (op.open.field === 'coef') return openForm('ring', { coef: o }); return openForm(op.open.kind, { [op.open.field]: o }, op.open.way || 0); }
-  if (op.make) { const x = await op.make(o, add, askM2); if (x) { sel = x; form = null; draw(); } return; }
+  if (op.make) { const x = await op.make(o, add, askM2, a); if (x) { sel = x; form = null; draw(); } return; }
   run(o, op, a);
 }
 // an option that cannot be used yet is gray and says why, on hover and when it is clicked
