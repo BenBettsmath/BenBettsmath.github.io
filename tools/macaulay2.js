@@ -32,14 +32,14 @@ const lineOf = o => line(o.v, o.def, o);
 function answerOf(r) {
   const l = r.out.find(s => s.includes('@@J'));
   if (l) try { return { data: JSON.parse(l.slice(l.indexOf('@@J') + 3)) }; } catch (e) { return { error: 'The page could not read the answer.' }; }
-  const m = /error: ([^\n]*(?:\n {4,}[^\n]*)*)/.exec(r.err.join('\n')), e = m ? m[1].replace(/\s+/g, ' ').trim() : 'Macaulay2 gave no answer';
+  const m = /error: ([^\n]*(?:\n {4,}[^\n]*)*)/.exec(r.err.join('\n')), e = m ? /no applicable strategy|expected an affine ring|no method|Generic ?=>|not implemented|expected a polynomial ring|no algorithm/i.test(m[1]) ? 'Macaulay2 cannot compute this over this ring' : m[1].replace(/\s+/g, ' ').trim() : 'Macaulay2 gave no answer';
   return { error: e[0].toUpperCase() + e.slice(1) + (/[.:]$/.test(e) ? '' : '.') };
 }
 // Macaulay2 is loaded the first time something needs it
 function engine() {
-  if (eng) return eng;
+  if (eng) { if (eng.asleep) { eng.booted = false; eng.base = 0; eng.wake(); define(); } return eng; }
   if (!window.WebAssembly || !WebAssembly.Suspending) return null;
-  eng = new M2Engine(status); PRELUDE().forEach(l => eng.send(l)); return eng;
+  eng = new M2Engine(status); eng.onfull = restart; PRELUDE().forEach(l => eng.send(l)); return eng;
 }
 const silent = r => !r.out.some(s => s.includes('@@J')) && !r.err.some(s => s.includes('error:'));
 const send = l => engine() ? eng.send(l).then(r => silent(r) ? eng.send(l) : r).then(answerOf) : Promise.resolve({ error: 'This needs Macaulay2, which runs in Chrome or Edge 137, Firefox 153, Safari 27, or newer.' });
@@ -52,6 +52,7 @@ function settle(x, p) {
 }
 let slow = null;
 function status(s, x) {
+  if (eng && eng.hush) { if (s === 'idle' || s === 'dead') eng.hush = false; else return; }
   const t = $('status'), b = $('stop'); clearTimeout(slow);
   const say = (msg, button) => { t.textContent = msg; b.textContent = button || ''; b.hidden = !button; };
   if (s === 'load') say(x < 1 ? `Loading Macaulay2, ${Math.round(x * 100)}% of 26 MB` : 'Starting Macaulay2');
@@ -59,11 +60,19 @@ function status(s, x) {
   else if (s === 'dead') say(`Macaulay2 stopped: ${x}.`, 'Restart');
   else if (s === 'idle') { eng.booted = true; say(''); }
 }
+const define = () => { PRELUDE().forEach(l => eng.send(l)); for (const o of every()) if (o.data && o.def) eng.send(lineOf(o)); };
+// Memory: end Macaulay2 when it has used a lot, or after ten quiet minutes, or two when the tab is hidden
+let quiet = Date.now(); const LIMIT = 330;
+async function tidyMemory() {
+  if (!eng || eng.asleep || !eng.ready || eng.cur || eng.jobs.length) { quiet = Date.now(); return; }
+  if (eng.used !== eng.count) { eng.used = eng.count; quiet = Date.now(); eng.heap = heapOf(await eng.ask(HEAP)); if (!eng.base) eng.base = eng.heap; }
+  const old = Date.now() - quiet > (document.hidden ? 12e4 : 6e5); if ((old || eng.heap > Math.max(LIMIT, 1.7 * eng.base)) && eng.sleep() && !old) { eng.hush = true; engine(); } // a fresh start right away, so the next click does not wait
+}
+setInterval(tidyMemory, 3000);
 // Stopping a computation ends Macaulay2, so we start it again and define every object again.
 function restart() {
-  const waiting = eng.jobs; eng.jobs = []; eng.booted = false; eng.restart();
-  PRELUDE().forEach(l => eng.send(l));
-  for (const o of every()) if (o.data && o.def) eng.send(lineOf(o));
+  const waiting = eng.jobs; eng.jobs = []; eng.booted = false; eng.base = 0; eng.restart();
+  define();
   eng.jobs.push(...waiting); eng.next();
 }
 
@@ -116,9 +125,10 @@ function run(o, op, { other, n, text, shown, raw, quiet } = {}) {
   });
   if (!quiet) draw(); return r;
 }
-const KEEP = { ideal: 'ideal', module: 'module', free: 'module', matrix: 'matrix', complex: 'complex', group: 'group' };
+const KEEP = { obj: 'field', ideal: 'ideal', module: 'module', free: 'module', matrix: 'matrix', complex: 'complex', group: 'group' };
 const keepKind = (o, r, d) => { const k = r.op.as && d.t !== 'group' && d.t !== 'bool' ? r.op.as : KEEP[d.t]; return k === 'module' && (o.kind === 'vec' || isField(o)) ? 'vec' : k; };
 async function keep(o, r, d, i, j) {
+  if (d.t === 'obj') { const x = add(d.kind, d.make()); if (!x.from) x.uses = [...(x.uses || []), o, ...(r.other ? [r.other] : [])]; if (r.op.run) x.remake = async () => { const a = await r.op.run(o, { ...r.args, other: r.other, text: r.args.raw && textOf(o, r), ask: askM2 }); return (i === undefined ? a : a.l[i]).make(); }; return x; }
   const kind = keepKind(o, r, d);
   if (kind === 'group') return add('group', { data: { t: 'group', g: d.g }, g: d.g, uses: [o, ...(r.other ? [r.other] : [])], ...(r.from ? { from: r.from } : {}), remake: async () => { const a = await r.op.run(o, { ...r.args, other: r.other, text: r.args.raw && textOf(o, r), ask: askM2 }), e = i === undefined ? a : a.l[i], g = e.g || e; return { data: { t: 'group', g }, g }; } });
   const ring = r.into ? r.into(o, add) || add.auto(auto.Q) : o.ring || o, def = i === undefined ? r.code : j === undefined ? `(${r.code})#${i}` : `((${r.code})#${i})#${j}`;
@@ -158,8 +168,9 @@ function moduleTex(d, R) {
   return `\\operatorname{im} ${matrixTex(g)} \\Big/ \\operatorname{im} ${matrixTex(r)}`;
 }
 Object.assign(window, { nameTex, gensTex, moduleTex, matrixTex });
-const baseOf = o => { const R = o.ring || o; return R.self ? R.self.tex : nameTex(R.name); };
+const baseOf = o => { const R = o.ring || o; if (R.type === 'Z') return '\\mathbb{Z}'; return R.self ? R.self.tex : nameTex(R.name); };
 function tex(d, o, r) {
+  if (d.t === 'obj') return d.tex;
   const kind = r && keepKind(o, r, d);
   if (kind === 'variety' && d.t === 'ideal') return varietyTex(d, o);
   if (kind === 'vec') return spaceTex(d, baseOf(o));
@@ -191,6 +202,7 @@ const SHOW = {
   },
   homology: (d, o, r) => el('div', {}, ...d.l.map((p, i) => item(math(`H_{${p.l[0].v}} = ${moduleTex(p.l[1], baseOf(o))}`), keepButton(() => keep(o, r, p.l[1], i, 1))))),
   tangent: d => el('div', {}, item(`Dimension ${d.l[0].v}. The variety has dimension ${d.l[1].v} there, so the point is ${d.l[0].v === d.l[1].v ? 'smooth' : 'singular'}.`), d.l[2].g.filter(x => x !== '0').length ? item('Equations: ' , math(d.l[2].g.map(x => `${x} = 0`).join(',\\quad '))) : ''),
+  ...(window.DRAW || {}),
   points: d => el('div', {}, item(plural(d.l.length, 'point')), item(d.l.slice(0, 200).map(x => `(${x.v})`).join('  ') + (d.l.length > 200 ? ' …' : '')))
 };
 function rowsView(d, o) {
@@ -205,7 +217,7 @@ function answer(d, o, r) {
     case 'bool': return el('span', { textContent: d.v ? 'yes' : 'no' });
     case 'text': return el('div', {}, d.v);
     case 'steps': return el('div', { className: 'steps' }, ...d.l.map(x => el('div', {}, math(x))));
-    case 'values': return el('div', {}, ...d.v.flatMap((x, i) => [el('span', { className: 'val' }, math(x + (i < d.v.length - 1 ? ',' : ''))), ' ']));
+    case 'values': return el('div', { className: 'vals' }, ...d.v.flatMap((x, i) => [el('span', { className: 'val' }, math(x + (i < d.v.length - 1 ? ',' : ''))), ' ']));
     case 'rows': return rowsView(d, o);
     case 'groups': return el('div', {}, ...d.l.map(g => item(math(`\\text{order } ${g.n}:\\quad ${groupTex(g)}`), keepButton(() => add('group', { data: { t: 'group', g }, g, uses: [o] })))));
     case 'group': return item(math(groupTex(d.g) + `,\\quad \\text{order } ${d.g.n}` + (d.more ? `,\\quad ${d.more}` : '')));
@@ -416,8 +428,8 @@ const VIEW = { ideal: 'Ideals', ring: 'Ideals', module: 'Submodules', group: 'Su
 let place = null;
 function viewsOf(o) { // the pictures we can draw of an object: [{ key, label, draw(box) }], where draw may return a function that places things
   if (!o || o.error || !o.data) return [];
-  const P = hasPrimes(o), C = (KINDS[o.kind].chains || []).filter(c => !c.when || c.when(o)), E = exponents(o), Gr = graphOf(o), F = VIEW[o.kind] && !(o.kind === 'ring' && o.type === 'polyZ' && !objs.some(x => x.ring === o)) ? family(o) : null;
-  return [F && ['inside', VIEW[o.kind], box => drawFamily(box, F, o)], P && ['primes', o.kind === 'module' ? 'Fibers' : o.kind === 'variety' ? 'Graph' : 'Primes', box => drawPrimes(box, o)], C.length && ['chain', 'Chains', box => drawChain(box, o, C)], E && ['stairs', 'Staircase', box => drawStairs(box, o, E)], Gr && ['graph', 'Graph', box => Gr(box)], o.kind === 'polynomial' && Galoisian(o) && ['galois', 'Galois group', box => drawGalois(box, o)], KINDS[o.kind].map && ['map', 'Kernel and image', box => drawMap(box, o)], ...(o.kind === 'group' ? [...Realize.of(o.g).map(S => [S.key, S.label, box => { Realize.draw(o, box, S); }]), o.g.n > 1 && o.g.n <= 60 && ['cayley', 'Cayley graph', box => { Realize.cayley(o, box); }]] : [])]
+  const P = hasPrimes(o), C = (KINDS[o.kind].chains || []).filter(c => (!c.when || c.when(o)) && (!inLocal(o) || c.local)), E = exponents(o), Gr = graphOf(o), F = VIEW[o.kind] && !(o.kind === 'ring' && o.type === 'polyZ' && !objs.some(x => x.ring === o)) ? family(o) : null;
+  return [F && ['inside', VIEW[o.kind], box => drawFamily(box, F, o)], P && ['primes', o.kind === 'module' ? 'Fibers' : o.kind === 'variety' ? 'Graph' : 'Primes', box => drawPrimes(box, o)], C.length && ['chain', 'Chains', box => drawChain(box, o, C)], E && ['stairs', 'Staircase', box => drawStairs(box, o, E)], Gr && ['graph', 'Graph', box => Gr(box)], FieldExt.can(o) && ['galois', 'Galois group', box => FieldExt.action(o, box)], FieldExt.can(o) && ['corr', 'Subfields and subgroups', box => FieldExt.lattice(o, box)], ...(KINDS[o.kind].views ? KINDS[o.kind].views(o) : []), KINDS[o.kind].map && ['map', 'Kernel and image', box => drawMap(box, o)], ...(o.kind === 'group' ? [...Realize.of(o.g).map(S => [S.key, S.label, box => { Realize.draw(o, box, S); }]), o.g.n > 1 && o.g.n <= 60 && ['cayley', 'Cayley graph', box => { Realize.cayley(o, box); }]] : [])]
     .filter(Boolean).map(([key, label, draw]) => ({ key, label, draw, few: key === 'inside' && F.nodes.length < 2 }));
 }
 function drawBar() {
@@ -541,16 +553,16 @@ async function change(o, d, { made, typed, name } = {}) { // d: the new definiti
   for (const x of S) {
     const v = 'o' + ++count; let e = null; const parent = x !== o && S.find(y => y !== x && y.error && madeFrom(x, y));
     try {
-      if (parent) throw new Bad(`\\(${nameTex(parent.name)}\\) is not defined.`);
+      if (parent) throw new Bad(`\\(${nameTex(parent.name)}\\) is not defined.`); if (x !== o && x.ring && x.ring.type === 'Zn') throw new Bad(`We cannot build on \\(\\mathbb{Z}/${x.ring.n}\\) as a ring.${isPrimeNo(x.ring.n) ? ` For the field, make F${x.ring.n}.` : ''}`); if (x !== o && x.ring && x.ring.local && x.kind !== 'ideal' || x.quot && x.quot.ring.local) throw new Bad('In this local ring we compute only with ideals.'); if (x !== o && x.kind === 'variety' && x.ring && !isPoly(x.ring)) throw new Bad('A variety needs a polynomial ring over a field.');
       if (x === o) assign(x, typeof d === 'function' ? await d() : d, v);
       else if (x.remake) assign(x, await x.remake(), v);
       else if (x.typed) assign(x, TYPED[x.kind].read(x.typed, x), v);
       else if (x.made) { const f = { ...x.made.vals }; for (const k in f) if (f[k] && f[k].field) f[k] = { ...f[k], code: f[k].field.v }; assign(x, KINDS[x.kind].ways[x.made.way].make(f), v); }
       else if (x.quot) assign(x, quotientRing(x.quot), v);
-      else if (!x.def) throw new Bad('This was chosen in the object before the change.');
+      else if (!x.def) throw new Bad(x.g && x.g.parent && S.some(y => y.kind === 'group' && y !== x) ? `This subgroup was chosen before \\(${nameTex(S.find(y => y.kind === 'group').name)}\\) changed.` : 'This was chosen before the change.');
       else { for (const k of ['def', 'pre', 'post', 'put']) if (x[k]) x[k] = swap(x[k]).replace(new RegExp(`(?<![A-Za-z0-9])${x.v}(q?)\\b`, 'g'), `${v}$1`); if (x.script) x.script = x.script.map(s => swap(s)); if (x.coef && x.coef.field) x.coef = { ...x.coef, code: x.coef.field.v }; }
     } catch (z) { if (!(z instanceof Bad || z instanceof Groups.GroupError)) throw z; e = z.message; }
-    ren.push([x.v, v]); x.v = v; for (const k of ['pics', 'spec', 'chains', 'gal', 'prime', 'learned']) delete x[k];
+    ren.push([x.v, v]); x.v = v; for (const k of ['pics', 'spec', 'chains', 'gal', 'gx', 'extP', 'prime', 'learned']) delete x[k]; if (x.kind === 'polynomial') delete x.ext;
     if (e) { x.error = e; delete x.data; } else if (x.def) { const a = await send(lineOf(x)); delete x.error; if (a.error) delete x.data; Object.assign(x, a); } else delete x.error;
     x.results = []; if (form) drawLeft(); else draw();
   }
@@ -565,6 +577,7 @@ function again(x, r, S) {
 }
 const homogeneous = o => { const x = o.quot || o, d = x.data || {}; return d.h ?? d.homog; };
 const missing = (o, op, g, other) => { // why we cannot use this option, or '' when we can, or null when it does not belong here
+  if (inLocal(o) && !g.local) return null;
   for (const x of [g, op]) if (x.when && !x.when(o, other)) return x.need || x.when.need || null;
   return op.homog && homogeneous(o) === false ? 'This needs generators whose terms all have the same degree.' : '';
 };
@@ -656,7 +669,7 @@ function draw() {
   if (was) { const b = [...$(was[0]).querySelectorAll('button')].find(b => b.textContent === was[1]); if (b) b.focus({ preventScroll: true }); } if (find) { const f = p.querySelector('.find'); if (f) f.focus(); }
 }
 function example(x) {
-  let last = null; const go1 = (o, label) => { last = o; if (onPlane()) return; o.ready.then(() => { if (o.error) return; for (const g of KINDS[o.kind].groups) if (!g.when || g.when(o)) for (const op of g.ops) if (call(op.label, o) === label && (!op.when || op.when(o))) { run.quiet = true; run(o, op); run.quiet = false; return; } }); };
+  let last = null; const go1 = (o, label, a) => { last = o; if (onPlane() && !a) return; Promise.all([o.ready, a && a.other && a.other.ready]).then(() => { if (o.error) return; for (const g of KINDS[o.kind].groups) if (!g.when || g.when(o)) for (const op of g.ops) if (call(op.label, o) === label && (!op.when || op.when(o))) { if (a) { run(o, op, { ...a, quiet: true }); if (onPlane()) Plane.sync(); return; } run.quiet = true; run(o, op); run.quiet = false; return; } }); };
   go1.later = (o, L) => { last = o; if (onPlane()) return; [...L].reverse().forEach(l => go1(o, l)); };
   x.make((k, d, n) => add(k, d, n && !taken(n) ? n : undefined), go1, views); if (last) { sel = last; start = false; draw(); if (!onPlane()) learn(last); }
 }
@@ -671,7 +684,7 @@ function script() {
 $('showcode').onclick = () => { const c = $('code'); c.hidden = !c.hidden; $('showcode').textContent = c.hidden ? 'Show as Macaulay2 code' : 'Hide the code'; draw(); };
 $('defs').onclick = () => { views.defs = !views.defs; $('defs').classList.toggle('on', views.defs); $('defs').setAttribute('aria-pressed', !!views.defs); draw(); };
 $('stop').onclick = restart;
-window.Calc = { el, rich, math, call, link, typeset, matrixTex, tex, objTex, nameTex, answer, typeName, rowName, options, partners, missing, asksNumber, inputs, run, go, keep, keepKind, create, register, add, same, taken, freshName, redefine, madeFrom, mentions, remove, viewsOf, drawForm, openForm, example, script, askM2, usable, exponents, numbers, SHOW, shownTex, value,
+window.Calc = { make(kind, d, o) { try { const x = add(kind, d()); x.uses = [...(x.uses || []), o].filter(Boolean); sel = x; draw(); return x; } catch (e) { if (!(e instanceof Bad || e instanceof Groups.GroupError)) throw e; if (o && o.gx) { o.gx.msg = e.message; } if (window.Plane && Plane.on) Plane.tell(e.message); } }, el, rich, math, call, link, typeset, matrixTex, tex, objTex, nameTex, answer, typeName, rowName, options, partners, missing, asksNumber, inputs, run, go, keep, keepKind, create, register, add, same, taken, freshName, redefine, madeFrom, mentions, remove, viewsOf, drawForm, openForm, example, script, askM2, usable, exponents, numbers, SHOW, shownTex, value,
   get objs() { return objs; }, get gone() { return gone; }, get sel() { return sel; }, set sel(o) { sel = o; }, get form() { return form; }, set form(f) { form = f; }, get undo() { return undo; }, back() { ({ objs, gone, sel } = undo); undo = null; draw(); }, idle: () => queue, draw };
 if (window.Plane) Plane.begin();
 draw();

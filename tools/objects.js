@@ -42,7 +42,7 @@ function poly(s, vars) {
     else if (c === '^') { const e = /^\^\s*(?:\(\s*(\d+)\s*\)|(\d+))/.exec(s.slice(i)); if (!e || prev !== 'atom') throw new Bad('Powers need a whole number, like x^2.'); out += '^' + (e[1] || e[2]); i += e[0].length; }
     else if (c === '/') { const e = /^\/\s*(\d+)/.exec(s.slice(i)); if (!e || prev !== 'atom') throw new Bad('We can only divide by numbers.'); out += '*(1/' + e[1] + ')'; i += e[0].length; }
     else if ('+-*'.includes(c)) { if (c === '*' && prev !== 'atom') throw new Bad('Something is missing before *.'); if (prev === 'op' && /[+\-*]$/.test(out)) throw new Bad('Two signs in a row in ' + s.trim() + '.'); out += c; i++; prev = 'op'; }
-    else if (/[A-Za-z]/.test(c)) throw new Bad(c + ' is not a variable here. The variables are ' + (vars.map(x => x.replace('_', '')).join(', ') || 'none') + '.');
+    else if (/[A-Za-z]/.test(c)) throw new Bad(vars.length ? c + ' is not a variable here. The variables are ' + vars.map(x => x.replace('_', '')).join(', ') + '.' : 'This ring has no variables, so we cannot use ' + c + '.');
     else throw new Bad('We cannot read ' + c + '.');
   }
   if (depth || prev !== 'atom') throw new Bad('Check ' + s.trim() + '. Something is missing.');
@@ -117,7 +117,7 @@ const grid = (id, label, size) => ({ id, label, type: 'grid', size });
 const choice = (id, label, opts) => ({ id, label, type: 'choice', opts });
 const object = (id, label, kinds, o = {}) => ({ id, label, type: 'object', kinds: [].concat(kinds), ...o });
 const COEF = { id: 'coef', label: 'Coefficients', type: 'coef' };
-const usableRing = R => R.type !== 'Zn';
+const usableRing = R => R.type !== 'Zn' && !R.local, inLocal = o => !!(o.local || o.ring && o.ring.local);
 const RING = (o = {}) => object('ring', 'In the ring', 'ring', { ok: usableRing, autos: [auto.Qxyz, auto.Qx, auto.Z], ...o });
 const KINDS = {}, AREAS = [], EXAMPLES = [];
 
@@ -137,6 +137,7 @@ jcx = C -> ((lo,hi) := concentration C;
 disp = X -> if instance(X, Ideal) then "{\"t\":\"ideal\",\"h\":" | toString isHomogeneous X | ",\"g\":" | (jl apply(flatten entries generators X, tx)) | "}"
   else if instance(X, Module) then jmod X
   else if instance(X, Complex) then jcx X
+  else if instance(X, ComplexMap) then ((lo,hi) := concentration source X; "{\"t\":\"chainmap\",\"lo\":" | toString lo | ",\"maps\":" | (jl (for i from lo to hi list jmat matrix X_i)) | "}")
   else if instance(X, BettiTally) then "{\"t\":\"betti\",\"b\":" | (jl apply(pairs X, p -> jl {toString p#0#0, toString p#0#2, toString p#1})) | "}"
   else if instance(X, List) then "{\"t\":\"list\",\"l\":" | (jl apply(X, disp)) | "}"
   else if instance(X, RingMap) then "{\"t\":\"ringmap\",\"g\":" | (jl apply(flatten entries matrix X, tx)) | "}"

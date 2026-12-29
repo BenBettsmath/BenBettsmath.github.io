@@ -45,7 +45,7 @@ KINDS.ring = {
     ] },
     { title: 'Degree', num: '2', when: overField, ops: [ { label: 'Basis', homog: true, code: o => o.quot ? `flatten entries basis(@, comodule ${I(o)})` : 'flatten entries basis(@, $)', tex: '$_{@}', say: 'Monomials that form a basis of the part of \\($\\) in degree \\(@\\).' } ] },
     { title: 'Make a new object', when: m2, ops: [
-      { label: 'New ideal', open: { kind: 'ideal', field: 'ring' } }, { label: 'New polynomial', when: o => o.vars.length, need: 'This ring has no variables.', open: { kind: 'polynomial', field: 'ring' } }, { label: 'New matrix', open: { kind: 'matrix', field: 'ring' } }, { label: 'New module', open: { kind: 'module', field: 'ring', way: 1 } }, { label: 'The ideal it is a quotient by', also: o => `\\(${nameTex(o.quot.name)}\\)`, when: isQuot, make: o => restored(o.quot) }, { label: 'Affine variety', also: o => `\\(V(${nameTex(o.quot.name)})\\)`, when: o => isQuot(o) && isPoly(o.quot), make: (o, add) => add('variety', { def: `ideal generators ${o.quot.v}`, ring: o.quot.ring, proj: false }) },
+      { label: 'New ideal', open: { kind: 'ideal', field: 'ring' } }, { label: 'New polynomial', when: o => o.vars.length, need: 'This ring has no variables.', open: { kind: 'polynomial', field: 'ring' } }, { label: 'New matrix', open: { kind: 'matrix', field: 'ring' } }, { label: 'New module', open: { kind: 'module', field: 'ring', way: 1 } }, { label: 'Its ideal', also: o => `\\(${nameTex(o.quot.name)}\\)`, when: isQuot, make: o => restored(o.quot) }, { label: 'Affine variety', also: o => `\\(V(${nameTex(o.quot.name)})\\)`, when: o => isQuot(o) && isPoly(o.quot), make: (o, add) => add('variety', { def: `ideal generators ${o.quot.v}`, ring: o.quot.ring, proj: false }) },
       { label: o => o.quot ? `As a module over ${o.quot.ring.name}` : 'As a module over R', also: o => `\\(${nameTex(o.name)}\\) as a module`, when: isQuot, make: (o, add) => add('module', { def: `comodule ${o.quot.v}`, ring: o.quot.ring }) },
       { label: 'New variety', when: isPoly, open: { kind: 'variety', field: 'ring' } }, { label: 'New ring map from it', when: o => o.vars.length, need: 'This ring has no variables.', open: { kind: 'ringmap', field: 'R' } } ] }
   ]
@@ -185,6 +185,7 @@ KINDS.polynomial = {
 // ---------- field ----------
 // q names the plain quotient ring (letter q in place of o), where we compute with elements
 const numberField = (f, a) => ({ def: `toField o@q`, pre: `o@q = QQ[symbol ${a}]/ideal(${f}); if not isPrime ideal o@q then error "the polynomial is reducible over QQ, so the quotient is not a field"`, type: 'field', number: true, vars: [a], coef: QQ, put: 'putField o@q', shown: `toField(QQ[${a}]/ideal(${f}))`, script: [`o@q = QQ[${a}]/ideal(${f})`, 'o@ = toField o@q'] });
+window.numberField = numberField;
 const inField = input(o => 'like ' + o.vars[0] + ' + 1', (o, s) => { const e = poly(s, o.vars); return /[A-Za-z]/.test(e) ? e : `(${e})_${o.v}q`; });
 const finite = o => o.q, ext = o => o.vars.length > 0;
 KINDS.field = {

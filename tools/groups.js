@@ -260,7 +260,7 @@ const splitTop = s => { const out = ['']; let d = 0; for (const c of s) { if ('(
 function element(G, s) {
   const t = plainOf(s); if (!t) throw new GroupError('Enter an element.');
   if (!G._pl) G._pl = new Map(all(G).map(i => [G.plain(i).replace(/\s/g, ''), i]));
-  const k = G._pl.get(t.replace(/\s/g, '')); if (k !== undefined) return k;
+  const k = G._pl.get(t.replace(/\s/g, '')); if (k !== undefined) return k; if (t === '1') return 0;
   if (G.parent) { const g = element(G.parent, s), i = G.at[g]; if (i < 0) throw new GroupError(`${s.trim()} is not in this subgroup.`); return i; }
   if (G.perms) { const d = G.perms[0].length, p = readCycles(s, d), i = p.length > d ? -1 : G.perms.findIndex(q => q.every((x, j) => x === p[j])); if (i < 0) throw new GroupError(`${s.trim()} is not in this group.`); return i; }
   const nm = G.allNames || G.names, gs = G.allGens || G.gens; if (nm) return readWord(s, nm).reduce((x, g) => G.mul(x, g > 0 ? gs[g - 1] : G.inv[gs[-g - 1]]), 0);

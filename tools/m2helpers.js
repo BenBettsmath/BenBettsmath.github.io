@@ -1,7 +1,52 @@
 // Macaulay2 functions that the page adds. The session code shows the ones it uses.
 const HELPERS = {
+  localAt: String.raw`localAt = (I, P) -> (
+    if not isSubset(I, P) then ideal(1_(ring I)) else intersect select(primaryDecomposition I, Q -> isSubset(Q, P)))`,
+  localDim: String.raw`localDim = (I, P) -> (
+    J := localAt(I, P); if J == 1 then -1 else codim P - min apply(minimalPrimes J, codim))`,
+  localLength: String.raw`localLength = (M, P) -> (
+    J := localAt(annihilator M, P); if J == 1 then return 0; if localDim(J, P) > 0 then error "the length is infinite";
+    degree(M / (J * M)) // degree comodule P)`,
+  localDepth: String.raw`localDepth = (M, P) -> (
+    R := ring M; for i from 0 to codim P do if rank(Ext^i(comodule P, M) ** (R/P)) > 0 then return i; infinity)`,
+  toOrigin: String.raw`toOrigin = (I, P) -> (
+    R := ring I; a := apply(gens R, x -> x % P); if not all(a, c -> isConstant c) then error "this needs a point with coordinates in the field";
+    (map(R, R, apply(numgens R, i -> R_i + a#i))) I)`,
+  localCohomologyDims: String.raw`localCohomologyDims = M -> (
+    R := ring M; n := numgens R; w := sum(gens R, x -> first degree x);
+    E := apply(n+1, i -> prune Ext^(n-i)(M, R^{-w})); L := select(n+1, i -> E#i != 0); if #L == 0 then return {{0, 0}, {}};
+    top := max apply(L, i -> -min apply(degrees E#i, first)); lo := min(top - 8, -3); hi := max(top, 0);
+    {{lo, hi}, apply(L, i -> {i, -min apply(degrees E#i, first), apply(toList(lo..hi), d -> hilbertFunction(-d, E#i)), E#i})})`,
+  sheafCohomologyDims: String.raw`sheafCohomologyDims = (M, lo, hi) -> (
+    R := ring M; n := numgens R; w := sum(gens R, x -> first degree x); h := (i, d) -> hilbertFunction(-d, Ext^(n-i)(M, R^{-w}));
+    apply(max(1, dim M), i -> apply(toList(lo..hi), d -> if i == 0 then hilbertFunction(d, M) - h(0, d) + h(1, d) else h(i+1, d))))`,
+  localCohomologySupport: String.raw`localCohomologySupport = I -> (
+    R := ring I; n := numgens R; if I == 0 then return {0}; if I == 1 then return {};
+    if all(I_*, f -> size f == 1) then (J := radical monomialIdeal I; return select(n+1, i -> Ext^i(comodule ideal J, R^1) != 0));
+    J0 := trim radical I; r := min(numgens J0, n); P := minimalPrimes J0; yes := unique sort apply(P, codim); g := min yes;
+    maybe := select(toList(g..r), i -> not member(i, yes) and i != n);
+    if member(n-1, maybe) and isHomogeneous J0 then (
+        E := i -> Ext^(n-i)(comodule J0, R^{-sum(gens R, x -> first degree x)}); c := hilbertFunction(0, comodule J0) - hilbertFunction(0, E 0) + hilbertFunction(0, E 1);
+        maybe = delete(n-1, maybe); if c > 1 then yes = sort append(yes, n-1));
+    if #maybe == 0 then return yes;
+    if char R != 0 or n > 3 then error("we know that it is nonzero for i = " | demark(", ", apply(yes, toString)) | ", but we cannot decide i = " | demark(", ", apply(maybe, toString)));
+    needsPackage "Dmodules"; X := getSymbol "X"; D := getSymbol "D";
+    W := (coefficientRing R)(monoid[(apply(n, i -> X_i)) | (apply(n, i -> D_i)), WeylAlgebra => apply(n, i -> X_i => D_i)]);
+    H := (value "localCohom") ideal apply(I_*, f -> (map(W, R, apply(n, i -> W_i))) f); sort select(keys H, i -> H#i != 0))`,
+  chainMapOf: String.raw`chainMapOf = (f, C, D) -> map(D, C, i -> map(D_i, C_i, f_i))`,
+  chainMapFrom: String.raw`chainMapFrom = (C, D, L) -> (
+    lo := (concentration C)#0; f := map(D, C, i -> if i-lo < #L and i >= lo then (
+        if numRows L#(i-lo) != rank D_i or numColumns L#(i-lo) != rank C_i then error("in degree " | toString i | " the matrix should have " | toString rank D_i | " rows and " | toString rank C_i | " columns");
+        map(D_i, C_i, L#(i-lo))) else map(D_i, C_i, 0));
+    if not isCommutative f then error "the squares do not commute, so this is not a chain map"; f)`,
+  coneSequence: String.raw`coneSequence = f -> (
+    K := cone f; (lo, hi) := concentration K; apply(reverse toList(lo..hi), i -> {i, prune HH_i source f, prune HH_i target f, prune HH_i K}))`,
+  localPart: String.raw`localPart = I -> (
+    R := ring I; m := ideal vars R;
+    if not isSubset(I, m) then ideal(1_R) else if isHomogeneous I then I
+    else intersect select(primaryDecomposition I, Q -> isSubset(Q, m)))`,
   maximalRegularSequence: String.raw`maximalRegularSequence = I -> (
-    R := ring I; g := select(flatten entries generators I, f -> f != 0);
+    setRandomSeed 7; R := ring I; g := select(flatten entries generators I, f -> f != 0);
     if I == ideal(1_R) then error "a regular sequence needs a proper ideal";
     J := ideal(0_R); out := {}; h := isHomogeneous I;
     good := f -> f != 0 and (J : ideal f) == J;
@@ -117,6 +162,13 @@ const HELPERS = {
     m := s -> if #s == 0 then 1_R else fold(lcm, apply(s, i -> g#i));
     F := apply(n+1, k -> R^(apply(S#k, s -> -degree m s)));
     complex apply(toList(1..n), k -> map(F#(k-1), F#k, (i,j) -> (
+        s := S#k#j; t := S#(k-1)#i;
+        if isSubset(t, s) then (-1)^(position(s, a -> not member(a, t))) * (m s // m t) else 0_R))))`,
+  cellularComplex: String.raw`cellularComplex = (I, S) -> (
+    R := ring I; g := flatten entries generators I; n := #S - 1;
+    m := s -> if #s == 0 then 1_R else fold(lcm, apply(s, i -> g#i));
+    F := apply(n+1, k -> R^(apply(S#k, s -> -degree m s)));
+    if n < 1 then complex F#0 else complex apply(toList(1..n), k -> map(F#(k-1), F#k, (i,j) -> (
         s := S#k#j; t := S#(k-1)#i;
         if isSubset(t, s) then (-1)^(position(s, a -> not member(a, t))) * (m s // m t) else 0_R))))`,
   grade: String.raw`grade = I -> (
