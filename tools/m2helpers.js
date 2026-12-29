@@ -140,7 +140,7 @@ const HELPERS = {
     {if p then "prime" else "no", if r then "radical" else "no", toString isHomogeneous I, toString dim I, toString codim I} | (if p then {} else zeroDivisorPair I) | (if r then {} else nilpotentElement I))`,
   isContained: String.raw`isContained = (A, B) -> if instance(A, Ideal) then isSubset(A, B) else ambient A === ambient B and isSubset(image(generators A | relations A), image(generators B | relations B))`,
   primesOver: String.raw`primesOver = J -> (
-    R := ring J; if J == ideal(1_R) then {} else if R =!= ZZ then minimalPrimes J else if J == 0 then {ideal(0_ZZ)} else (
+    R := ring J; if J == ideal(1_R) then {} else if R =!= ZZ then inOrder minimalPrimes J else if J == 0 then {ideal(0_ZZ)} else (
     g := abs (generators gb J)_(0,0); apply(toList factor g, a -> ideal(a#0))))`,
   primeChain: String.raw`primeChain = I -> (
     R := ring I; Q := select(primesOver ideal(0_R), p -> isSubset(p, I)); L := if #Q == 0 then {} else {Q#0}; again := #L > 0;
@@ -170,5 +170,8 @@ const HELPERS = {
     M := source f; N := target f; C := ((generators K) // (generators M | relations M))^(toList(0..numgens M - 1));
     subquotient(generators N * matrix f * C, relations N))`,
   preimageOfSubmodule: String.raw`preimageOfSubmodule = (f, L) -> (
-    N := target f; Q := subquotient(generators N, relations N | generators L); kernel map(Q, source f, matrix f))`
+    N := target f; Q := subquotient(generators N, relations N | generators L); kernel map(Q, source f, matrix f))`,
+  matrixAt: String.raw`matrixAt = (M, p) -> (
+    A := presentation M; P := ring p; if ring A =!= P then A = lift(A, P); map(P^(numRows A), P^(numColumns A), (i, j) -> A_(i,j) % p))`,
+  inOrder: String.raw`inOrder = L -> apply(L, P -> if P == 0 then P else ideal rsort flatten entries generators trim P)`
 };

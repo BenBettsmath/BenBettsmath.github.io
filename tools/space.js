@@ -87,7 +87,7 @@ function primes(spec, { vars, on, reader, points, color, names = vars.map(v => v
 // over each point of the plane, the height is the dimension of the fiber
 function fibers(spec, { vars, on, segments, R, color }) {
   const H = R * .55, S = new Scene(.61 / R), zero = spec.p.find(p => p.h === 0 && p.s.every(s => s === '0')), g = rgb('#c9ced2'), fl = (x, y) => [x, y, 0], names = vars.map(v => v.replace('_', '')), base = zero ? zero.d : 0; S.axes(R, names); const lift = 0;
-  const top = Math.max(1, ...spec.p.map(p => p.d)); S.mid = [0, 0, H * top * .42]; S.tube([0, 0, 0], [0, 0, H * top * 1.12], R * .005, rgb('#9aa1a6'), 4); for (let d = 1; d <= top; d++) S.text([0, 0, H * d], String(d), { color: '#5b625c', side: true });
+  const top = Math.max(1, ...spec.p.map(p => p.d)); S.mid = [0, 0, H * top * .42]; S.tube([0, 0, 0], [0, 0, H * top * 1.12], R * .005, rgb('#9aa1a6'), 4); for (let d = 1; d <= top; d++) S.text([0, 0, H * d], String(d), { color: '#5b625c', side: true }); S.text([0, 0, H * top * 1.2], 'dim', { color: '#5b625c' });
   S.quad([fl(-R, -R), fl(R, -R), fl(R, R), fl(-R, R)], [0, 0, 1], g, .3); if (base) S.quad([[-R, -R, H * base], [R, -R, H * base], [R, R, H * base], [-R, R, H * base]], [0, 0, 1], rgb(color(base)), .45);
   for (const p of spec.p.filter(p => p.h === 1)) { const c = rgb(color(p.d)); for (const [a, b] of segments(p)) { S.tube([...a, lift], [...b, lift], R * (p === on ? .022 : .012), c, 5); if (p.d > base) { const n = unit([b[1] - a[1], a[0] - b[0], 0]); S.quad([[...a, H * base], [...b, H * base], [...b, H * p.d], [...a, H * p.d]], n, c, .5); S.tube([...a, H * p.d], [...b, H * p.d], R * .009, c, 4); } } }
   for (const p of spec.p.filter(p => p.h === 2)) for (const [x, y] of p.pts || []) { const c = rgb(color(p.d)); S.ball([x, y, lift], R * .032, c); if (p.d) { S.tube([x, y, 0], [x, y, H * p.d], R * (p === on ? .034 : .022), c, 8); S.ball([x, y, H * p.d], R * .04, c); } }
@@ -126,12 +126,27 @@ function subspaces(L) {
   const R = 1, S = new Scene(.72); S.axes(R, ['', '', '']); for (const s of L) { const c = s.on ? '#1295a3' : '#aab0b4'; if (s.b.length === 1) { const v = unit(s.b[0]); S.tube(v.map(x => -x), v, .016, rgb(c)); } if (s.b.length === 2) plate(S, unit(cross(s.b[0], s.b[1])), R, c, s.on ? .5 : .3); if (s.b.length === 3 && s.on) for (const n of [[1, 0, 0], [0, 1, 0], [0, 0, 1]]) for (const t of [-.8, .8]) { const u = n.map(x => x ? 0 : .8), a = u.findIndex(x => x), b = u.findIndex((x, i) => x && i !== a), p = (x, y) => { const q = n.map(z => z * t); q[a] = x * .8; q[b] = y * .8; return q; }; S.quad([p(-1, -1), p(1, -1), p(1, 1), p(-1, 1)], n, rgb(c), .15); } }
   S.ball([0, 0, 0], .035, rgb('#5b625c')); return S.show('The subspaces of three dimensional space');
 }
-// the projective plane as a sphere, where opposite points are the same point
+// A point of the projective plane is a line through the origin. It meets the plane z = 1 in one point, or lies in z = 0 and is a point at infinity.
+// We draw the upper half of the sphere, the plane, the curve on both, and some of the lines
 function sphere(cone, { vars, reader }) {
-  const S = new Scene(.8), c = rgb('#1295a3'), g = rgb('#aab0b4'), k = 28, at = (i, j) => { const s = Math.PI * i / k, t = 2 * Math.PI * j / k; return [Math.sin(s) * Math.cos(t), Math.sin(s) * Math.sin(t), Math.cos(s)]; };
-  for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { const Q = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]; S.tri([Q[0], Q[1], Q[2]], [Q[0], Q[1], Q[2]], g, .3); S.tri([Q[0], Q[2], Q[3]], [Q[0], Q[2], Q[3]], g, .3); } for (let j = 0; j < 60; j++) { const a = j * Math.PI / 30, b = (j + 1) * Math.PI / 30; S.tube([Math.cos(a), Math.sin(a), 0], [Math.cos(b), Math.sin(b), 0], .006, rgb('#7d858a'), 4); }
-  const ball = (x, y, z) => x * x + y * y + z * z - 1; for (const p of cone) { const F = p.s.map(s => reader(s, vars)); if (p.h === 1) { p.arc = p.arc || curve([ball, F[0]], 1.06, 44); for (const [a, b] of p.arc) S.tube(a, b, .014, c, 5); } if (p.h === 2) { p.ray = p.ray || curve(F, 1.06, 24).filter(([a, b]) => (len(a) - 1) * (len(b) - 1) <= 0).map(([a]) => unit(a)); for (const q of p.ray) S.ball(q, .035, c); } }
-  [0, 1, 2].forEach(i => { const e = [0, 0, 0]; e[i] = 1.12; S.text(e, vars[i].replace('_', ''), { italic: true }); }); return S.show('The projective plane as a sphere with opposite points identified');
+  const W = 1.75, S = new Scene(.42), c = rgb('#1295a3'), flat = rgb('#1f5fbf'), g = rgb('#aab0b4'), red = rgb('#BA0C2F'), names = vars.map(v => v.replace('_', '')), k = 32; S.mid = [0, 0, .5]; if (!view.ball) view = { a: -0.65, b: 0.3, ball: true };
+  const at = (i, j) => { const s = Math.PI / 2 * i / k, t = 2 * Math.PI * j / k; return [Math.sin(s) * Math.cos(t), Math.sin(s) * Math.sin(t), Math.cos(s)]; }; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) { const Q = [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]; S.tri([Q[0], Q[1], Q[2]], [Q[0], Q[1], Q[2]], g, .3); S.tri([Q[0], Q[2], Q[3]], [Q[0], Q[2], Q[3]], g, .3); }
+  for (let j = 0; j < 72; j++) { const a = j * Math.PI / 36, b = (j + 1) * Math.PI / 36; S.tube([Math.cos(a), Math.sin(a), 0], [Math.cos(b), Math.sin(b), 0], .008, rgb('#5b625c'), 5); }
+  S.quad([[-W, -W, 1], [W, -W, 1], [W, W, 1], [-W, W, 1]], [0, 0, 1], rgb('#7a9fd0'), .16); for (const [a, b] of [[[-W, -W, 1], [W, -W, 1]], [[W, -W, 1], [W, W, 1]], [[W, W, 1], [-W, W, 1]], [[-W, W, 1], [-W, -W, 1]]]) S.tube(a, b, .005, rgb('#7a9fd0'), 4); S.ball([0, 0, 0], .03, rgb('#5b625c'));
+  const up = p => p[2] < 0 ? p.map(x => -x) : p, on = p => [p[0] / p[2], p[1] / p[2], 1], inside = p => p[2] > .05 && Math.abs(p[0] / p[2]) < W && Math.abs(p[1] / p[2]) < W, ball = (x, y, z) => x * x + y * y + z * z - 1, seen = [];
+  const ray = p => S.tube([0, 0, 0], on(p), .004, rgb('#5b625c'), 4), far = [];
+  for (const P of cone) {
+    const F = P.s.map(s => reader(s, vars));
+    if (P.h === 1) {
+      P.arc = P.arc || curve([ball, F[0]], 1.06, 46); const L = P.arc.filter(([a, b]) => a[2] > -1e-6 && b[2] > -1e-6);
+      for (const [a, b] of L) { S.tube(a, b, .016, c, 5); if (inside(a) && inside(b)) S.tube(on(a), on(b), .016, flat, 5); if (inside(a) && !seen.some(q => len(sub(q, a)) < .33)) { seen.push(a); ray(a); } }
+      // zeros of the equation at z = 0, also where it does not change sign
+      const h = t => F[0](Math.cos(t), Math.sin(t), 0), N = 1440, v = Array.from({ length: N + 2 }, (_, i) => h(Math.PI * i / N)), top = Math.max(...v.map(Math.abs)); if (top > 1e-12) for (let i = 0; i < N; i++) { let a = Math.PI * i / N, b = Math.PI * (i + 1) / N; if (Math.abs(v[i]) < 1e-13 * top) far.push(a); else if (v[i] * v[i + 1] < 0) { for (let t = 0; t < 50; t++) { const m = (a + b) / 2; if (h(m) * v[i] > 0) a = m; else b = m; } far.push(a); } else { const w = v[i ? i - 1 : N - 1]; if (Math.abs(v[i]) < Math.abs(w) && Math.abs(v[i]) <= Math.abs(v[i + 1]) && Math.abs(v[i]) < 2e-5 * top) far.push(a); } }
+    }
+    if (P.h === 2) { P.ray = P.ray || curve(F, 1.06, 24).filter(([a, b]) => (len(a) - 1) * (len(b) - 1) <= 0).map(([a]) => up(unit(a))); for (const q of P.ray) { S.ball(q, .035, c); if (q[2] > 1e-6 && inside(q)) { S.ball(on(q), .035, flat); ray(q); } else if (Math.abs(q[2]) < 1e-3) S.ball(q.map(x => -x), .035, red); } }
+  }
+  const pts = []; for (const t of far) if (!pts.some(s => Math.min(Math.abs(s - t), Math.PI - Math.abs(s - t)) < .01)) pts.push(t); for (const t of pts) for (const e of [1, -1]) S.ball([e * Math.cos(t), e * Math.sin(t), 0], .045, red);
+  S.text([-W, W, 1.12], `${names[2]} = 1`, { color: '#1f5fbf' }); S.text([.8, -.8, -.08], `${names[2]} = 0`, {}); return S.show('The projective plane: the upper half of a sphere, the plane where the last coordinate is 1, and the curve on both');
 }
 function lattice(L, p, names, color) { const m = (p - 1) / 2, S = new Scene(1.05 / p), P = v => v.map(x => x - m); for (const [v, d] of L) S.ball(P(v), d > 0 ? .2 : .06, rgb(d > 0 ? color(d) : '#b9bfc3'), d > 0 ? 8 : 4); [0, 1, 2].forEach(i => { const q = [0, 0, 0]; q[i] = p - .3; S.tube(P([0, 0, 0]), P(q), .025, rgb('#9aa1a6'), 4); q[i] = p; S.text(P(q), names[i], { italic: true }); }); return S.show('All points with coordinates in the field'); }
 const usual = () => { if (view.stairs) view = { a: -0.65, b: 0.42 }; };

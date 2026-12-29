@@ -6,9 +6,9 @@ const point = input(o => 'like ' + (o.proj ? '1, ' + Array(n(o)).fill(0).join(',
 const eqs = (label, autos, isProj) => ({ label, fields: [object('ring', isProj ? 'Homogeneous coordinates in' : 'Coordinates in', 'ring', { ok: isPoly, autos }), text('f', 'Equations', '', f => isProj ? (f.ring && letters(f.ring).includes('w') ? 'like xw - yz' : 'like y^2z - x^3') : 'like y^2 - x^3')], make: f => ({ def: `${use(f.ring)}ideal(${listIn(f.ring, f.f).join(', ')})`, ring: f.ring, proj: isProj, post: isProj ? 'homog o@' : undefined }) });
 const rel = o => o.proj ? `saturate(~, ideal vars §)` : '~', clean = (o, code) => rel(o).replace('~', code);
 // (x_0, ..., x_n) has no points in projective space, so it does not count as a component
-const comps = o => o.proj ? 'select(minimalPrimes $, P -> dim P > 0)' : 'minimalPrimes $';
+const comps = o => o.proj ? 'inOrder select(minimalPrimes $, P -> dim P > 0)' : 'inOrder minimalPrimes $';
 KINDS.variety = {
-  label: 'Variety', names: 'XYZVWC', main: ['Components', 'Is it smooth?', 'Singular locus', 'Its ideal'],
+  label: 'Variety', names: 'XYZVWC', main: ['Associated primes', 'Components', 'Is it smooth?', 'Singular locus'],
   about: { code: o => `(L -> {${o.proj ? 'dim $ - 1' : 'dim $'}, #L} | L) (${comps(o)})`.replace(/\$/g, o.v), say: (L, o) => { const [d, n] = L; return +n === 0 ? 'It is empty.' : `It has dimension \\(${d}\\). ` + (+n === 1 ? 'It is irreducible.' : `It has \\(${n}\\) irreducible components.`); } },
   tex: o => o.data ? varietyTex(o.data, o) : '\\cdots',
   ways: [ eqs('Affine', [auto.Qxyz, auto.Qxy], false), eqs('Projective', [auto.Qxyzw, auto.Qxyz], true),
@@ -17,7 +17,7 @@ KINDS.variety = {
     { title: 'Compute', ops: [
       { label: 'Dimension', code: o => proj(o) ? 'dim $ - 1' : 'dim $', say: 'The largest dimension of a component. The empty set has dimension \\(-1\\).' },
       { label: 'Degree', when: proj, code: 'degree $', say: 'For a variety of dimension \\(d\\) with the ideal shown, the number of points in which it meets \\(d\\) general hyperplanes over an algebraically closed field, counted with multiplicity.' },
-      { label: 'Components', code: o => comps(o), as: 'variety', say: o => `The irreducible components over \\(${o.ring.coef.field ? nameTex(o.ring.coef.field.name) : o.ring.coef.tex}\\). They can split further over a larger field.` },
+      { label: 'Components', place: true, code: o => comps(o), as: 'variety', say: o => `The irreducible components over \\(${o.ring.coef.field ? nameTex(o.ring.coef.field.name) : o.ring.coef.tex}\\). They can split further over a larger field.` },
       { label: 'Ideal of the variety', code: 'radical $', tex: 'I($)', say: 'By the Nullstellensatz, the polynomials that vanish on \\($\\) over an algebraic closure form the radical of the ideal of the equations.' },
       { label: 'Hilbert polynomial', when: proj, code: 'hilbertPolynomial(comodule $, Projective => false)', say: 'For large \\(i\\), its value at \\(i\\) is the dimension of the part of the coordinate ring in degree \\(i\\).' },
       { label: 'Arithmetic genus', when: proj, code: 'genus $', say: '\\((-1)^d (P(0) - 1)\\), where \\(d\\) is the dimension and \\(P\\) is the Hilbert polynomial. For a smooth curve that is connected over an algebraic closure this is the genus.' }
@@ -39,12 +39,15 @@ KINDS.variety = {
       { label: 'Remove it', code: o => clean(o, 'saturate($, #)'), as: 'variety', tex: '\\overline{$ \\setminus #}', say: 'The closure of the points of \\($\\) that are not in \\(#\\).' }
     ] },
     { title: 'Make a new object', ops: [
-      { label: 'Its ideal', make: (o, add) => add('ideal', { def: `radical ${o.v}`, ring: o.ring }) },
-      { label: 'Coordinate ring', make: (o, add) => { const J = add('ideal', { def: `radical ${o.v}`, ring: o.ring }); return add('ring', quotientRing(J)); } },
+      { label: 'Its ideal', also: 'ideal', make: o => oneIdeal(o.ring, `radical ${o.v}`) },
+      { label: 'Coordinate ring', also: 'coordinate ring', make: async (o, add) => add('ring', quotientRing(await oneIdeal(o.ring, `radical ${o.v}`))) },
       { label: 'Projective closure', when: aff, make: (o, add) => { const v = o.ring.vars.map(x => x.split('_')[0]), h = [...'whtuvzsabc'].find(c => !v.includes(c) && !(o.ring.coef.field && o.ring.coef.field.vars.includes(c))), S = add('ring', polyRing([...o.ring.vars, h], o.ring.coef)); return add('variety', { def: `projectiveClosure(${o.v}, ${S.v})`, ring: S, proj: true }); } },
       { label: 'Chart where the last variable is 1', when: o => proj(o) && o.ring.vars.length > 1, make: (o, add) => { const V = o.ring.vars, S = add('ring', polyRing(V.slice(0, -1), o.ring.coef)); return add('variety', { def: `(map(${S.v}, ${o.ring.v}, gens ${S.v} | {1})) ${o.v}`, ring: S, proj: false }); } } ] }
   ]
 };
+// what we can do with the ideal of the equations, without going to it first
+const skip = ['Dimension', 'Degree'], eq = o => `I_{${nameTex(o.name)}}`;
+KINDS.variety.groups.splice(-1, 0, ...KINDS.ideal.groups.filter(g => ['Decompose', 'Is it', 'Resolve', 'Measure', 'Generators', 'With the element'].includes(g.title) && !(g.when && g.when({ ring: { type: 'Z', vars: [] } }))).map(g => ({ ...g, title: 'Ideal of the equations: ' + g.title.toLowerCase().replace(/^is it$/, 'properties'), ops: g.ops.filter(op => !skip.includes(op.label)).map(op => ({ ...op, alias: eq, label: g.title === 'Is it' ? `Is the ideal ${op.label}` : op.label })) })));
 window.varietyTex = (d, o) => d.g.some(x => x === '1') ? '\\varnothing' : `V${gensTex(d.g)} \\subseteq ${space(o)}`;
 AREAS.push({ label: 'Geometry', kinds: ['variety'] });
 EXAMPLES.push(

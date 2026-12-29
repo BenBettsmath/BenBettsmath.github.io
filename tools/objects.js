@@ -112,6 +112,8 @@ const auto = { // rings the page can make on the way
 };
 const text = (id, label, val, hint) => ({ id, label, type: 'text', val, hint });
 const area = (id, label, val, hint) => ({ id, label, type: 'area', val, hint });
+// a table of entries, read as text with one row per line. size(f) gives a fixed number of rows and columns
+const grid = (id, label, size) => ({ id, label, type: 'grid', size });
 const choice = (id, label, opts) => ({ id, label, type: 'choice', opts });
 const object = (id, label, kinds, o = {}) => ({ id, label, type: 'object', kinds: [].concat(kinds), ...o });
 const COEF = { id: 'coef', label: 'Coefficients', type: 'coef' };
@@ -129,10 +131,10 @@ jmat = A -> "{\"t\":\"matrix\",\"r\":" | toString numRows A | ",\"c\":" | toStri
 jdeg = M -> jl apply(degrees M, d -> toString(if #d > 0 then d#0 else 0));
 jfree = M -> "{\"t\":\"free\",\"d\":" | jdeg M | "}";
 jmod = M -> if M == 0 then "{\"t\":\"free\",\"d\":[]}" else if isFreeModule M then jfree M
-  else "{\"t\":\"module\",\"d\":" | (if isHomogeneous M then jdeg ambient M else "[]") | ",\"g\":" | (if M.?generators then jmat generators M else "null") | ",\"r\":" | (if M.?relations then jmat relations M else "null") | "}";
+  else "{\"t\":\"module\",\"h\":" | toString isHomogeneous M | ",\"d\":" | (if isHomogeneous M then jdeg ambient M else "[]") | ",\"g\":" | (if M.?generators then jmat generators M else "null") | ",\"r\":" | (if M.?relations then jmat relations M else "null") | "}";
 jcx = C -> ((lo,hi) := concentration C;
   "{\"t\":\"complex\",\"homog\":" | toString isHomogeneous C | ",\"mods\":" | (jl (for i from lo to hi list jfree C_i)) | ",\"maps\":" | (jl (for i from lo+1 to hi list jmat matrix dd^C_i)) | "}");
-disp = X -> if instance(X, Ideal) then "{\"t\":\"ideal\",\"g\":" | (jl apply(flatten entries generators X, tx)) | "}"
+disp = X -> if instance(X, Ideal) then "{\"t\":\"ideal\",\"h\":" | toString isHomogeneous X | ",\"g\":" | (jl apply(flatten entries generators X, tx)) | "}"
   else if instance(X, Module) then jmod X
   else if instance(X, Complex) then jcx X
   else if instance(X, BettiTally) then "{\"t\":\"betti\",\"b\":" | (jl apply(pairs X, p -> jl {toString p#0#0, toString p#0#2, toString p#1})) | "}"

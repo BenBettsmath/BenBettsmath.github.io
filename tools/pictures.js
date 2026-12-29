@@ -78,7 +78,7 @@ function plane(spec, { vars, on, spot, count, click, names = vars.map(v => v.rep
   const pts = spec.p.filter(p => p.h === 2).map(p => [p, p.pts = p.pts || realPoints(p, vars)]), R = size(pts.flatMap(x => x[1]).concat(spot ? [spot] : []));
   const { S, back, px, py } = frame(R, names, 'The real points of the primes. The diagram below lists the primes.'), zero = spec.p.find(p => p.s.every(s => s === '0'));
   if (zero && (zero.d || zero === on)) svg('rect', { x: 10, y: 10, width: 400, height: 400, fill: zero.d ? color(zero.d) : '#8b9298', opacity: zero === on ? .3 : .16 }, back);
-  if (zero && zero.d && count) label(S, 22, 396, zero.d);
+  if (zero && count) label(S, 22, 396, zero.d);
   spec.p.filter(p => p.h === 1).sort((a, b) => a.d - b.d).forEach((p, i) => {
     p.path = p.path && p.path.R === R ? p.path : { R, d: curve(reader(p.s[0], vars), R) }; const d = p.path.d; if (!d) return;
     if (p === on) svg('path', { d, stroke: '#1E1E1E', 'stroke-width': 8, 'stroke-linecap': 'round', fill: 'none', opacity: .25 }, S);
@@ -167,7 +167,7 @@ const fiberAt = (spec, vars, pt) => { const z = g => g.every(s => Math.abs(reade
 // one variable over Q: a prime (f) is the set of roots of f in the complex plane
 function complexPlane(spec, { on, count }) {
   const L = spec.p.filter(p => p.h === 1).map(p => [p, p.pts = p.pts || rootsOf(p.e[0])]), R = size(L.flatMap(x => x[1])), { S, back, px, py } = frame(R, ['Re', 'Im'], 'The roots in the complex plane of each prime. The diagram below lists the primes.'), zero = spec.p.find(p => p.h === 0 && p.s.every(s => s === '0'));
-  if (zero && (zero.d || zero === on)) svg('rect', { x: 10, y: 10, width: 400, height: 400, fill: zero.d ? color(zero.d) : '#8b9298', opacity: zero === on ? .3 : .16 }, back); if (zero && zero.d && count) label(S, 22, 396, zero.d);
+  if (zero && (zero.d || zero === on)) svg('rect', { x: 10, y: 10, width: 400, height: 400, fill: zero.d ? color(zero.d) : '#8b9298', opacity: zero === on ? .3 : .16 }, back); if (zero && count) label(S, 22, 396, zero.d);
   for (const [p, Z] of L) Z.forEach(([x, y]) => dot(S, px(x), py(y), p.d, p === on, count)); return S;
 }
 // the integers: one point for each prime number, and the line for (0)

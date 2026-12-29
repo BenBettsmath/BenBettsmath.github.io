@@ -220,6 +220,7 @@ function product(G, H) {
 }
 // words such as r^2 s, (ab)^3, [a,b], over single letters
 function readWord(s, letters) {
+  s = s.replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + [...m].map(c => c === '⁻' ? '-' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join(''));
   let i = 0; const inv = w => [...w].reverse().map(x => -x), ws = () => { while (/\s|\*/.test(s[i] || '')) i++; };
   const power = w => { ws(); if (s[i] === "'") { i++; return power(inv(w)); } if (s[i] !== '^') return w; const m = /^\^\s*[({]?\s*(-?\d+)\s*[)}]?/.exec(s.slice(i)); if (!m) throw new GroupError('Powers need a whole number, like r^-1.'); i += m[0].length; const k = +m[1]; if (Math.abs(k) > 5000) throw new GroupError('That power is too large.'); const u = k < 0 ? inv(w) : w, out = []; for (let j = 0; j < Math.abs(k); j++) out.push(...u); return power(out); };
   const seq = end => { const out = []; for (;;) { ws(); const c = s[i]; if (c === undefined || (end && end.includes(c))) return out; let w;
@@ -230,10 +231,13 @@ function readWord(s, letters) {
     out.push(...power(w)); } };
   const w = seq(''); if (i < s.length) throw new GroupError(`Check ${s.trim()}.`); return w;
 }
+function rankOf(M) { M = M.map(r => r.map(BigInt)); let k = 0; for (let j = 0; M.length && j < M[0].length; j++) { const i = M.findIndex((r, l) => l >= k && r[j]); if (i < 0) continue; [M[k], M[i]] = [M[i], M[k]]; for (let l = k + 1; l < M.length; l++) if (M[l][j]) { const a = M[k][j], b = M[l][j]; M[l] = M[l].map((x, t) => x * a - M[k][t] * b); } k++; } return k; }
 // Todd-Coxeter coset enumeration over the trivial subgroup
 function presentation(letters, relText) {
   if (!letters.length || new Set(letters).size < letters.length) throw new GroupError('Give different letters for the generators.');
   const rels = splitTop(relText).filter(s => s.trim()).flatMap(s => { const p = s.split('=').map(t => readWord(t, letters)); return p.length === 1 ? p : p.slice(1).map((w, i) => [...p[i], ...[...w].reverse().map(x => -x)]); }).filter(w => w.length);
+  const free = letters.length - rankOf(rels.map(w => letters.map((_, i) => w.reduce((s, x) => s + (x === i + 1 ? 1 : x === -i - 1 ? -1 : 0), 0)))); // the rank of the abelianization
+  if (free > 0) throw new GroupError(`This group is infinite, because its abelianization maps onto \\(\\mathbb{Z}${free > 1 ? `^{${free}}` : ''}\\). We can only work with finite groups.`);
   const k = letters.length, col = x => x > 0 ? 2 * (x - 1) : 2 * (-x - 1) + 1, T = [new Int32Array(2 * k).fill(-1)], par = [0], CAP = 60000; let live = 1;
   const find = c => { while (par[c] !== c) { par[c] = par[par[c]]; c = par[c]; } return c; };
   const tooBig = () => { throw new GroupError(`The enumeration did not finish. The group is infinite or has more than ${MAX} elements, or the relations are too hard for this method.`); };
