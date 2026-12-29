@@ -49,7 +49,7 @@
     ideal: 'round',
     module: 'hump',
     vec: 'hump',
-    complex: 'hump',
+    complex: 'strand',
     matrix: 'rect',
     polynomial: 'seed',
     series: 'seed',
@@ -75,6 +75,10 @@
     if (f === 'seed') {
       const r = Math.min(w, h) * 0.46;
       return `M0 0H${w - r}Q${w} 0 ${w} ${r}V${h}H${r}Q0 ${h} 0 ${h - r}Z`;
+    }
+    if (f === 'strand') {
+      const r = Math.min(c, h / 2);
+      return `M${r} 0H${w - r}Q${w} 0 ${w} ${r}V${h - r}Q${w} ${h} ${w - r} ${h}H${r}Q0 ${h} 0 ${h - r}V${r}Q0 0 ${r} 0Z`;
     }
     if (f === 'tri') return `M${c} 0H${w - c}L${w} ${h}H0Z`;
     if (f === 'arrow')
@@ -266,6 +270,18 @@
       at(x, y);
       return false;
     }
+    if (o.above && S(o.above) && S(o.above).put) {
+      const q = S(o.above);
+      at(q.x + q.w / 2, q.y + s.hh / 2);
+      q.y += s.hh + 90;
+      seatAt(o.above);
+      return false;
+    }
+    if (o.below && S(o.below) && S(o.below).put) {
+      const q = S(o.below);
+      at(q.x + q.w / 2, q.y + q.hh + 90 + s.hh / 2);
+      return false;
+    }
     if (isMap(o)) {
       const [a, b] = ends(o).map(x => (S(x) && S(x).put ? seat(x) : null));
       if (a && b) {
@@ -288,6 +304,7 @@
       all().some(q => {
         const t = S(q);
         return (
+          !isArrow(q) &&
           t.put &&
           q !== o &&
           x < t.x + t.w + 16 &&
@@ -372,7 +389,6 @@
   // ---------- keeping the bubbles up to date ----------
   const FIRST = {
     group: ['Order'],
-    ring: ['Dimension'],
     ideal: ['Height'],
     module: ['Annihilator'],
     vec: ['Dimension'],
@@ -434,8 +450,8 @@
       seatAt(o);
     }
     for (const o of L) if (!fresh.includes(o)) build(o);
-    begins();
     marks();
+    begins();
     pairs();
     badges();
     if (fresh.length) {
@@ -467,9 +483,9 @@
       s.begun = true;
       if (o.results.length) continue;
       const T = C.options(o);
-      for (const l of [...(FIRST[o.kind] || [])]) {
+      for (const l of (o.kind === 'ring' && o.quot ? ['Dimension'] : FIRST[o.kind]) || []) {
         const x = T.find(x => x.label === l && !x.why && !x.g.input && !C.asksNumber(o, x.op, x.g));
-        if (x) C.run(o, x.op, { quiet: true });
+        if (x) C.run(o, x.op, { quiet: true }).auto = true;
       }
       sync();
     }
@@ -481,8 +497,20 @@
     note = null;
     drawFoot();
   };
+  // marks the selected bubble, the small ones and the arrows. An arrow shows its card only when it is selected
   const marks = () => {
-    for (const o of all()) S(o).el.classList.toggle('on', o === C.sel);
+    for (const o of all()) {
+      const s = S(o);
+      s.el.classList.toggle('on', o === C.sel);
+      s.el.classList.toggle('small', inDiagram(o));
+      if (isArrow(o)) {
+        s.el.classList.add('map');
+        s.el.classList.toggle('chain', o.kind === 'chainmap');
+        s.el.classList.toggle('delta', !!o.snake);
+        s.el.classList.toggle('open', o === C.sel || !!s.editing);
+        dress(o);
+      }
+    }
   };
   const seatAt = o => {
     const s = S(o);
@@ -557,6 +585,10 @@
       ) + (o.error || '');
     if (s.sigB !== sigB) {
       s.sigB = sigB;
+      if (o.kind === 'complex' && o.data && !s.editing) {
+        header(o, s);
+        C.typeset(s.top);
+      }
       rowsOf(o, s);
       C.typeset(s.body);
     }
@@ -600,7 +632,8 @@
     const nm = el(
       'button',
       { className: 'nm', ariaLabel: `Rename ${o.name}` },
-      math(`${nameTex(o.name)}${o.from ? ` = ${o.from}` : ''}`)
+      math(nameTex(o.name)),
+      o.from ? el('span', { className: 'fr' }, math(`= ${o.from}`)) : ''
     );
     tap(nm, o, () => rename(o));
     h.push(
@@ -619,7 +652,7 @@
           : ''
       )
     );
-    const box = el('div', { className: 'df' });
+    const box = el('div', { className: 'df' }, o.from ? el('div', { className: 'fr2' }, math(o.from)) : '');
     h.push(box);
     if (o.error) {
       box.append(el('div', { className: 'err' }, o.error));
@@ -655,6 +688,11 @@
                       .slice(0, 6)
                       .join(',\\ ') || '0 = 0'
                   : C.objTex(o, true);
+        if (o.kind === 'complex' && o.data.mods.length < 9) {
+          box.append(strand(o, s));
+          s.top.replaceChildren(...h);
+          return;
+        }
         s.eq = el(
           can ? 'button' : 'span',
           { className: can ? 'ed' : '' },
@@ -1049,7 +1087,7 @@
 
   // the table of a bubble
   function rowsOf(o, s) {
-    const L = o.error ? [] : [...o.results].reverse();
+    const L = o.error ? [] : [...o.results].reverse().filter(r => !(o.kind === 'complex' && isHomology(r)));
     s.vals = {};
     s.body.replaceChildren(
       L.length
@@ -1066,6 +1104,7 @@
               );
               const t = el('tr', {}, l, el('td', { className: 'v' }, c), el('td', { className: 'z' }, x));
               s.vals[r.label] = r.data ? JSON.stringify(r.data) + (r.data.g ? C.tex(r.data, o) : '') : '';
+              if (r.auto) t.className = 'auto';
               t.r = r;
               t.k = r.label;
               x.onpointerdown = e => e.stopPropagation();
@@ -1410,6 +1449,7 @@
     let pb = 12;
     let k = 2;
     if (!w) return;
+    if (isArrow(o)) return dressLabel(o, w, h);
     if (f === 'hex') {
       w = Math.max(w + 44, 132);
       c = Math.min(90, Math.max(24, w * 0.2));
@@ -1421,11 +1461,16 @@
       pt = c * 0.36 + 4;
       pb = c * 0.3 + 8;
     } else if (f === 'hump') {
-      k = o.kind === 'complex' ? Math.min(7, Math.max(3, o.data ? o.data.mods.length : 3)) : 2;
-      w = Math.max(w + 44, 60 * k + 20);
+      k = 2;
+      w = Math.max(w + 44, inDiagram(o) ? 96 : 140);
       c = Math.min(26, (w / k) * 0.22);
       pt = c + 4;
       pb = c + 4;
+    } else if (f === 'strand') {
+      c = 34;
+      w = Math.max(w + 44, 170);
+      pt = 12;
+      pb = 12;
     } else if (f === 'port') {
       w = Math.max(w + 40, 200);
       const r = w / 2;
@@ -1464,8 +1509,10 @@
     const sig = [w, hh, pt, dir, s.part, k, s.h].join();
     if (sig === s.sigD) return;
     s.sigD = sig;
-    const cx = s.x + s.w / 2;
-    if (s.put && !s.beside && !s.lead) s.x = cx - w / 2;
+    if (s.put && !s.beside && !s.lead) {
+      s.x += (s.w - w) / 2;
+      if (inDiagram(o)) s.y += (s.hh - hh) / 2;
+    }
     s.w = w;
     s.hh = hh;
     s.inn.style.cssText = `width:${w}px;height:${hh}px;padding-top:${pt}px`;
@@ -1515,6 +1562,303 @@
     }
   }
 
+  // ---------- maps ----------
+  // A map is an arrow between its source and its target with a small label. When it is selected the label opens into a card with the table.
+  // The tail has a hook when the map is injective, and the head is doubled when it is surjective.
+  // s.bend moves the middle of the arrow away from the straight line. s.x and s.y follow from the ends.
+  const isArrow = o => isMap(o) && ends(o).every(x => x && S(x));
+  // whether a module or complex is the source or target of a map. Then its bubble is small
+  const inDiagram = o =>
+    ['module', 'vec'].includes(o.kind) &&
+    C.objs.some(f => (isMap(f) && ends(f).includes(o)) || ((f.inside === o || f.onto === o) && linked(f)));
+  const linked = o => C.objs.some(f => isMap(f) && ends(f).includes(o));
+  const mid = o => {
+    const c = seat(o);
+    return [c.cx, c.cy];
+  };
+
+  // the size of a label, or of the open card
+  function dressLabel(o, w, h) {
+    const s = S(o);
+    const open = s.el.classList.contains('open');
+    s.w = w + (open ? 32 : 4);
+    s.hh = h + (open ? 22 : 2);
+    const sig = [s.w, s.hh, open].join();
+    if (sig === s.sigD) return;
+    s.sigD = sig;
+    s.sh.replaceChildren();
+    s.inn.style.cssText = `width:${s.w}px;height:${s.hh}px;padding-top:${open ? 10 : 1}px`;
+    s.el.style.width = s.w + 'px';
+    s.el.style.height = s.hh + 'px';
+    s.del.style.left = s.w - 15 + 'px';
+    s.del.style.top = '-11px';
+    if (s.put) wires();
+  }
+  // how far apart the two ends of an arrow have to be, so that its label fits: [side by side, one above the other]
+  function linkRoom(units) {
+    const M = new Map();
+    const link = (a, b, r) => {
+      a = units.get(a);
+      b = units.get(b);
+      if (!a || !b || a === b) return;
+      for (const k of [a.L[0].v + ' ' + b.L[0].v, b.L[0].v + ' ' + a.L[0].v]) {
+        const old = M.get(k) || [0, 0];
+        M.set(k, [Math.max(old[0], r[0]), Math.max(old[1], r[1])]);
+      }
+    };
+    for (const f of all())
+      if (isArrow(f)) {
+        const s = S(f);
+        const w = s.el.classList.contains('open') ? 60 : Math.min(200, s.w);
+        link(...ends(f), [Math.max(92, w + 46), 72]);
+      } else if (inDiagram(f) && (f.inside || f.onto) && S(f.inside || f.onto))
+        link(f, f.inside || f.onto, [60, 52]);
+    return M;
+  }
+  // the bend of an arrow after its label was dragged by (dx, dy). Only the part across the arrow counts
+  function bendTo(o, from, dx, dy) {
+    const [a, b] = ends(o).map(mid);
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    const n = l ? [(a[1] - b[1]) / l, (b[0] - a[0]) / l] : [0, 1];
+    const t = dx * n[0] + dy * n[1];
+    S(o).bend = [from[0] + t * n[0], from[1] + t * n[1]];
+  }
+  // whether a computed yes or no is true for a map
+  const holds = (o, name) => {
+    const r = o.results.find(r => r.data && r.data.t === 'bool' && C.rowName(C.call(r.op.label, o)) === name);
+    return !!r && r.data.v;
+  };
+
+  // the lines of a map, after its label is put next to it
+  function arrow(o, maps) {
+    const s = S(o);
+    const [a, b] = ends(o);
+    const [A, B] = [mid(a), mid(b)];
+    const color = ok(0.52, 0.13, s.h);
+    const style = { hook: holds(o, 'Injective'), two: holds(o, 'Surjective') };
+    const put = (x, y) => {
+      s.x = x - s.w / 2;
+      s.y = y - s.hh / 2;
+      seatAt(o);
+    };
+    if (a === b) {
+      // a loop above the bubble
+      const q = S(a);
+      const twin = maps.filter(f => ends(f)[0] === a && ends(f)[1] === a).indexOf(o);
+      const h = 58 + 44 * twin;
+      const w = 20 + 9 * twin;
+      const y = q.y - 4;
+      put(A[0], y - h * 0.75 - s.hh / 2 - 7);
+      return drawArrow(
+        { p: [A[0] - w, y], q: [A[0] + w, y], c: [A[0] - w * 3, y - h], d: [A[0] + w * 3, y - h] },
+        color,
+        style
+      );
+    }
+    if (o.snake) return snake(o, put, color, style);
+    // maps between the same two objects spread out
+    const twins = maps.filter(f => ends(f).includes(a) && ends(f).includes(b));
+    const l = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1;
+    const n = [(A[1] - B[1]) / l, (B[0] - A[0]) / l];
+    const side = a.v < b.v ? 1 : -1;
+    const step = (twins.indexOf(o) - (twins.length - 1) / 2) * 46 * side;
+    const bend = s.bend || [0, 0];
+    const m = [(A[0] + B[0]) / 2 + bend[0] + n[0] * step, (A[1] + B[1]) / 2 + bend[1] + n[1] * step];
+    const straight = Math.hypot(m[0] - (A[0] + B[0]) / 2, m[1] - (A[1] + B[1]) / 2) < 3;
+    const c = straight ? null : [2 * m[0] - (A[0] + B[0]) / 2, 2 * m[1] - (A[1] + B[1]) / 2];
+    const p = edge(a, ...(c || B));
+    const q = edge(b, ...(c || A));
+    const on = [0, 1].map(i => (c ? p[i] + 2 * c[i] + q[i] : 2 * (p[i] + q[i])) / 4); // the middle of the curve
+    // the label is above a horizontal arrow and to the right of a vertical one, or outside of a bend
+    const u = [q[0] - p[0], q[1] - p[1]];
+    const v = Math.hypot(...u) || 1;
+    let k = [u[1] / v, -u[0] / v];
+    if (
+      straight
+        ? k[1] > 0.3 || (Math.abs(k[1]) <= 0.3 && k[0] < 0)
+        : k[0] * (m[0] - (A[0] + B[0]) / 2) + k[1] * (m[1] - (A[1] + B[1]) / 2) < 0
+    )
+      k = [-k[0], -k[1]];
+    if (s.el.classList.contains('open')) {
+      // the card is below or to the right, so that both ends stay visible
+      const [P, Q] = [S(a), S(b)];
+      if (Math.abs(u[0]) > Math.abs(u[1]))
+        put(on[0], Math.max(P.y + P.hh, Q.y + Q.hh, on[1]) + 12 + s.hh / 2);
+      else put(Math.max(P.x + P.w, Q.x + Q.w, on[0]) + 14 + s.w / 2, on[1]);
+    } else {
+      const d = (Math.abs(k[0]) * s.w) / 2 + (Math.abs(k[1]) * s.hh) / 2 + 7;
+      put(on[0] + k[0] * d, on[1] + k[1] * d);
+    }
+    const lines = drawArrow({ p, q, c }, color, style);
+    return o.kind === 'chainmap' ? [...rungs(a, b, color), ...lines] : lines;
+  }
+  // the parts f_i of a map of complexes, from module to module
+  function rungs(a, b, color) {
+    const [X, Y] = [S(a).beads, S(b).beads];
+    const [top, low] = S(a).y < S(b).y ? [S(a), S(b)] : [S(b), S(a)];
+    const gap = [top.y + top.hh + 4, low.y - 4];
+    if (!X || !Y || gap[1] - gap[0] < 24) return [];
+    const down = top === S(a);
+    const at = (o, e) => {
+      let x = S(o).x + e.offsetWidth / 2;
+      let y = S(o).y;
+      for (let n = e; n && n !== S(o).el; n = n.offsetParent) {
+        x += n.offsetLeft;
+        y += n.offsetTop;
+      }
+      return [x, y + e.offsetHeight / 2];
+    };
+    const out = [];
+    for (const [i, e] of X) {
+      if (!Y.has(i)) continue;
+      const p = at(a, e);
+      const q = at(b, Y.get(i));
+      // the part of the line between the two bubbles
+      const on = y => p[0] + ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]);
+      const [y0, y1] = down ? gap : [gap[1], gap[0]];
+      out.push(...drawArrow({ p: [on(y0), y0], q: [on(y1), y1], c: null }, color, {}, 1.5, 0.6));
+    }
+    return out;
+  }
+  // the connecting map of the snake lemma winds from the right end of the first row to the left end of the last row
+  function snake(o, put, color, style) {
+    const [a, b] = ends(o).map(x => S(x));
+    const D = window.diagramOf(o).filter(x => S(x) && !isMap(x));
+    const right = Math.max(...D.map(x => S(x).x + S(x).w)) + 46;
+    const left = Math.min(...D.map(x => S(x).x)) - 46;
+    const p = [a.x + a.w + (style.hook ? 11 : 3), a.y + a.hh / 2];
+    const q = [b.x - 4, b.y + b.hh / 2];
+    const y = (p[1] + q[1]) / 2 + 30 + (S(o).bend || [0, 0])[1]; // below the labels of the vertical maps
+    const r = 34;
+    const d =
+      `M${p}H${right - r}Q${right} ${p[1]} ${right} ${p[1] + r}V${y - r}Q${right} ${y} ${right - r} ${y}` +
+      `H${left + r}Q${left} ${y} ${left} ${y + r}V${q[1] - r}Q${left} ${q[1]} ${left + r} ${q[1]}H${q[0] - 1}`;
+    // near the right end, away from the vertical maps
+    const X = D.map(x => S(x).x + S(x).w / 2).sort((s, t) => t - s);
+    const x = X.length > 1 ? (X[0] + X.find(t => t < X[0] - 40)) / 2 : (left + right) / 2;
+    if (S(o).el.classList.contains('open')) put(right + 14 + S(o).w / 2, (p[1] + y) / 2);
+    else put(x, y - S(o).hh / 2 - 6);
+    return [
+      svgNode('path', { d, fill: 'none', stroke: color, 'stroke-width': 2.6 }),
+      ...tips(p, [1, 0], q, [1, 0], color, style, 2.6)
+    ];
+  }
+  // a line from p to q with control points c and d: straight, quadratic or cubic
+  function drawArrow({ p, q, c, d }, color, style, width = 2.4, opacity = 1) {
+    const unit = (a, b) => {
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+      return [(b[0] - a[0]) / l, (b[1] - a[1]) / l];
+    };
+    if (style.hook) {
+      const u = unit(p, c || q); // room for the hook
+      p = [p[0] + 8 * u[0], p[1] + 8 * u[1]];
+    }
+    const path = d ? `M${p}C${c} ${d} ${q}` : c ? `M${p}Q${c} ${q}` : `M${p}L${q}`;
+    return [
+      svgNode('path', {
+        d: path,
+        fill: 'none',
+        stroke: color,
+        'stroke-width': width,
+        'stroke-opacity': opacity
+      }),
+      ...tips(p, unit(p, c || q), q, unit(d || c || p, q), color, style, width, opacity)
+    ];
+  }
+  // the hook at p and the head at q. u and v are the directions of the line there
+  function tips(p, u, q, v, color, { hook, two }, width, opacity = 1) {
+    const look = {
+      fill: 'none',
+      stroke: color,
+      'stroke-width': width,
+      'stroke-opacity': opacity,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round'
+    };
+    const z = 5 + 2.4 * width;
+    const head = back => {
+      const t = [q[0] - v[0] * back, q[1] - v[1] * back];
+      const w = s => [t[0] - v[0] * z - s * v[1] * z * 0.58, t[1] - v[1] * z + s * v[0] * z * 0.58];
+      return svgNode('path', { d: `M${w(1)}L${t}L${w(-1)}`, ...look });
+    };
+    const out = [head(0)];
+    if (two) out.push(head(z * 0.72));
+    if (hook) {
+      const n = u[1] > 0.7 || u[1] < -0.7 ? [Math.sign(u[1]) * u[1], -Math.sign(u[1]) * u[0]] : [u[1], -u[0]];
+      const e = [p[0] + n[0] * 9, p[1] + n[1] * 9];
+      const back = t => [t[0] - u[0] * 10, t[1] - u[1] * 10];
+      out.push(svgNode('path', { d: `M${p}C${back(p)} ${back(e)} ${e}`, ...look }));
+    }
+    return out;
+  }
+
+  // ---------- complexes ----------
+  const isHomology = r => r.op.show === 'homology' && !r.other;
+  // a complex is a row of modules with their maps. The homology is under each module, and a click on a map shows its whole matrix
+  function strand(o, s) {
+    const R = nameTex(o.ring ? o.ring.name : 'R');
+    const lo = o.data.lo || 0;
+    const r = o.results.find(isHomology);
+    const H = new Map(r && r.data ? r.data.l.map((x, i) => [+x.l[0].v, [x.l[1], i]]) : []);
+    const grid = el('div', { className: 'cx' });
+    const cell = (e, row, column) => {
+      e.style.gridRow = row;
+      e.style.gridColumn = column;
+      grid.append(e);
+      return e;
+    };
+    s.beads = new Map();
+    const free = m =>
+      m.t !== 'free' ? '\\cdot' : m.d.length ? `${R}${m.d.length > 1 ? `^{${m.d.length}}` : ''}` : '0';
+    const isZero = d => d.t === 'free' && !d.d.length;
+    if (H.size) cell(el('span', { className: 'hm' }, math(`H_{${lo}}`)), 3, 1);
+    o.data.mods.forEach((m, i) => {
+      const column = 2 * i + 2;
+      if (i) {
+        const A = o.data.maps[i - 1];
+        const zero = !A || !A.r || !A.c;
+        const small = !zero && A.m && A.r <= 3 && A.c <= 5 && A.m.flat().every(x => plain(x).length < 7);
+        cell(el('span', { className: 'ln' }), 2, column - 1);
+        if (small) cell(el('span', { className: 'mt' }, math(C.matrixTex(A))), 1, column - 1);
+        else if (!zero) {
+          const b = el(
+            'button',
+            { className: 'mt', ariaLabel: `Matrix ${lo + i}` },
+            math(`${A.r} \\times ${A.c}`)
+          );
+          tap(b, o, () => {
+            s.mat = s.mat === i ? 0 : i;
+            header(o, s);
+            C.typeset(s.top);
+          });
+          cell(b, 1, column - 1);
+        }
+      }
+      // the arrows go on to the module when its column is wide
+      const bead = el('span', { className: 'bead' }, math(free(m)));
+      const line = on => el('span', { className: on ? 'ln' : 'ln no' });
+      const last = i === o.data.mods.length - 1;
+      cell(
+        el('span', { className: 'cxn' }, line(i), bead, el('span', { className: last ? 'ln no' : 'ln end' })),
+        2,
+        column
+      );
+      s.beads.set(lo + i, bead);
+      const h = H.get(lo + i);
+      if (!h) return;
+      const keep = () => C.keep(o, r, h[0], h[1], 1);
+      const value = isZero(h[0]) ? math('0') : chip('module', 'whole', math(C.tex(h[0], o)), s.h, keep);
+      cell(el('span', { className: 'hm' }, value), 3, column);
+    });
+    const A = s.mat && o.data.maps[s.mat - 1];
+    return el(
+      'div',
+      {},
+      grid,
+      A ? el('div', { className: 'whole' }, math(`\\partial_{${lo + s.mat}} = ${C.matrixTex(A)}`)) : ''
+    );
+  }
+
   // ---------- threads and arrows ----------
   // where the line from the center of o to (x, y) leaves its bubble
   function edge(o, x, y) {
@@ -1530,56 +1874,28 @@
   function wires() {
     if (!wiresSvg) return;
     const out = [];
+    const maps = all().filter(isArrow);
+    const joined = new Set(maps.map(f => ends(f)[0].v + ' ' + ends(f)[1].v));
+    const linked = new Set(maps.flatMap(ends));
+    for (const f of maps) out.push(...arrow(f, maps));
     for (const o of all()) {
-      const s = S(o);
+      if (isArrow(o)) continue;
       const c = seat(o);
       const P = parents(o);
-      if (isMap(o)) {
-        const [a, b] = ends(o);
-        if (!S(a) || !S(b)) continue;
-        if (direction(o) !== s.dir) dress(o);
-        const col = ok(0.55, 0.13, s.h);
-        const A = seat(a);
-        const t = edge(b, c.cx, c.cy);
-        const an = Math.atan2(t[1] - c.cy, t[0] - c.cx);
-        const p = q => [t[0] + 15 * Math.cos(an + q), t[1] + 15 * Math.sin(an + q)].join(' ');
-        if (a === b) {
-          const q = S(a);
-          out.push(
-            svgNode('path', {
-              d: `M${c.cx} ${c.cy}L${q.x + q.w} ${q.y + q.hh * 0.3}`,
-              fill: 'none',
-              stroke: col,
-              'stroke-width': 3
-            })
-          );
-        } else
-          out.push(
-            svgNode('path', {
-              d: `M${A.cx} ${A.cy}L${c.cx} ${c.cy}L${t[0]} ${t[1]}`,
-              fill: 'none',
-              stroke: col,
-              'stroke-width': 3,
-              'stroke-linejoin': 'round'
-            })
-          );
-        out.push(
-          svgNode('path', {
-            d: `M${p(Math.PI - 0.45)}L${t[0]} ${t[1]}L${p(Math.PI + 0.45)}`,
-            fill: 'none',
-            stroke: col,
-            'stroke-width': 3,
-            'stroke-linecap': 'round',
-            'stroke-linejoin': 'round'
-          })
-        );
-        continue;
+      // a kernel is included in the source, and the target goes onto a cokernel
+      const M = o.inside || o.onto;
+      const natural = inDiagram(o) && M && S(M);
+      if (natural && !joined.has(o.inside ? `${o.v} ${M.v}` : `${M.v} ${o.v}`)) {
+        const [a, b] = o.inside ? [o, M] : [M, o];
+        const line = { p: edge(a, ...mid(b)), q: edge(b, ...mid(a)), c: null };
+        out.push(...drawArrow(line, ok(0.7, 0.07, S(o).h), { hook: !!o.inside, two: !o.inside }, 1.9));
       }
       for (const q of P) {
-        if (!S(q)) continue;
+        if (!S(q) || natural || (q === o.ring && inDiagram(o))) continue;
+        if (linked.has(o) && (isArrow(q) || q.kind === 'functor' || o.below)) continue;
+        if (joined.has(`${o.v} ${q.v}`) || joined.has(`${q.v} ${o.v}`)) continue;
         const a = seat(q);
         const dy = Math.abs(c.cy - a.cy) > Math.abs(c.cx - a.cx);
-        const only = q === o.ring;
         out.push(
           svgNode('path', {
             d: dy
@@ -1591,7 +1907,7 @@
             'stroke-linecap': 'round',
             ...(o.image
               ? { 'stroke-dasharray': '2 8' }
-              : only && o.kind === 'module'
+              : q === o.ring && o.kind === 'module'
                 ? { 'stroke-opacity': 0.35 }
                 : {})
           })
@@ -1782,7 +2098,7 @@
   // pushes overlapping bubbles apart. The object fix stays
   function relax(fix, quiet) {
     const U = all()
-      .filter(o => S(o).put && !S(o).beside)
+      .filter(o => S(o).put && !S(o).beside && !isArrow(o))
       .map(o => {
         const L = chain(o);
         return {
@@ -1797,17 +2113,24 @@
       });
     const at = new Map(U.flatMap(u => u.L.map(o => [o, u])));
     const g = 18;
+    const room = linkRoom(at);
+    const lines = all()
+      .filter(isArrow)
+      .map(f => [f, ...ends(f).map(e => at.get(e))])
+      .filter(([, a, b]) => a && b && a !== b);
     for (let t = 0; t < 220; t++) {
       let hit = 0;
       for (let i = 0; i < U.length; i++)
         for (let j = 0; j < i; j++) {
           const a = U[i];
           const b = U[j];
-          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + g;
-          const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + g;
+          const r = room.get(a.L[0].v + ' ' + b.L[0].v);
+          const flat = r && Math.abs(a.x + a.w / 2 - b.x - b.w / 2) > Math.abs(a.y + a.h / 2 - b.y - b.h / 2);
+          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x) + (flat ? r[0] : g);
+          const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y) + (r && !flat ? r[1] : g);
           if (ox <= 0.5 || oy <= 0.5) continue;
           hit = 1;
-          let X = ox < oy;
+          let X = r ? flat : ox < oy;
           const mp = a.m ? a : b.m ? b : null;
           const ot = mp === a ? b : a;
           if (mp && !mp.f && !ot.m) {
@@ -1822,6 +2145,27 @@
           a[k] += d * ka;
           b[k] -= d * (1 - ka);
         }
+      // what does not belong to a diagram moves off its arrows
+      for (const [f, a, b] of lines) {
+        const A = [a.x + a.w / 2, a.y + a.h / 2];
+        const d = [b.x + b.w / 2 - A[0], b.y + b.h / 2 - A[1]];
+        const l = Math.hypot(...d) || 1;
+        const n = [-d[1] / l, d[0] / l];
+        for (const c of U) {
+          if (c === a || c === b || inDiagram(c.L[0])) continue;
+          const v = [c.x + c.w / 2 - A[0], c.y + c.h / 2 - A[1]];
+          const along = (v[0] * d[0] + v[1] * d[1]) / l;
+          const reach = (Math.abs(d[0]) * c.w + Math.abs(d[1]) * c.h) / l / 2;
+          if (along < -reach || along > l + reach) continue;
+          const off = v[0] * n[0] + v[1] * n[1];
+          const need = (Math.abs(n[0]) * (c.w + S(f).w) + Math.abs(n[1]) * (c.h + S(f).hh)) / 2 + 24;
+          if (Math.abs(off) >= need - 0.5) continue;
+          hit = 1;
+          const t = (need - Math.abs(off)) * (off > 0 ? 1 : -1);
+          c.x += t * n[0];
+          c.y += t * n[1];
+        }
+      }
       if (!hit) break;
     }
     const M = [];
@@ -1995,6 +2339,7 @@
     const near = L.find(q => {
       const s = S(q);
       return (
+        !inDiagram(q) &&
         q.kind === o.kind &&
         !isMap(o) &&
         !all().some(z => S(z).beside === q && z !== o) &&
@@ -2005,7 +2350,7 @@
       );
     });
     if (near) return { near };
-    const over = L.find(q => into(q));
+    const over = L.find(q => into(q, isArrow(q) ? 12 : 0));
     return over ? { over } : {};
   }
 
@@ -2017,7 +2362,10 @@
     if (picking) return picked(o);
     if (document.activeElement) document.activeElement.blur();
     close();
-    C.sel = o;
+    // the first click on an arrow only opens its card
+    const shut = isArrow(o) && C.sel !== o;
+    if (!shut) C.sel = o;
+    else if (C.sel && isArrow(C.sel)) C.sel = null;
     marks();
     cache.clear();
     const s = S(o);
@@ -2025,6 +2373,7 @@
     const x0 = s.x;
     const y0 = s.y;
     const b0 = s.beside;
+    const bend0 = s.bend || [0, 0];
     const T = chain(o)
       .slice(1)
       .map(q => [q, S(q).x - s.x]);
@@ -2042,9 +2391,12 @@
             pairs();
           }
         }
-        s.x = x0 + q[0] - p[0];
-        s.y = y0 + q[1] - p[1];
-        seatAt(o);
+        if (isArrow(o)) bendTo(o, bend0, q[0] - p[0], q[1] - p[1]);
+        else {
+          s.x = x0 + q[0] - p[0];
+          s.y = y0 + q[1] - p[1];
+          seatAt(o);
+        }
         for (const [m, d] of T) {
           S(m).x = s.x + d;
           S(m).y = s.y;
@@ -2058,6 +2410,12 @@
       v => {
         for (const m of all()) S(m).el.classList.remove('dim');
         s.el.classList.remove('up');
+        if (!on && shut) {
+          C.sel = o;
+          marks();
+          setTimeout(() => C.sel === o && reveal(o), 60);
+          return;
+        }
         if (!on) {
           if (tapped) tapped();
           return;
@@ -2073,6 +2431,7 @@
             s.x = x0;
             s.y = y0;
             s.beside = b0;
+            s.bend = bend0;
             T.forEach(([m, d]) => {
               S(m).x = s.x + d;
               S(m).y = s.y;
@@ -2738,6 +3097,20 @@
     });
   }
 
+  // moves the view just enough to show the whole bubble of o
+  function reveal(o) {
+    const s = S(o);
+    if (!s) return;
+    const step = (a, l, size) => Math.max(14 - a, Math.min(0, size - 40 - a - l));
+    const dx = step(s.x * view.k + view.x, s.w * view.k, stage.clientWidth);
+    const dy = step(s.y * view.k + view.y, s.hh * view.k, stage.clientHeight);
+    if (dx || dy)
+      slowly(() => {
+        view.x += dx;
+        view.y += dy;
+      });
+  }
+
   // moves the view only when the objects of L are not visible
   function see(L) {
     L = L.filter(o => o && S(o));
@@ -2831,13 +3204,6 @@
       D.forEach(o => {
         S(o).x -= a;
         S(o).y += low + (low ? 70 : 0) - b;
-      });
-      maps.forEach(m => {
-        const [p, q] = ends(m).map(e => seat(e));
-        if (p.cx !== q.cx || p.cy !== q.cy) {
-          S(m).x = (p.cx + q.cx) / 2 - S(m).w / 2;
-          S(m).y = (p.cy + q.cy) / 2 - S(m).hh / 2;
-        }
       });
     }
     pairs();

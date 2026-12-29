@@ -21,16 +21,17 @@
   const cmap = (C, D, def, more = {}) => ({ def, ring: C.ring, src: C, tgt: D, uses: [C, D], ...more });
   const Cplx = l => object('C', l, 'complex');
   const arrowT = (o, a, b) => `${a} \\to ${b}`;
-  const res = (M, add) =>
+  const res = (M, add, more = {}) =>
     objects().find(x => x.kind === 'complex' && x.resOf === M && !x.error) ||
     der(add, 'complex', [M], () => ({ def: resolution(M, M.v), ring: M.ring, resOf: M }), {
-      from: `\\text{resolution of } ${nameOf(M)}`
+      from: `\\text{resolution of } ${nameOf(M)}`,
+      ...more
     });
 
   // the map of free resolutions that a module map gives
   const lift = (o, add) => {
     const F = res(o.src, add);
-    const G = res(o.tgt, add);
+    const G = res(o.tgt, add, { below: F });
     return der(
       add,
       'chainmap',
@@ -48,6 +49,7 @@
       def: `(use ${C.ring.v}; if ${gr} then ${C.v} ** (ring ${C.v})^{-degree ${g}} else ${C.v})`,
       ring: C.ring,
       uses: [C],
+      above: C,
       from: `${nameOf(C)} \\text{, shifted by } \\deg(${shownTex(f)})`
     });
     return add('chainmap', {
@@ -179,10 +181,12 @@
             label: 'Maps to and from the cone',
             make: (o, add) => {
               const K = der(add, 'complex', [o], () => ({ def: `cone ${o.v}`, ring: o.ring }), {
-                from: `\\operatorname{cone}(${nameOf(o)})`
+                from: `\\operatorname{cone}(${nameOf(o)})`,
+                below: o.tgt
               });
               const T = der(add, 'complex', [o], () => ({ def: `(source ${o.v})[-1]`, ring: o.ring }), {
-                from: `${nameOf(o.src)}[-1]`
+                from: `${nameOf(o.src)}[-1]`,
+                below: K
               });
               der(add, 'chainmap', [o.tgt, K, T], () =>
                 cmap(o.tgt, K, `chainMapOf(canonicalMap(cone ${o.v}, target ${o.v}), ${o.tgt.v}, ${K.v})`)
@@ -247,7 +251,7 @@
     // new options of complexes, module maps and ideals
     const g = KINDS.complex.groups;
     const k = g.findIndex(x => x.title === 'One homology module');
-      g.splice(
+    g.splice(
       k + 1,
       0,
       {
@@ -678,8 +682,7 @@
         const r = add('ring', auto.Qxyz.make());
         const c = add('complex', { def: `(use ${r.v}; koszulComplex matrix(${r.v}, {{x, y}}))`, ring: r });
         const f = multBy(c, 'z', add);
-        run(f, 'Mapping cone', {});
-        run(f, 'Long exact sequence of the cone', {});
+        run(f, 'Maps to and from the cone', {});
       }
     },
     {

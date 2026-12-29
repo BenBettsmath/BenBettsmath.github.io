@@ -297,7 +297,7 @@ jfree = M -> "{\"t\":\"free\",\"d\":" | jdeg M | "}";
 jmod = M -> if M == 0 then "{\"t\":\"free\",\"d\":[]}" else if isFreeModule M then jfree M
   else "{\"t\":\"module\",\"h\":" | toString isHomogeneous M | ",\"d\":" | (if isHomogeneous M then jdeg ambient M else "[]") | ",\"g\":" | (if M.?generators then jmat generators M else "null") | ",\"r\":" | (if M.?relations then jmat relations M else "null") | "}";
 jcx = C -> ((lo,hi) := concentration C;
-  "{\"t\":\"complex\",\"homog\":" | toString isHomogeneous C | ",\"mods\":" | (jl (for i from lo to hi list jfree C_i)) | ",\"maps\":" | (jl (for i from lo+1 to hi list jmat matrix dd^C_i)) | "}");
+  "{\"t\":\"complex\",\"homog\":" | toString isHomogeneous C | ",\"lo\":" | toString lo | ",\"mods\":" | (jl (for i from lo to hi list jfree C_i)) | ",\"maps\":" | (jl (for i from lo+1 to hi list jmat matrix dd^C_i)) | "}");
 disp = X -> if instance(X, Ideal) then "{\"t\":\"ideal\",\"h\":" | toString isHomogeneous X | ",\"g\":" | (jl apply(flatten entries generators X, tx)) | "}"
   else if instance(X, Module) then jmod X
   else if instance(X, Complex) then jcx X

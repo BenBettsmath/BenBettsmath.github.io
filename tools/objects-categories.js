@@ -399,7 +399,7 @@
               mk(
                 'module',
                 { def: `coker ${x.v}`, ring: x.ring, from: `\\operatorname{coker} ${nameOf(x)}` },
-                { corner: [x.tgt, x.tgt, x.src] }
+                { corner: [x.tgt, x.tgt, x.src], onto: x.tgt }
               );
             const K = [a, b, c].map(ker);
             const C = [a, b, c].map(cok);
@@ -412,7 +412,8 @@
                 also: [f1, g, b]
               }),
               pre: `snakeRows(${[f, g, f1, g1, a, b, c].map(x => x.v).join(', ')})`,
-              from: '\\delta'
+              from: '\\delta',
+              snake: true
             });
             ind(C[0], C[1], f1);
             ind(C[1], C[2], g1);
@@ -564,29 +565,29 @@
         const b = put('module', { def: `${r.v}^1`, ring: r });
         const c = C1(add, r, 'x');
         const n = put('module', { def: `use ${r.v}; comodule ideal(x*y)`, ring: r });
-        r.at = [-430, 0];
+        r.at = [-300, 0];
         a.at = [0, 0];
-        b.at = [420, 0];
-        c.at = [840, 0];
-        n.at = [1250, 0];
+        b.at = [220, 0];
+        c.at = [440, 0];
+        n.at = [70, -250];
         put('modmap', mapD(a, b, `use ${r.v}; map(${b.v}, ${a.v}, {{x}})`));
         put('modmap', mapD(b, c, `map(${c.v}, ${b.v}, {{1}})`));
-        const F = put('functor', F1.tensor({ N: n }), { made: { way: 0, vals: { N: n } }, at: [1250, 260] });
+        const F = put('functor', F1.tensor({ N: n }), { made: { way: 0, vals: { N: n } }, at: [380, -250] });
         run(F, '');
       }
     },
     {
       label: 'Snake lemma',
       make: (add, run) => {
-        const r = Object.assign(R2(add), { at: [-430, 200] });
+        const r = Object.assign(R2(add), { at: [-330, 95] });
         const S = '1';
         const m = (d, x, y) => Object.assign(put('module', { def: d, ring: r }), { at: [x, y] });
         const a = m(`${r.v}^1`, 0, 0);
-        const b = m(`${r.v}^1`, 420, 0);
-        const c = m(`use ${r.v}; comodule ideal(x_${r.v})`, 840, 0);
-        const a1 = m(`${r.v}^1`, 0, 400);
-        const b1 = m(`${r.v}^1`, 420, 400);
-        const c1 = m(`use ${r.v}; comodule ideal(x_${r.v})`, 840, 400);
+        const b = m(`${r.v}^1`, 220, 0);
+        const c = m(`use ${r.v}; comodule ideal(x_${r.v})`, 440, 0);
+        const a1 = m(`${r.v}^1`, 0, 190);
+        const b1 = m(`${r.v}^1`, 220, 190);
+        const c1 = m(`use ${r.v}; comodule ideal(x_${r.v})`, 440, 190);
         const f = (M, N, x) => put('modmap', mapD(M, N, `use ${r.v}; map(${N.v}, ${M.v}, {{${x}}})`));
         f(a, b, 'x');
         f(b, c, S);

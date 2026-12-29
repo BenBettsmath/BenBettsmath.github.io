@@ -2397,7 +2397,7 @@
       G = G.filter(o => usedBy(o, objs.concat(G)));
     }
     gone = G.filter(o => ![...objs].includes(o));
-    if (D.has(sel)) sel = objs[Math.min(i, objs.length - 1)] || null;
+    if (D.has(sel)) sel = onPlane() ? null : objs[Math.min(i, objs.length - 1)] || null;
     form = null;
     start = !sel;
     undo = was;
@@ -2609,7 +2609,7 @@
     if (op.make) {
       const x = await op.make(o, add, askM2, a);
       if (x) {
-        sel = x;
+        sel = onPlane() && x.src ? null : x; // an arrow shows its name and matrix already
         form = null;
         draw();
       }
@@ -3060,6 +3060,11 @@
           if (!g.when || g.when(o))
             for (const op of g.ops)
               if (call(op.label, o) === label && (!op.when || op.when(o))) {
+                if (op.make)
+                  return Promise.resolve(op.make(o, add, askM2, a)).then(() => {
+                    if (onPlane()) sel = null;
+                    draw();
+                  });
                 if (a) {
                   run(o, op, { ...a, quiet: true });
                   if (onPlane()) Plane.sync();
@@ -3079,7 +3084,7 @@
     };
     x.make((k, d, n) => add(k, d, n && !taken(n) ? n : undefined), go1, views);
     if (last) {
-      sel = last;
+      sel = onPlane() && (last.src || last.G || last.to) ? null : last; // a selected map opens its card, which would cover the diagram
       start = false;
       draw();
       if (!onPlane()) learn(last);

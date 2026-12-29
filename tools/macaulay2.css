@@ -1409,3 +1409,183 @@ body.onplane #plane {
   gap: 0.3em 1.5em;
   max-width: 900px;
 }
+
+/* ---------- maps: a label next to an arrow, and a card when it is selected ---------- */
+#plane .map {
+  z-index: 2;
+}
+#plane .map .sh {
+  display: none;
+}
+#plane .map:not(.open) .kd,
+#plane .map:not(.open) .df > :not(.dt),
+#plane .map:not(.open, .delta) .fr,
+#plane .map:not(.open) .bodybox,
+#plane .map:not(.open) .picbox,
+#plane .map:not(.open) .plus,
+#app #plane .map:not(.open) .kill {
+  display: none;
+}
+#plane .map:not(.open) .top {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.45em;
+}
+#plane .map:not(.open) .df {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+#plane .map:not(.open) .dt {
+  margin: 0;
+  color: var(--ink);
+}
+#plane .map:not(.open) .nm {
+  font-size: 1.12em;
+}
+#plane .map.open {
+  z-index: 6;
+}
+#plane .map.open > .in {
+  background: #fff;
+  border: 1.8px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.18);
+}
+#plane .far .map > .in {
+  visibility: visible;
+}
+#plane .far .map > .big {
+  display: none;
+}
+#plane .o .fr {
+  margin-left: 0.3em;
+}
+#app #plane .nm {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+#plane .map.chain:not(.open) .dt {
+  display: none;
+}
+#plane .fr2 {
+  display: none;
+}
+
+/* ---------- objects at the ends of maps are small ---------- */
+#plane .small .fr2 {
+  display: block;
+  color: var(--dim);
+  font-size: 0.95em;
+}
+#plane .small .kd,
+#plane .small .fr,
+#plane .small tr.auto {
+  display: none;
+}
+#app #plane .small .plus {
+  position: absolute;
+  bottom: -0.8em;
+  left: 50%;
+  margin: 0 0 0 -0.75em;
+  background: #fff;
+  z-index: 3;
+  display: none;
+}
+#app #plane .small.on .plus {
+  display: block;
+}
+
+/* ---------- complexes: matrices, modules and homology in the three rows of a grid ---------- */
+#plane .df:has(.cx) {
+  max-width: none;
+  overflow: visible;
+}
+#plane .cx {
+  display: grid;
+  grid-auto-columns: auto;
+  align-items: center;
+  justify-items: center;
+  margin-top: 0.3em;
+}
+#plane .bead {
+  background: #fff;
+  border: 1.8px solid var(--line);
+  border-radius: 99px;
+  min-width: 2.3em;
+  height: 2.3em;
+  box-sizing: border-box;
+  padding: 0 0.55em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#app #plane .cx .mt {
+  position: static;
+  background: none;
+  display: block;
+  align-self: end;
+  font-size: 0.82em;
+  line-height: 1.2;
+  padding: 0 0.9em;
+  margin-bottom: -0.35em;
+}
+#app #plane .cx button.mt {
+  color: var(--ink);
+  text-decoration: underline dotted;
+}
+#plane .ln {
+  position: relative;
+  justify-self: stretch;
+  min-width: 2em;
+  border-top: 2px solid var(--line);
+}
+#plane .cxn {
+  display: flex;
+  align-items: center;
+  justify-self: stretch;
+}
+#plane .cxn .ln {
+  flex: 1;
+  min-width: 14px;
+}
+#plane .cxn .no {
+  visibility: hidden;
+}
+#plane .cxn .ln:first-child {
+  margin-right: 3px;
+}
+#plane .ln.end {
+  margin-left: 4px;
+}
+#plane .ln.end::before {
+  content: '';
+  position: absolute;
+  left: 1px;
+  top: -6px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--line);
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+#plane .hm {
+  margin-top: 0.45em;
+  font-size: 0.88em;
+  color: var(--dim);
+}
+#plane .hm:first-child {
+  margin-right: 0.5em;
+}
+#plane .whole {
+  margin-top: 0.6em;
+}
+
+/* the badge for exactness sits on the corner, away from the arrows */
+#plane .small .badge {
+  left: auto;
+  right: -1.5em;
+  top: -0.8em;
+  transform: none;
+}
