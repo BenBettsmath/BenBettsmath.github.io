@@ -39,7 +39,7 @@ function poly(s, vars) {
       else if (v) { out += v[1]; i += v[0].length; prev = 'atom'; }
       else { out += c; i++; depth++; prev = 'op'; }
     } else if (c === ')') { if (prev !== 'atom' || --depth < 0) throw new Bad('Check the parentheses in ' + s.trim() + '.'); out += c; i++; }
-    else if (c === '^') { const e = /^\^\s*\(?(\d+)\)?/.exec(s.slice(i)); if (!e || prev !== 'atom') throw new Bad('Powers need a whole number, like x^2.'); out += '^' + e[1]; i += e[0].length; }
+    else if (c === '^') { const e = /^\^\s*(?:\(\s*(\d+)\s*\)|(\d+))/.exec(s.slice(i)); if (!e || prev !== 'atom') throw new Bad('Powers need a whole number, like x^2.'); out += '^' + (e[1] || e[2]); i += e[0].length; }
     else if (c === '/') { const e = /^\/\s*(\d+)/.exec(s.slice(i)); if (!e || prev !== 'atom') throw new Bad('We can only divide by numbers.'); out += '*(1/' + e[1] + ')'; i += e[0].length; }
     else if ('+-*'.includes(c)) { if (c === '*' && prev !== 'atom') throw new Bad('Something is missing before *.'); if (prev === 'op' && /[+\-*]$/.test(out)) throw new Bad('Two signs in a row in ' + s.trim() + '.'); out += c; i++; prev = 'op'; }
     else if (/[A-Za-z]/.test(c)) throw new Bad(c + ' is not a variable here. The variables are ' + (vars.map(x => x.replace('_', '')).join(', ') || 'none') + '.');

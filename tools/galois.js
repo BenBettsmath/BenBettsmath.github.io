@@ -72,13 +72,13 @@ function group(factors) { // distinct irreducible factors
 }
 // a reason, as text, why a polynomial that is irreducible over Q is irreducible, or '' when none of these tests shows it
 function irreducibleBecause(f) {
-  const g = integral(f), n = g.length - 1; if (n === 1) return 'It has degree \\(1\\).';
+  const g = integral(f), n = g.length - 1; if (n === 1) return 'degree \\(1\\)';
   const small = primes.filter(p => p < 200), eisenstein = h => small.find(p => { const q = big(p); return h[n] % q !== 0n && h.slice(0, n).every(c => c % q === 0n) && h[0] % (q * q) !== 0n; });
-  const why = p => `The prime \\(${p}\\) divides every coefficient except the leading one, and \\(${p}^2\\) does not divide the constant term. So it is irreducible by Eisenstein's criterion`, whole = g.every((c, i) => c === f[i][0] && f[i][1] === 1n) ? '' : 'Clear denominators and common factors. ';
-  let p = eisenstein(g); if (p) return `${whole}${why(p)}.`;
-  if (n <= 3) return `It has degree \\(${n}\\) and no root in \\(\\mathbb{Q}\\).`;
-  p = small.find(p => { const d = degreesMod(g, p); return d && d.length === 1; }); if (p) return `${whole}It is irreducible mod \\(${p}\\), and \\(${p}\\) does not divide the leading coefficient.`;
-  for (const c of [1, -1, 2, -2, 3, -3]) { let h = [0n]; for (let i = n; i >= 0; i--) { const s = Array(h.length + 1).fill(0n); h.forEach((x, j) => { s[j + 1] += x; s[j] += x * big(c); }); s[0] += g[i]; h = s; } h = h.slice(0, n + 1); p = eisenstein(h); if (p) return `${whole}Replace \\(x\\) by \\(x ${c < 0 ? '-' : '+'} ${Math.abs(c)}\\). ${why(p)}.`; }
+  const why = p => `Eisenstein at \\(${p}\\)`;
+  let p = eisenstein(g); if (p) return why(p);
+  if (n <= 3) return `degree \\(${n}\\), no root in \\(\\mathbb{Q}\\)`;
+  p = small.find(p => { const d = degreesMod(g, p); return d && d.length === 1; }); if (p) return `irreducible mod \\(${p}\\)`;
+  for (const c of [1, -1, 2, -2, 3, -3]) { let h = [0n]; for (let i = n; i >= 0; i--) { const s = Array(h.length + 1).fill(0n); h.forEach((x, j) => { s[j + 1] += x; s[j] += x * big(c); }); s[0] += g[i]; h = s; } h = h.slice(0, n + 1); p = eisenstein(h); if (p) return `\\(x \\mapsto x ${c < 0 ? '-' : '+'} ${Math.abs(c)}\\), ${why(p)}`; }
   return '';
 }
 return { read, irreducibleBecause, disc, group, complexRoots, degreesMod, integral, show: a => a[1] === 1n ? String(a[0]) : `${a[0]}/${a[1]}` };

@@ -173,5 +173,31 @@ const HELPERS = {
     N := target f; Q := subquotient(generators N, relations N | generators L); kernel map(Q, source f, matrix f))`,
   matrixAt: String.raw`matrixAt = (M, p) -> (
     A := presentation M; P := ring p; if ring A =!= P then A = lift(A, P); map(P^(numRows A), P^(numColumns A), (i, j) -> A_(i,j) % p))`,
-  inOrder: String.raw`inOrder = L -> apply(L, P -> if P == 0 then P else ideal rsort flatten entries generators trim P)`
+  inOrder: String.raw`inOrder = L -> apply(L, P -> if P == 0 then P else ideal rsort flatten entries generators trim P)`,
+  smithForm: String.raw`smithForm = A -> (
+    R := ring A; m := numRows A; n := numColumns A; M := new MutableList from entries A; P := new MutableList from entries id_(R^m); Q := new MutableList from entries id_(R^n); r := 0;
+    size0 := f -> if R === ZZ then abs f else first degree f;
+    rowSwap := (i,j) -> (t := M#i; M#i = M#j; M#j = t; t = P#i; P#i = P#j; P#j = t); rowAdd := (i,j,c) -> (M#i = M#i + c * M#j; P#i = P#i + c * P#j);
+    colSwap := (i,j) -> (scan(m, k -> M#k = switch(i,j,M#k)); scan(n, k -> Q#k = switch(i,j,Q#k)));
+    colAdd := (i,j,c) -> (f := L -> apply(n, l -> if l == i then L#i + c * L#j else L#l); scan(m, k -> M#k = f M#k); scan(n, k -> Q#k = f Q#k));
+    while r < min(m,n) do (
+        E := select(toList((r,r)..(m-1,n-1)), p -> M#(p#0)#(p#1) != 0); if #E == 0 then break;
+        (i,j) := E#(minPosition apply(E, p -> size0 M#(p#0)#(p#1))); if i != r then rowSwap(r,i); if j != r then colSwap(r,j); c := M#r#r;
+        for k from r+1 to m-1 do if M#k#r != 0 then rowAdd(k, r, -(M#k#r // c));
+        for l from r+1 to n-1 do if M#r#l != 0 then colAdd(l, r, -(M#r#l // c));
+        if any(r+1..m-1, k -> M#k#r != 0) or any(r+1..n-1, l -> M#r#l != 0) then continue;
+        b := position(toList(r+1..m-1), k -> any(M#k, x -> x % c != 0)); if b =!= null then (rowAdd(r, r+1+b, 1_R); continue);
+        u := if R === ZZ then (if c < 0 then -1 else 1) else 1/leadCoefficient c; M#r = u * M#r; P#r = u * P#r; r = r+1);
+    {matrix(R, toList M), matrix(R, toList P), matrix(R, toList Q)})`,
+  // Sym^n of the cokernel of A: the products of the columns of A with the monomials of degree n-1 in the generators
+  symmetricPowerRelations: String.raw`symmetricPowerRelations = (n, A) -> (R := ring A; if n <= 0 then return map(R^1, R^0, 0); m := numRows A; L := compositions(m, n); p := hashTable apply(#L, i -> L#i => i); C := flatten apply(compositions(m, n-1), c -> apply(numColumns A, j -> (v := new MutableList from (#L : 0_R); scan(m, i -> (d := apply(m, k -> if k == i then c#k + 1 else c#k); v#(p#d) = v#(p#d) + A_(i,j))); toList v))); if #C == 0 then map(R^(#L), R^0, 0) else transpose matrix(R, C))`,
+  // a functor applied to a map: g is F(f) as Macaulay2 gives it, and A, B are the pruned values of F
+  applyMap: String.raw`applyMap = (g, B, A) -> (h := prune g; if numgens A != numColumns matrix h or numgens B != numRows matrix h then error "the generators do not match"; map(B, A, matrix h))`,
+  extendModule: String.raw`extendModule = (p, M) -> coker p presentation M`,
+  extendMap: String.raw`extendMap = (p, f) -> map(extendModule(p, target f), extendModule(p, source f), p matrix f)`,
+  pullbackOf: String.raw`pullbackOf = (f, g) -> ker(f * ((source f ++ source g)^[0]) - g * ((source f ++ source g)^[1]))`,
+  pushoutOf: String.raw`pushoutOf = (f, g) -> coker map(target f ++ target g, source f, ((target f ++ target g)_[0]) * f - ((target f ++ target g)_[1]) * g)`,
+  // the connecting map ker c -> coker a of the snake lemma: lift along g, apply b, lift along f1. K = ker c, C = coker a
+  snakeMap: String.raw`snakeMap = (f1, g, b, K, C) -> (B := source g; F := cover K; h := map(cover B, F, (map(target g, F, generators K)) // map(target g, cover B, matrix g)); l := map(target b, F, matrix b * matrix h); map(C, K, matrix(l // map(target b, cover source f1, matrix f1))))`,
+  snakeRows: String.raw`snakeRows = (f, g, f1, g1, a, b, c) -> (if g * f != 0 or homology(g, f) != 0 then error "the top row is not exact"; if coker g != 0 then error "the last map of the top row is not surjective"; if g1 * f1 != 0 or homology(g1, f1) != 0 then error "the bottom row is not exact"; if ker f1 != 0 then error "the first map of the bottom row is not injective"; if b * f != f1 * a or c * g != g1 * b then error "the squares do not commute")`
 };

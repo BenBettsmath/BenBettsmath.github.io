@@ -104,6 +104,12 @@ function graph(text, x0, roots) {
   const id = 'g' + Math.random().toString(36).slice(2); const c = svg('clipPath', { id }, S); svg('rect', { x: 10, y: 10, width: 400, height: 400 }, c); svg('path', { d, fill: 'none', stroke: '#1295a3', 'stroke-width': 3, 'stroke-linejoin': 'round', 'clip-path': `url(#${id})` }, S);
   svg('text', { x: 404, y: 202, 'font-size': 15, 'text-anchor': 'end', fill: '#5b625c', 'font-style': 'italic' }, S, x0.replace('_', '')); real.forEach(r => dot(S, px(r), 210, 3, false)); return S;
 }
+// the roots in the complex plane, numbered, with an arrow from each root to its image under a permutation
+function roots(Z, p) {
+  const R = Math.max(1e-6, 1.45 * Math.max(...Z.map(z => Math.hypot(...z)))), { S, px, py } = frame(R > .1 ? R : 1, ['Re', 'Im'], 'The roots in the complex plane'), at = Z.map(z => [px(z[0]), py(z[1])]), C = ['#BA0C2F', '#1f5fbf', '#c77e1f', '#7a3fa0', '#1295a3'], cyc = []; if (p) p.forEach((_, i) => { if (cyc[i] === undefined) { const k = Math.max(-1, ...cyc.filter(x => x !== undefined)) + 1; for (let j = i; cyc[j] === undefined; j = p[j]) cyc[j] = k; } });
+  if (p) p.forEach((j, i) => { if (i === j) return; const [a, b] = [at[i], at[j]], d = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / d, (b[1] - a[1]) / d], n = [-u[1], u[0]], w = Math.min(34, d * .22), c = [(a[0] + b[0]) / 2 + n[0] * w, (a[1] + b[1]) / 2 + n[1] * w], e = t => { const s = [t[0] - c[0], t[1] - c[1]], l = Math.hypot(...s); return [t[0] - s[0] / l * 11, t[1] - s[1] / l * 11]; }, s = e(a), t = e(b), g = Math.atan2(t[1] - c[1], t[0] - c[0]), k = C[cyc[i] % 5]; svg('path', { d: `M${s}Q${c} ${t}M${t[0] - 9 * Math.cos(g - .45)} ${t[1] - 9 * Math.sin(g - .45)}L${t}L${t[0] - 9 * Math.cos(g + .45)} ${t[1] - 9 * Math.sin(g + .45)}`, fill: 'none', stroke: k, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, S); });
+  at.forEach(([x, y], i) => { dot(S, x, y, 1, false); const v = [x - 210, y - 210], l = Math.hypot(...v) || 1; for (const h of [1, 0]) { const t = svg('text', { x: x + (l > 1 ? v[0] / l : .7) * 20, y: y + (l > 1 ? v[1] / l : -.7) * 20 + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-style': 'italic', fill: '#1E1E1E', ...(h ? { stroke: '#fff', 'stroke-width': 5 } : {}) }, S, 'r'); const u = svg('tspan', { dy: 4, 'font-size': 12, 'font-style': 'normal' }, t, i + 1); } }); return S;
+}
 // z = f(x, y), with the curve f = 0 on it
 const surface = (text, vars) => { const f = reader(text, vars), R = 2.4, p = { s: [text] }; return Space.graph(f, { R, names: vars.map(v => v.replace('_', '')), zero: /[A-Za-z]/.test(text) ? segments(p, vars, R) : [] }); };
 // a 2 by 2 matrix: the image of the grid, of the unit square, and the real eigenlines
@@ -178,5 +184,5 @@ function primeLine(spec, { on, count }) {
   N.forEach((n, i) => { const p = spec.p.find(p => val(p) === n), d = p ? p.d : zero ? zero.d : 0; dot(S, x(i), 55, d, p && p === on, count && p && d); svg('text', { x: x(i), y: 88, 'text-anchor': 'middle', 'font-size': 15, fill: '#5b625c' }, S, n); });
   svg('text', { x: x(N.length), y: 88, 'font-size': 15, 'text-anchor': 'middle', fill: '#5b625c' }, S, '…'); return S;
 }
-return { hasse, plane, complexPlane, primeLine, fiberAt, color, space, fibers3, staircase, graph, surface, matrix2, eigen, subspaces, modPlane, multiBetti, STEP, rootsOf, reader };
+return { hasse, plane, complexPlane, primeLine, fiberAt, color, space, fibers3, staircase, graph, surface, matrix2, eigen, subspaces, modPlane, roots, multiBetti, STEP, rootsOf, reader };
 })();
