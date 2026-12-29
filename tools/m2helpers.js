@@ -1,11 +1,25 @@
 // Macaulay2 functions that the page adds. The session code shows the ones it uses.
 const HELPERS = {
+  graphLeads: String.raw`graphLeads = f -> (
+    S := target f; R := source f; s := numgens S; r := numgens R; k := coefficientRing S;
+    Z := getSymbol "zz"; G := k(monoid[Z_1 .. Z_(s+r), MonomialOrder => Eliminate s]);
+    up := map(G, ambient S, apply(s, i -> G_i));
+    J := up ideal S + ideal apply(r, j -> G_(s+j) - up lift(f R_j, ambient S));
+    (G, s, J))`,
+  isSurjectiveMap: String.raw`isSurjectiveMap = f -> (
+    (G, s, J) := graphLeads f; all(s, i -> all(flatten entries monomials(G_i % J), m -> all(s, j -> degree(G_j, m) == 0))))`,
+  isFiniteMap: String.raw`isFiniteMap = f -> (
+    (G, s, J) := graphLeads f; L := flatten entries leadTerm generators gb J;
+    all(s, i -> any(L, m -> support m == {G_i} or isConstant m)))`,
+  noetherParameters: String.raw`noetherParameters = I -> (
+    setRandomSeed 7; needsPackage "NoetherNormalization"; use ring I; (f, J, X) := (value "noetherNormalization") I;
+    g := inverse f; apply(X, v -> g v))`,
   localAt: String.raw`localAt = (I, P) -> (
     if not isSubset(I, P) then ideal(1_(ring I)) else intersect select(primaryDecomposition I, Q -> isSubset(Q, P)))`,
   localDim: String.raw`localDim = (I, P) -> (
     J := localAt(I, P); if J == 1 then -1 else codim P - min apply(minimalPrimes J, codim))`,
   localLength: String.raw`localLength = (M, P) -> (
-    J := localAt(annihilator M, P); if J == 1 then return 0; if localDim(J, P) > 0 then error "the length is infinite";
+    J := localAt(annihilator M, P); if J == 1 then return 0; if localDim(J, P) > 0 then return infinity;
     degree(M / (J * M)) // degree comodule P)`,
   localDepth: String.raw`localDepth = (M, P) -> (
     R := ring M; for i from 0 to codim P do if rank(Ext^i(comodule P, M) ** (R/P)) > 0 then return i; infinity)`,
